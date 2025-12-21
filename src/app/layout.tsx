@@ -15,17 +15,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body 
-        className="flex flex-col min-h-screen"
+        className="flex flex-col h-screen"
       >
          <header className="bg-sky-200 text-white p-4 h-[64px] shadow-lg">
           
           </header>
           
-         <main className="flex-grow">
+         <main className="flex-1 flex flex-col">
             {children}
           </main>
 
-          <footer className="text-center text-gray-500 text-sm py-6 border-t mt-8">
+          <footer className="text-center text-gray-500 text-sm py-6 border-t">
             © 2025 Katie Griffiths. Made with ❤️
           </footer>
       </body>

@@ -55,6 +55,17 @@ export default function kanban() {
 
 
     }}>
+        <div className="flex flex-row py-4">
+        <h1 className={`text-3xl pt-1 ml-5`}>Project title</h1>
+        <button
+     className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md ml-auto mr-4 hover:bg-blue-500`}>
+        View Backlog
+     </button>
+     <button
+     className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md mr-4 hover:bg-blue-500`}>
+        View Metrics
+     </button>
+     </div>
         <div className="flex flex-row gap-6 pt-4 px-4 h-full items-stretch">
             {columns.map((column) => (
                 <Column key={column.id}  id={String(column.id)}  title={column.title} tasks={column.tasks}/>
