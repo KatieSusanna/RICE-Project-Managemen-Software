@@ -56,6 +56,7 @@ export default function kanban() {
 
     }}>
         <div className="flex flex-row gap-6 pt-4 px-4 h-full items-stretch">
+            {/* interate through columns state variable to render each column */}
             {columns.map((column) => (
                 <Column key={column.id}  id={String(column.id)}  title={column.title} tasks={column.tasks}/>
             ))}
