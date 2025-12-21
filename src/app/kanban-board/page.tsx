@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Column from "./components/column"
 import { DndContext } from "@dnd-kit/core";
-import { cp } from "fs";
 
-export default function kanban() {
+export default function Kanban() {
 
     const [columns, setColumns] = useState([
         { id: 1, title: "To do", tasks: [{id: "3", title: "Create Login page"}] },
