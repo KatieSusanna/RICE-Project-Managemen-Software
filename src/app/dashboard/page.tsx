@@ -5,8 +5,12 @@ export default function Dashboard() {
     return(
         //full page component - vertical container
         <div className={`flex flex-col pt-4 px-4 h-full`}>
-            
+            <div className={`flex flex-row justify-between items-center`}>
             <h1 className={`${gowun_dodum.className} text-3xl`}>Welcome back user 👋</h1>
+            <button className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md w-32 mt-4 text-md`}>
+                Create New Project
+            </button>
+            </div>
             <div className={`flex flex-row gap-6 items-start`}>
 
             {/* recent projects component */}
