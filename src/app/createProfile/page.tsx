@@ -4,15 +4,16 @@ import Link from "next/link";
 export default function CreateProfile() {
     return (
         <div className={`flex flex-col justify-center items-center h-full gap-4`}>
-       <div className={`flex flex-row justify-center items-center h gap-4 pt-10`}>
-        <h1 className={`text-xl`}>First Name: </h1>
+        <h1 className={`text-3xl font-bold pt-5`}>Create Profile</h1>
+       <div className={`flex flex-row justify-center items-center h gap-4 pt-5`}>
+        {/* <h1 className={`text-xl `}>First Name: </h1> */}
         <input 
             id = "firstName"
             type = "text"
             placeholder="First Name" 
             className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
         />
-        <h1 className={`text-xl`}>Surname: </h1>
+        {/* <h1 className={`text-xl `}>Surname: </h1> */}
          <input 
             id = "surname"
             type = "text"
@@ -20,8 +21,8 @@ export default function CreateProfile() {
             className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
         />
      </div>
-     <div className={`flex flex-row justify-center items-center h gap-4 pt-10`}>
-        <h1 className={`text-xl`}>Email address: </h1>
+     <div className={`flex flex-row justify-center items-center h gap-4 pt-5`}>
+        {/* <h1 className={`text-xl w-40`}>Email address: </h1> */}
         <input 
             id = "email"
             type = "text"
@@ -29,37 +30,37 @@ export default function CreateProfile() {
             className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
         />
      </div>
-      <div className={`flex flex-row justify-center items-center h gap-4 pt-10`}>
-        <h1 className={`text-xl`}>Password: </h1>
+      <div className={`flex flex-row justify-center items-center h gap-4 pt-5`}>
+        {/* <h1 className={`text-xl w-40`}>Password: </h1> */}
         <input 
             id = "password"
             type = "password"
-            placeholder="password" 
+            placeholder="Password" 
             className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
         />
      </div>
-     <div className={`flex flex-row justify-center items-center h gap-4 pt-10`}>
-        <h1 className={`text-xl`}>Password Confirmation: </h1>
+     <div className={`flex flex-row justify-center items-center h gap-4 pt-5`}>
+        {/* <h1 className={`text-xl w-40`}>Password Confirmation: </h1> */}
         <input 
             id = "passwordConfirm"
-            type = "password"
-            placeholder="password" 
+            type = "Password"
+            placeholder="Confirm Password" 
             className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
         />
      </div>
-     <div className = {`flex flex-column items-center`}>
+     <div className = {`flex flex-column items-center pt-5`}>
      <button
-     className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md`}>
+     className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md `}>
         Create Profile 
      </button>
      </div>
 
-     <h1 className="pt-10">
-  Already have an account?{" "}
-  <Link href="/login" className="text-blue-500 underline">
-    Login here!
-  </Link>
-</h1>
+     <h1 className="pt-5">
+        Already have an account?{" "}
+        <Link href="/login" className="text-blue-500 underline">
+            Login here!
+        </Link>
+    </h1>
 
      </div>
      
