@@ -33,7 +33,7 @@ export default function CreateProfile() {
         <h1 className={`text-xl`}>Password: </h1>
         <input 
             id = "password"
-            type = "text"
+            type = "password"
             placeholder="password" 
             className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
         />
@@ -41,8 +41,8 @@ export default function CreateProfile() {
      <div className={`flex flex-row justify-center items-center h gap-4 pt-10`}>
         <h1 className={`text-xl`}>Password Confirmation: </h1>
         <input 
-            id = "password"
-            type = "text"
+            id = "passwordConfirm"
+            type = "password"
             placeholder="password" 
             className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
         />
