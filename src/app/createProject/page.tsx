@@ -1,5 +1,6 @@
 'use client'
 import { useState } from "react"
+import { X } from 'lucide-react'
 
 export default function CreateProject() {
 
@@ -29,25 +30,47 @@ export default function CreateProject() {
         placeholder="Project Description" 
         className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
     />
-        <div>
-          <input 
-        id = "projectTeamMembers"
-        placeholder="Add Team Members" 
+
+<div className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}>
+
+    {teamMembers.map((member) => (
+        <div 
+            key={member} 
+            className={`inline-block bg-gray-200 text-gray-800 rounded-full px-3 py-1 text-sm font-semibold mr-2 mb-2`}
+        >
+            {member}
+            <button className='ml-2'
+                onClick={() => setTeamMembers(teamMembers.filter(m => m !== member))} >
+                <X className="w-3 h-3 relative top-[1px]" />
+            </button>
+        </div>
+    ))}
+
+    <input
+        id="projectTeamMembers"
+        placeholder="Add Team Members"
         value={input}
         onChange={(e) => setInput(e.target.value)}
-        className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
     />
-        {input && (
-            <ul>
-                {filteredOptions.map((option) => (
-                    <li 
-                    key={option} 
-                    
-                    onClick={() => {setTeamMembers([...teamMembers, option]); setInput("")}} >{option}</li> ))
-                }
-            
-            </ul>) }    
-    </div>
+
+    {input && (
+        <ul className="">
+            {filteredOptions.map((option) => (
+                <li
+                    key={option}
+                    onClick={() => {
+                        setTeamMembers([...teamMembers, option])
+                        setInput("")
+                    }}
+                >
+                    {option}
+                </li>
+            ))}
+        </ul>
+    )}
+
+</div>
+
     
 
     
