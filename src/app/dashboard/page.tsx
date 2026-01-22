@@ -14,12 +14,11 @@ export default function Dashboard() {
             <div className={`flex flex-row justify-between items-center`}>
             <h1 className={`${gowun_dodum.className} text-3xl`}>Welcome back user 👋</h1>
             <button className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md w-32 mt-4 text-md`}
-            onClick={() => router.push("/createProject")}
->
+            onClick={() => router.push("/createProject")}>
                 Create New Project
             </button>
             </div>
-            <div className={`flex flex-row gap-6 items-start`}>
+            <div className={`flex flex-row gap-6 itemss-start`}>
 
             {/* recent projects component */}
             <div className={`w-[400px] border border-blue-300 rounded-xl shadow-lg mt-6 ml-10`}>
