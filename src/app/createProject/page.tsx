@@ -1,6 +1,7 @@
 'use client'
 import { useState } from "react"
 import { X } from 'lucide-react'
+import { useRouter } from "next/router"
 
 export default function CreateProject() {
 
@@ -9,7 +10,34 @@ export default function CreateProject() {
   const [organisation, setOrganisation] = useState("");
   const [visibility, setVisibility] = useState("private");
 
-  const teamOptions = ["Alice Johnson", "Bob Smith"];
+  const teamOptions = [
+  "Alice Johnson",
+  "Bob Smith",
+  "Caroline Hughes",
+  "Derek Patel",
+  "Emily Chen",
+  "Franklin Moore",
+  "Grace Thompson",
+  "Hector Alvarez",
+  "Isabella Wright",
+  "James O’Connor",
+  "Kara Mitchell",
+  "Liam Edwards",
+  "Maya Rodriguez",
+  "Noah Bennett",
+  "Olivia Carter",
+  "Parker Sullivan",
+  "Quinn Matthews",
+  "Riley Anderson",
+  "Sofia Turner",
+  "Theo Gallagher",
+  "Uma Sinclair",
+  "Victor Hayes",
+  "Willow Grant",
+  "Xavier Brooks",
+  "Yara Coleman",
+  "Zane Porter",
+];
 
   const organisations = [
     { id: 1, name: "Acme Corp" },
@@ -23,13 +51,15 @@ export default function CreateProject() {
       !teamMembers.includes(option)
   );
 
+  const router = useRouter();
+
   return (
     <div className="flex justify-center py-2    ">
       <div className="w-[480px] shadow-sm rounded-2xl p-8 flex flex-col gap-10">
 
         <h1 className="text-3xl font-bold text-center">Create Project</h1>
 
-        {/* Project Info */}
+        
         <section className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium text-gray-700">Project Title</label>
@@ -52,7 +82,7 @@ export default function CreateProject() {
           </div>
         </section>
 
-        {/* Organisation */}
+        
         <section className="flex flex-col gap-2">
           <label className="text-sm font-medium text-gray-700">Organisation</label>
           <select
@@ -70,7 +100,7 @@ export default function CreateProject() {
           </select>
         </section>
 
-        {/* Team Members */}
+        
         <section className="flex flex-col gap-3">
           <label className="text-sm font-medium text-gray-700">Team Members</label>
 
@@ -117,7 +147,7 @@ export default function CreateProject() {
     )}
         </section>
 
-        {/* Visibility */}
+        
         <section className="flex flex-col gap-3">
           <label className="text-sm font-medium text-gray-700">Visibility</label>
 
@@ -180,9 +210,11 @@ export default function CreateProject() {
           </div>
         </section>
 
-        {/* Action */}
+        
         <div className="flex justify-end">
-          <button className="bg-blue-400 text-slate-950 font-bold py-2 px-6 rounded-xl">
+          <button className="bg-blue-400 text-slate-950 font-bold py-2 px-6 rounded-xl"
+            onClick={() => router.push('/assignRoles')}
+          >
             Next
           </button>
         </div>
