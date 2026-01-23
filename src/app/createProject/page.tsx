@@ -1,7 +1,7 @@
 'use client'
 import { useState } from "react"
 import { X } from 'lucide-react'
-import { useRouter } from "next/router"
+import { useRouter } from "next/navigation"
 
 export default function CreateProject() {
 
@@ -213,7 +213,7 @@ export default function CreateProject() {
         
         <div className="flex justify-end">
           <button className="bg-blue-400 text-slate-950 font-bold py-2 px-6 rounded-xl"
-            onClick={() => router.push('/assignRoles')}
+            onClick={() => router.push(`/assignRoles?members=${encodeURIComponent(JSON.stringify(teamMembers))}`)}
           >
             Next
           </button>
