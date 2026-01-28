@@ -7,7 +7,7 @@ import { TeamContext } from "../layout"
 export default function CreateProject() {
 
   const [input, setInput] = useState("");
-  const { teamMembers, setTeamMembers } = useContext(TeamContext);
+  const { teamMembers, setTeamMembers } = useContext(TeamContext); ///access context variables
   const [organisation, setOrganisation] = useState("");
   const [visibility, setVisibility] = useState("private");
 
