@@ -1,14 +1,16 @@
 'use client'
-import { useState } from "react"
+import { useState, useContext } from "react"
 import { X } from 'lucide-react'
 import { useRouter } from "next/navigation"
-
+import { TeamContext } from "../layout"
+  
 export default function CreateProject() {
 
   const [input, setInput] = useState("");
-  const [teamMembers, setTeamMembers] = useState<string[]>([]);
+  const { teamMembers, setTeamMembers } = useContext(TeamContext);
   const [organisation, setOrganisation] = useState("");
   const [visibility, setVisibility] = useState("private");
+
 
   const teamOptions = [
   "Alice Johnson",
@@ -20,7 +22,7 @@ export default function CreateProject() {
   "Grace Thompson",
   "Hector Alvarez",
   "Isabella Wright",
-  "James O’Connor",
+  "James O'Connor",
   "Kara Mitchell",
   "Liam Edwards",
   "Maya Rodriguez",
@@ -213,7 +215,8 @@ export default function CreateProject() {
         
         <div className="flex justify-end">
           <button className="bg-blue-400 text-slate-950 font-bold py-2 px-6 rounded-xl"
-            onClick={() => router.push(`/assignRoles?members=${encodeURIComponent(JSON.stringify(teamMembers))}`)}
+            onClick={() => router.push(`/projectCreation/assignRoles`)}
+          
           >
             Next
           </button>
