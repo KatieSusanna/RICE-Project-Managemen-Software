@@ -2,11 +2,13 @@
 
 import { useContext } from 'react';
 import { TeamContext } from "../layout"
+import { useRouter } from "next/navigation";
 
 export default function AssignRoles() {
     const { teamMembers } = useContext(TeamContext);
 
     const roles = ["Admin", "Team Member", "Viewer"];
+    const router = useRouter();
 
     console.log("Team Members:", teamMembers);
 
@@ -27,6 +29,11 @@ export default function AssignRoles() {
                         </select>
                     </div>
                 )) }
+
+                <button className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md mt-4"
+                    onClick={() => router.push("/kanban-board")}>
+                    Create Project  
+                    </button>
             </div>
         </div>
     )
