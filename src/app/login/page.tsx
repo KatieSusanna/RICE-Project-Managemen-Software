@@ -35,7 +35,7 @@ export default function Login() {
         Login 
      </button>
      <h1 className="pt-5">
-        Don't have an account?{" "}
+        {"Don't have an account? "}
         <Link href="/createProfile" className="text-blue-500 underline">
             Create one here!
         </Link>
