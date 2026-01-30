@@ -1,7 +1,7 @@
 'use client'
 
-import ProjectCard from "../UI/components/projectCard";
-import TaskCard from "../UI/components/taskCard";
+import ProjectCard from "../components/projectCard";
+import TaskCard from "../components/taskCard";
 import {gowun_dodum} from "@/app/UI/fonts";
 import { useRouter } from "next/navigation";
 
