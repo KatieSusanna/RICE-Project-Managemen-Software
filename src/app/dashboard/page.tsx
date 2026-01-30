@@ -18,11 +18,11 @@ export default function Dashboard() {
                 Create New Project
             </button>
             </div>
-            <div className={`flex flex-row gap-6 itemss-start`}>
+            <div className={`flex flex-row gap-6 items-start`}>
 
             {/* recent projects component */}
             <div className={`w-[400px] border border-blue-300 rounded-xl shadow-lg mt-6 ml-10`}>
-                <h1 className={`ml-4 mt-4 text-xl`}>Recent Projects</h1>
+                <h2 className={`ml-4 mt-4 text-xl`}>Recent Projects</h2>
 
                     <ProjectCard/>
                     <ProjectCard/>
@@ -32,8 +32,8 @@ export default function Dashboard() {
         
             {/* open tasks component */}
             <div className={`border border-blue-300 rounded-xl shadow-lg mt-6 ml-10`}>
-                <h1 className={`ml-4 mt-4 text-xl`}> Your Current tasks </h1> 
-                <div className={`flex flex row`}>
+                <h2 className={`ml-4 mt-4 text-xl`}>Your Current tasks</h2> 
+                <div className={`flex flex-row`}>
 
                     <TaskCard/>
                     <TaskCard/>

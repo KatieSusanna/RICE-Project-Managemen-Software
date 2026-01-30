@@ -1,5 +1,5 @@
 
-export default function backlog() { 
+export default function Backlog() { 
     return (
         <div>
         <h1>Sprint Backlog</h1>

@@ -1,16 +1,16 @@
-import { DndContext } from "@dnd-kit/core";
+import { DragEndEvent } from "@dnd-kit/core";
 import { useState } from "react";
 
 export function useDragAndDrop() {
      const [columns, setColumns] = useState([
-        { id: 1, title: "To do", tasks: [{id: "3", title: "Create Login page"}] },
-        { id: 2, title: "In Progress", tasks: [{id: "2", title: "Login Page Design"}] },
-        { id: 3, title: "Complete", tasks: [{id: "1", title: "Set up project repo"}] },
+        { id: 1, title: "To do", tasks: [{id: 3, title: "Create Login page"}] },
+        { id: 2, title: "In Progress", tasks: [{id: 2, title: "Login Page Design"}] },
+        { id: 3, title: "Complete", tasks: [{id: 1, title: "Set up project repo"}] },
     ]);
 
 
 
-    function handleDragEnd(event: any) {
+    function handleDragEnd(event: DragEndEvent) {
             const {active, over} = event;
             if (!over) return;
 
@@ -44,4 +44,6 @@ export function useDragAndDrop() {
                 //use the state variable to update the columns and trigger a re-render 
                 setColumns(addTaskToDestination)
         }
+
+    return { columns, handleDragEnd };
 }
