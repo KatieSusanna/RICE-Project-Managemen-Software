@@ -23,6 +23,9 @@ export default function Backlog() {
     ))}
 
     <h1>Product Backlog</h1>
+       {tasks.map((task, index) => (
+      <BacklogTask key={index} taskTitle={task} />
+    ))}
   </div>
 );
 
