@@ -14,7 +14,8 @@ export default function KanbanBoard() {
             <div className="flex flex-row py-4">
                 <h1 className="text-3xl pt-1 ml-5">Project title</h1>
                 <button
-                    className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md ml-auto mr-4 hover:bg-blue-500">
+                    className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md ml-auto mr-4 hover:bg-blue-500"
+                    onClick={() => router.push("/kanban-board/backlog")}>
                     View Backlog
                 </button>
                 <button
