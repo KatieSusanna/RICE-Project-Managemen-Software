@@ -19,7 +19,7 @@ export default function Backlog() {
     <h1>Sprint Backlog</h1>
 
     {tasks.map((task, index) => (
-      <BacklogTask/>
+      <BacklogTask key={index} taskTitle={task} />
     ))}
 
     <h1>Product Backlog</h1>
