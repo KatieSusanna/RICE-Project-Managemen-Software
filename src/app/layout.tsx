@@ -10,16 +10,7 @@ export default function RootLayout({
 }) {
   const [isDark, setIsDark] = useState(false);
 
-  // Load saved theme on first render
-  useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved === "dark") {
-      document.documentElement.classList.add("dark");
-      setIsDark(true);
-    }
-  }, []);
-
-  // Toggle + save theme
+ 
   const toggleTheme = () => {
     const html = document.documentElement;
     const newIsDark = !isDark;
