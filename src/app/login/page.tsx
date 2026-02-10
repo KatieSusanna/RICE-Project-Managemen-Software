@@ -2,9 +2,14 @@
 import Link from "next/link";
 import {gowun_dodum} from "@/app/UI/fonts";
 import { useRouter } from "next/navigation";
+import { useThemeMount } from "@/hooks/useThemeMount";
 export default function Login() {
     const router = useRouter();
+    const { theme, mounted } = useThemeMount();
     
+    const inputClasses = mounted && theme === 'dark'
+      ? `w-[400px] p-4 bg-gray-700 border-gray-600 placeholder-gray-400 text-white focus:ring-blue-500 focus:border-blue-500 border rounded-xl text-base`
+      : `w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500`;
 
     return(
      <div className={`flex flex-col justify-center items-center h-full gap-4`}> 
@@ -17,7 +22,7 @@ export default function Login() {
             id = "email"
             type = "text"
             placeholder="Email" 
-            className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
+            className={inputClasses}
         />
      </div>
      <div>
@@ -25,7 +30,7 @@ export default function Login() {
             id = "password"
             type = "password"
             placeholder="Password" 
-            className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}   
+            className={inputClasses}   
         />
      </div>
     
