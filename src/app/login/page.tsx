@@ -12,7 +12,7 @@ export default function Login() {
      <div className={`flex flex-col justify-center items-center h-full gap-4`}> 
     {/* the font itself is an object from a custom class defined in fonts.ts 
     this object needs to be parsed to classname for it to be used */}
-     <h1 className={`${gowun_dodum.className} text-3xl`}>Welcome back!</h1>
+     <h1 className={`${gowun_dodum.className} text-4xl text-slate-900dark:text-[#E0E0E0] pb-3`}>Welcome back!</h1>
   
      <div className="flex flex-col gap-4">
         <InputBox id="email" type="text" placeholder="Email" />
@@ -20,11 +20,11 @@ export default function Login() {
      </div>
     
      <button
-     className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md`}
+    className={`bg-[#356afd] text-slate-950 font-bold py-2 px-5 rounded-md`}
      onClick={() => router.push('/dashboard')}>
         Login 
      </button>
-     <h1 className="pt-5">
+     <h1 className="pt-1">
         {"Don't have an account? "}
         <Link href="/createProfile" className="text-blue-500 underline">
             Create one here!

@@ -11,7 +11,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="flex flex-col h-screen bg-white dark:bg-[#191B2B] text-black dark:text-white transition-colors duration-200">
+      <body className="flex flex-col h-screen bg-[#F8FAFC] dark:bg-[#121212] text-black dark:text-white transition-colors duration-200">
         <ThemeProvider attribute="class" enableSystem defaultTheme="system">
           <LayoutContent>
             {children}
