@@ -14,7 +14,7 @@ export default function Login() {
     this object needs to be parsed to classname for it to be used */}
      <h1 className={`${gowun_dodum.className} text-3xl`}>Welcome back!</h1>
   
-     <div>
+     <div className="flex flex-col gap-4">
         <InputBox id="email" type="text" placeholder="Email" />
         <InputBox id="password" type="password" placeholder="Password" />
      </div>
