@@ -20,16 +20,16 @@ export default function Login() {
      </div>
     
      <button
-    className={`bg-[#356afd] text-slate-950 font-bold py-2 px-5 rounded-md`}
+    className={`bg-[#356afd] hover:bg-[#2858d4] text-white font-bold py-2 px-5 rounded-md dark:bg-[#4a7bff] dark:hover:bg-[#3a6be6] transition-colors`}
      onClick={() => router.push('/dashboard')}>
         Login 
      </button>
-     <h1 className="pt-1">
+     <p className="pt-1">
         {"Don't have an account? "}
         <Link href="/createProfile" className="text-blue-500 underline">
             Create one here!
         </Link>
-    </h1>
+    </p>
             
 
 
