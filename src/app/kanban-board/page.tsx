@@ -2,15 +2,7 @@
 
 import Column from "./components/column";
 import { DndContext } from "@dnd-kit/core";
-
-export default function Kanban() {
-
-    const [columns, setColumns] = useState([
-        { id: 1, title: "To do", tasks: [{id: "3", title: "Create Login page"}] },
-        { id: 2, title: "In Progress", tasks: [{id: "2", title: "Login Page Design"}] },
-        { id: 3, title: "Complete", tasks: [{id: "1", title: "Set up project repo"}] },
-    ]);
-
+s
 export default function KanbanBoard() {
     const router = useRouter();
     const { columns, handleDragEnd } = useDragAndDrop();
