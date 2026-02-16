@@ -11,7 +11,7 @@ export default function Login() {
      <div>
         <input 
             id = "email"
-            type = "text"
+            type = "text" 
             placeholder="Email" 
             className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
         />
