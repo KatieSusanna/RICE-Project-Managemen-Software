@@ -21,8 +21,11 @@ export default function RootLayout({
           
           </header>
           
-        {children}
-        <footer className="text-center text-gray-500 text-sm py-6 border-t mt-8">
+         <main className="flex-1 flex flex-col">
+            {children}
+          </main>
+
+          <footer className="text-center text-gray-500 text-sm py-6 border-t">
             © 2025 Katie Griffiths. Made with ❤️
           </footer>
       </body>
