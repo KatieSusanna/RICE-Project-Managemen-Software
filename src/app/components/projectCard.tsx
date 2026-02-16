@@ -4,5 +4,5 @@ export default function ProjectCard() {
             <h1 className={``}>Project title</h1>
             <h1 className={``}> Sprint Progress </h1>
         </div>
-    )
+    )  
 }   

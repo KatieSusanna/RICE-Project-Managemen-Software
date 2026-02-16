@@ -5,7 +5,7 @@ import { useThemeMount } from "@/hooks/useThemeMount";
 interface ThemedInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
 
 export default function InputBox({ className = '', ...props }: ThemedInputProps) {
-    const { theme, mounted } = useThemeMount();
+    const { theme, mounted } = useThemeMount(); 
     
     const inputClasses = mounted && theme === 'dark'
       ? `w-[400px] p-4 bg-gray-400 border border-gray-600 placeholder-gray-50 text-white focus:ring-blue-500 focus:border-blue-500 border rounded-xl text-base`
