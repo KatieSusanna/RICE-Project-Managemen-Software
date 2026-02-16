@@ -1,5 +1,9 @@
+'use client';
+import Link from "next/link";
 import {gowun_dodum} from "@/app/UI/fonts";
+import { useRouter } from "next/navigation";
 export default function Login() {
+    const router = useRouter();
     
 
     return(
@@ -19,16 +23,23 @@ export default function Login() {
      <div>
          <input 
             id = "password"
-            type = "text"
+            type = "password"
             placeholder="Password" 
             className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}   
         />
      </div>
     
      <button
-     className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md`}>
+     className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md`}
+     onClick={() => router.push('/dashboard')}>
         Login 
      </button>
+     <h1 className="pt-5">
+        {"Don't have an account? "}
+        <Link href="/createProfile" className="text-blue-500 underline">
+            Create one here!
+        </Link>
+    </h1>
             
 
 
