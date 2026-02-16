@@ -2,7 +2,7 @@
 
 import Column from "./components/column";
 import { DndContext } from "@dnd-kit/core";
-s
+
 export default function KanbanBoard() {
     const router = useRouter();
     const { columns, handleDragEnd } = useDragAndDrop();
