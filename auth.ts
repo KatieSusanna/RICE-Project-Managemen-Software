@@ -15,15 +15,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       authorize: async (credentials) => {
         
           const user = await getUserByEmail(credentials.email as string)
-          console.log("User fetched from database:", user)
-
-          
-
+        
         if (!user) {
           return null
         }
-
-   
 
         const passwordMatch = await bcrypt.compare(
           credentials.password as string,
@@ -31,7 +26,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         )
 
         if (!passwordMatch) {
-          console.log("Password mismatch")
+          
           return null
         }
         
