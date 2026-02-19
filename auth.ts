@@ -11,7 +11,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: {}
       },
       authorize: async (credentials) => {
-        console.log("HERE IS USER + PASSWORD " + credentials.email, credentials.password)
           if (credentials.email === "test@example.com" && credentials.password === "password123") {
           const user = {
             id: "1",
