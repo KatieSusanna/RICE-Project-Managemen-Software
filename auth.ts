@@ -17,6 +17,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             email: "test@example.com",
             name: "Test User"
           }
+          
+        
           return user
         }
 

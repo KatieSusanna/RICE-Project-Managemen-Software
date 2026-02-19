@@ -5,6 +5,17 @@ import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 export default function Login() {
     const router = useRouter();
+
+    async function handleLogin() {
+        const result = await signIn("credentials", { email: "test@example.com", password: "password123", redirect: false })
+        console.log("Sign in result:", result)
+          if (result?.ok) {
+            console.log("Login successful!")
+            router.push("/dashboard")
+        } else {
+            console.log("Login failed:", result?.error)
+        }
+    }
     
 
     return(
@@ -32,7 +43,7 @@ export default function Login() {
     
      <button
      className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md`}
-     onClick={() => signIn("credentials", { email: "test@example.com", password: "password123" })}>
+     onClick={() => handleLogin()}>
         Login 
      </button>
      <h1 className="pt-5">
