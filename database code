@@ -1,0 +1,88 @@
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY, 
+    user_fname VARCHAR(50) NOT NULL,
+    user_lname VARCHAR(50) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE roles (
+    role_id SERIAL PRIMARY KEY,
+    role_name VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE project_status (
+    status_id SERIAL PRIMARY KEY,
+    status_name VARCHAR(50) NOT NULL
+);
+
+
+CREATE TABLE project (
+    project_id SERIAL PRIMARY KEY,
+    project_title VARCHAR(50) NOT NULL,
+    project_description TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    project_status INTEGER NOT NULL,
+    FOREIGN KEY (project_status) REFERENCES project_status(status_id)
+);
+
+
+
+CREATE TABLE project_members ( 
+    PRIMARY KEY (project_id, user_id),
+    project_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,   
+    role_id INTEGER NOT NULL,
+    added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (project_id) REFERENCES project(project_id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (role_id) REFERENCES roles(role_id)
+);
+
+CREATE TABLE task_status (
+    status_id SERIAL PRIMARY KEY,
+    status_name VARCHAR(50) NOT NULL
+);
+
+
+CREATE TABLE sprint (
+    sprint_id SERIAL PRIMARY KEY,
+    sprint_name VARCHAR(50) NOT NULL,
+    project_id INTEGER NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    FOREIGN KEY (project_id) REFERENCES project(project_id)
+);
+
+
+CREATE TABLE tasks ( 
+    task_id SERIAL PRIMARY KEY,
+    task_title VARCHAR(50) NOT NULL,
+    task_description TEXT NOT NULL,
+    project_id INTEGER NOT NULL,
+    task_status INTEGER NOT NULL,
+    assigned_to INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    current_sprint INTEGER NOT NULL,
+    FOREIGN KEY (project_id) REFERENCES project(project_id),
+    FOREIGN KEY (assigned_to) REFERENCES users(id),
+    FOREIGN KEY (task_status) REFERENCES task_status(status_id),
+    FOREIGN KEY (current_sprint) REFERENCES sprint(sprint_id)
+);
+
+
+
+CREATE TABLE task_history (
+    history_id SERIAL PRIMARY KEY,
+    status_from INTEGER NOT NULL,
+    status_to INTEGER NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    sprint_id INTEGER NOT NULL,
+    task_id INTEGER NOT NULL,
+    FOREIGN KEY (status_from) REFERENCES task_status(status_id),
+    FOREIGN KEY (status_to) REFERENCES task_status(status_id),
+    FOREIGN KEY (sprint_id) REFERENCES sprint(sprint_id),
+    FOREIGN KEY (task_id) REFERENCES tasks(task_id)
+);
+
