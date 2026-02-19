@@ -1,6 +1,30 @@
 import NextAuth from "next-auth"
-import Google from "next-auth/providers/google"
- 
+import Credentials from "next-auth/providers/credentials"
+
+
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
-  providers: [Google],
+  providers: [
+    Credentials({
+      credentials: {
+        email: {},
+        password: {}
+      },
+      authorize: async (credentials) => {
+        let user = null
+
+        console.log("authorisation called with credentials:", credentials)
+
+        user = null //replace with database query to find user by email and hashed password
+
+        if (!user) {
+          console.log("Invalid email or password")
+          return null
+        }
+
+        return user 
+
+      }
+    })
+  ],
 })
