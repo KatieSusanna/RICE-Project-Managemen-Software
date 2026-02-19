@@ -4,5 +4,6 @@ export default async function saltAndHashPassword(password: string): Promise<str
    const saltRounds = 10;
    
    const hash = await bcrypt.hash(password, saltRounds);
+   console.log("Hashed password:", hash);
    return hash;
 }

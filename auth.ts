@@ -1,5 +1,7 @@
 import NextAuth from "next-auth"
 import Credentials from "next-auth/providers/credentials"
+import bcrypt from "bcrypt"
+import { getUserByEmail } from "@/app/lib/data"
 
 
 
@@ -11,26 +13,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: {}
       },
       authorize: async (credentials) => {
-          if (credentials.email === "test@example.com" && credentials.password === "password123") {
-          const user = {
-            id: "1",
-            email: "test@example.com",
-            name: "Test User"
-          }
+        
+          const user = getUserByEmail(credentials.email as string)
+          console.log("User fetched from database:", user)
+
           
         
           return user
-        }
-
-        console.log("Invalid email or password")
-
-        // if (!user) {
-        //   console.log("Invalid email or password")
-        //   return null
-        // }
-
-        return null // Return null if authentication fails
-
       }
     })
   ],
