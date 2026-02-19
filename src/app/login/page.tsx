@@ -7,14 +7,17 @@ export default function Login() {
     const router = useRouter();
 
     async function handleLogin() {
-        const result = await signIn("credentials", { email: "test@example.com", password: "password123", redirect: false })
+        const email = (document.getElementById("email") as HTMLInputElement).value;
+        const password = (document.getElementById("password") as HTMLInputElement).value;
+        const result = await signIn("credentials", { email: email, password: password, redirect: false })
         console.log("Sign in result:", result)
-          if (result?.ok) {
+        if (result?.error) {
+            console.log("Login failed:", result.error)
+        } else {
             console.log("Login successful!")
             router.push("/dashboard")
-        } else {
-            console.log("Login failed:", result?.error)
         }
+        
     }
     
 
