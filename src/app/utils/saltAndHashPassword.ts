@@ -1,13 +1,8 @@
+import bcrypt from 'bcrypt';
 
-
-export default function saltAndHashPassword(password: string) {
-   const bycrypt = require ('bcrypt');
+export default async function saltAndHashPassword(password: string): Promise<string> {
    const saltRounds = 10;
-
-   bycrypt.hash(password, saltRounds, (err: string, hash: string) => {
-        if (err) throw err;
-        console.log(hash);
-   })
-
-
-  }
+   
+   const hash = await bcrypt.hash(password, saltRounds);
+   return hash;
+}
