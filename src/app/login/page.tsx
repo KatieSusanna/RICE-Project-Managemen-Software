@@ -3,6 +3,7 @@ import Link from "next/link";
 import {gowun_dodum} from "@/app/UI/fonts";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
+import InputBox from "../components/InputBox";
 
 export default function Login() {
     const router = useRouter();
@@ -26,23 +27,11 @@ export default function Login() {
      <div className={`flex flex-col justify-center items-center h-full gap-4`}> 
     {/* the font itself is an object from a custom class defined in fonts.ts 
     this object needs to be parsed to classname for it to be used */}
-     <h1 className={`${gowun_dodum.className} text-3xl`}>Welcome back!</h1>
+     <h1 className={`${gowun_dodum.className} text-4xl text-slate-900dark:text-[#E0E0E0] pb-3`}>Welcome back!</h1>
   
-     <div>
-        <input 
-            id = "email"
-            type = "text"
-            placeholder="Email" 
-            className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}
-        />
-     </div>
-     <div>
-         <input 
-            id = "password"
-            type = "password"
-            placeholder="Password" 
-            className={`w-[400px] p-4 text-gray-900 border border-gray-300 rounded-xl bg-gray-50 text-base focus:ring-blue-500 focus:border-cyan-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500`}   
-        />
+     <div className="flex flex-col gap-4">
+        <InputBox id="email" type="text" placeholder="Email" />
+        <InputBox id="password" type="password" placeholder="Password" />
      </div>
     
      <button
@@ -50,12 +39,12 @@ export default function Login() {
      onClick={() => handleLogin()}>
         Login 
      </button>
-     <h1 className="pt-5">
+     <p className="pt-1">
         {"Don't have an account? "}
         <Link href="/createProfile" className="text-blue-500 underline">
             Create one here!
         </Link>
-    </h1>
+    </p>
             
 
 

@@ -3,12 +3,14 @@ import { useState, useContext } from "react"
 import { X } from 'lucide-react'
 import { useRouter } from "next/navigation"
 import { TeamContext } from "../layout"
+import  InputBox  from "../../components/InputBox";
   
 export default function CreateProject() {
 
   const [input, setInput] = useState("");
   const { teamMembers, setTeamMembers } = useContext(TeamContext); ///access context variables
-  const [organisation, setOrganisation] = useState("");
+ 
+
   const [visibility, setVisibility] = useState("private");
 
 
@@ -52,11 +54,7 @@ export default function CreateProject() {
 
 ];
 
-  const organisations = [
-    { id: 1, name: "Acme Corp" },
-    { id: 2, name: "Beta Industries" },
-    { id: 3, name: "Gamma Labs" }
-  ];
+
 
   const filteredOptions = teamOptions.filter(
     option =>
@@ -76,44 +74,23 @@ export default function CreateProject() {
         <section className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium text-gray-700">Project Title</label>
-            <input
+            <InputBox
               id="projectTitle"
               type="text"
               placeholder="Project Title"
-              className="p-3 border border-gray-300 rounded-xl bg-gray-50"
             />
           </div>
 
           <div className="flex flex-col gap-2">
             <label className="text-sm font-medium text-gray-700">Project Description</label>
-            <input
+            <InputBox
               id="projectDescription"
               type="text"
               placeholder="Project Description"
-              className="p-3 border border-gray-300 rounded-xl bg-gray-50"
             />
           </div>
         </section>
 
-        
-        <section className="flex flex-col gap-2">
-          <label className="text-sm font-medium text-gray-700">Organisation</label>
-          <select
-            id="organisation"
-            value={organisation}
-            onChange={(e) => setOrganisation(e.target.value)}
-            className="p-3 border border-gray-300 rounded-xl bg-gray-50"
-          >
-            <option value="" disabled>Select an organisation</option>
-            {organisations.map((org) => (
-              <option key={org.id} value={org.id}>
-                {org.name}
-              </option>
-            ))}
-          </select>
-        </section>
-
-        
         <section className="flex flex-col gap-3">
           <label className="text-sm font-medium text-gray-700">Team Members</label>
 
@@ -135,12 +112,11 @@ export default function CreateProject() {
             ))}
           </div>
 
-          <input
+          <InputBox
             id="projectTeamMembers"
             placeholder="Add team members"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            className="p-2 border border-gray-300 rounded-xl bg-gray-50"
           />
 
           {input && (
@@ -192,7 +168,7 @@ export default function CreateProject() {
                       : "border-gray-300 bg-gray-50"
                   }`}
               >
-                <input
+                <InputBox
                   type="radio"
                   name="visibility"
                   value={item.key}
