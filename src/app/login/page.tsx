@@ -2,10 +2,24 @@
 import Link from "next/link";
 import {gowun_dodum} from "@/app/UI/fonts";
 import { useRouter } from "next/navigation";
-import InputBox from "../components/InputBox";
+import { signIn } from "next-auth/react";
 
 export default function Login() {
     const router = useRouter();
+
+    async function handleLogin() {
+        const email = (document.getElementById("email") as HTMLInputElement).value;
+        const password = (document.getElementById("password") as HTMLInputElement).value;
+        const result = await signIn("credentials", { email: email, password: password, redirect: false })
+        console.log("Sign in result:", result)
+        if (result?.error) {
+            console.log("Login failed:", result.error)
+        } else {
+            console.log("Login successful!")
+            router.push("/dashboard")
+        }
+        
+    }
     
 
     return(
@@ -20,8 +34,8 @@ export default function Login() {
      </div>
     
      <button
-    className={`bg-[#356afd] hover:bg-[#2858d4] text-white font-bold py-2 px-5 rounded-md dark:bg-[#4a7bff] dark:hover:bg-[#3a6be6] transition-colors`}
-     onClick={() => router.push('/dashboard')}>
+     className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md`}
+     onClick={() => handleLogin()}>
         Login 
      </button>
      <p className="pt-1">
