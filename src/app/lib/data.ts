@@ -13,3 +13,5 @@ export async function getUserByEmail(email: string) {
     throw new Error('Failed to fetch user');
   }
 }
+
+
