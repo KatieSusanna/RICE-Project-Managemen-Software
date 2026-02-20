@@ -3,6 +3,32 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function CreateProfile() {
+
+    async function handleSubmit() { 
+        const response = await fetch(`/api/createUser`, { 
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                firstName: (document.getElementById("firstname") as HTMLInputElement).value,
+                surname: (document.getElementById("surname") as HTMLInputElement).value,
+                email: (document.getElementById("email") as HTMLInputElement).value,
+                password: (document.getElementById("password") as HTMLInputElement).value,
+                passwordConfirm: (document.getElementById("passwordConfirm") as HTMLInputElement).value,
+            }),
+        })
+        const data = await response.json();
+        console.log(data);
+
+        if (response.ok) {
+        console.log('User created successfully!');
+        router.push('/login');
+    } else {
+        console.log('Error:', data.error);
+    }
+    }
+
     const router = useRouter();
     return (
         <div className={`flex flex-col justify-center items-center h-full gap-4`}>
@@ -53,7 +79,7 @@ export default function CreateProfile() {
      <div className = {`flex flex-column items-center pt-5`}>
      <button
      className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md `}
-     onClick={() => router.push("/login")}>
+     onClick={() => handleSubmit()}>
         Create Profile 
      </button>
      </div>
