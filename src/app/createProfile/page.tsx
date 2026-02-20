@@ -4,6 +4,32 @@ import { useRouter } from "next/navigation";
 import InputBox from "../components/InputBox";
 
 export default function CreateProfile() {
+
+    async function handleSubmit() { 
+        const response = await fetch(`/api/createUser`, { 
+            method: "POST",
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                firstName: (document.getElementById("firstname") as HTMLInputElement).value,
+                surname: (document.getElementById("surname") as HTMLInputElement).value,
+                email: (document.getElementById("email") as HTMLInputElement).value,
+                password: (document.getElementById("password") as HTMLInputElement).value,
+                passwordConfirm: (document.getElementById("passwordConfirm") as HTMLInputElement).value,
+            }),
+        })
+        const data = await response.json();
+        console.log(data);
+
+        if (response.ok) {
+        console.log('User created successfully!');
+        router.push('/login');
+    } else {
+        console.log('Error:', data.error);
+    }
+    }
+
     const router = useRouter();
     return (
         <div className={`flex flex-col justify-center items-center h-full gap-8`}>
@@ -43,8 +69,8 @@ export default function CreateProfile() {
      </div>
 
      <button
-     className={`bg-[#356afd] hover:bg-[#2858d4] text-white font-bold py-2 px-5 rounded-md dark:bg-[#4a7bff] dark:hover:bg-[#3a6be6] transition-colors`}
-     onClick={() => router.push("/login")}>
+     className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md `}
+     onClick={() => handleSubmit()}>
         Create Profile 
      </button>
 
