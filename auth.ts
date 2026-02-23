@@ -4,8 +4,13 @@ import { getUserByEmail } from "@/app/lib/data"
 import bcrypt from 'bcrypt';
 
 
-
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  callbacks: {
+    authorized: async ({auth}) => {
+      
+      return !!auth
+    }
+  },
   providers: [
     Credentials({
       credentials: {
