@@ -30,11 +30,14 @@ export async function POST(request: Request) {
     return new Response(JSON.stringify({ error: 'Invalid password' }), { status: 400 });
 }
 
-
-
-    const existingUser = await sql`SELECT email FROM users WHERE email = ${validatedEmail} LIMIT 1`;
-       if (existingUser.rows.length > 0) {
-    return new Response(JSON.stringify({ error: 'Email already exists' }), { status: 400 });
+    try {
+        const existingUser = await sql`SELECT email FROM users WHERE email = ${validatedEmail} LIMIT 1`;
+        if (existingUser.rows.length > 0) {
+            return new Response(JSON.stringify({ error: 'Email already exists' }), { status: 400 });
+        }
+    } catch (error) {
+        console.error('Database error:', error);
+        return new Response(JSON.stringify({ error: 'Failed to create user' }), { status: 500 });
     }
 
     if (password !== passwordConfirm) {
