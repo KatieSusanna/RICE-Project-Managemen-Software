@@ -4,11 +4,19 @@ import { createContext, useState } from 'react'
 export const TeamContext = createContext<{ 
   //type definition for context variables
   teamMembers: string[]
-  setTeamMembers: (members: string[]) => void  
+  setTeamMembers: (members: string[]) => void 
+  projectTitle: string
+  setProjectTitle: (title: string) => void
+  projectDescription: string
+  setProjectDescription: (description: string) => void
+}>({  
   //the context will hold an array of team member and a function to update it 
-}>({ 
   teamMembers: [], 
-  setTeamMembers: () => {} 
+  setTeamMembers: () => {},
+  projectTitle: "",
+  setProjectTitle: () => {},
+  projectDescription: "",
+  setProjectDescription: () => {}
   //default values
 });
 
@@ -18,10 +26,11 @@ export default function ProjectFlowLayout({
   children: React.ReactNode 
 }) {
   const [teamMembers, setTeamMembers] = useState<string[]>([]) //state variable shared through context
-  
+  const [projectTitle, setProjectTitle] = useState("") 
+  const [projectDescription, setProjectDescription] = useState("") 
   return (
     //automatically provide the context to all child components
-    <TeamContext.Provider value={{ teamMembers, setTeamMembers }}>
+    <TeamContext.Provider value={{ teamMembers, setTeamMembers, projectTitle, setProjectTitle, projectDescription, setProjectDescription }}>
       {children}
     </TeamContext.Provider>
   )

@@ -14,4 +14,18 @@ export async function getUserByEmail(email: string) {
   }
 }
 
+  export async function getAllUsers() { 
+    try {
+      const users = await sql `SELECT id, user_fname, user_lname FROM users`;
+      console.log("Fetched users from database:", users.rows);
+      return users.rows;
+    }
+    catch (error) {
+      console.error("Database error:", error);
+      return [];
+    } }
+
+
+
+
 

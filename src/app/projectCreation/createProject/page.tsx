@@ -1,17 +1,46 @@
 'use client'
-import { useState, useContext } from "react"
+import { useState, useContext, useEffect } from "react"
 import { X } from 'lucide-react'
 import { useRouter } from "next/navigation"
 import { TeamContext } from "../layout"
 import  InputBox  from "../../components/InputBox";
+
+
+type UserRow = {
+  id: number
+  user_fname: string
+  user_lname: string
+}
   
 export default function CreateProject() {
 
+  
+  useEffect(() => {
+    async function fetchUsers() {
+      try {
+        const res = await fetch('/api/getUsers')
+        const data: UserRow[] = await res.json()
+        const names = data.map(u => `${u.user_fname} ${u.user_lname}`)
+        setDbTeamOptions(names)
+      } catch (error) {
+        console.error('Error fetching users:', error)
+        setDbTeamOptions([])
+      }
+    }
+
+    fetchUsers()
+  }, [])
+
+
   const [input, setInput] = useState("");
-  const { teamMembers, setTeamMembers } = useContext(TeamContext); ///access context variables
+  const { teamMembers, setTeamMembers } = useContext(TeamContext); //access context variables
+  const { projectTitle, setProjectTitle } = useContext(TeamContext);
+  const { projectDescription, setProjectDescription } = useContext(TeamContext);
+  const [dbTeamOptions, setDbTeamOptions] = useState<string[]>([])
  
 
   const [visibility, setVisibility] = useState("private");
+
 
 
   const teamOptions = [
@@ -56,7 +85,7 @@ export default function CreateProject() {
 
 
 
-  const filteredOptions = teamOptions.filter(
+  const filteredOptions = dbTeamOptions.filter(
     option =>
       option.toLowerCase().includes(input.toLowerCase()) &&
       !teamMembers.includes(option)
@@ -147,11 +176,6 @@ export default function CreateProject() {
                 key: "private",
                 title: "Private",
                 desc: "Only project members can see this project."
-              },
-              {
-                key: "internal",
-                title: "Internal",
-                desc: "Anyone in the organisation can view this project."
               },
               {
                 key: "public",

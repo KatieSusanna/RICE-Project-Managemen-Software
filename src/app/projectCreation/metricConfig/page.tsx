@@ -1,11 +1,43 @@
 import InputBox from "../../components/InputBox";
 import { useRouter } from "next/navigation";
+import { TeamContext } from "../layout"
+import { useContext } from "react";
 
 export default function MetricConfiguration() { 
     const router = useRouter();
 
-    function createProject() { 
-        
+    async function createProject() { 
+        const projectTitle = useContext(TeamContext).projectTitle;
+        const projectDescription = useContext(TeamContext).projectDescription;
+        const teamMembers = useContext(TeamContext).teamMembers;  
+
+        const reachDescription = (document.getElementById("reachDescription") as HTMLInputElement).value;
+        const impactDescription = (document.getElementById("impactDescription") as HTMLInputElement).value;
+        const confidenceDescription = (document.getElementById("confidenceDescription") as HTMLInputElement).value;
+        const effortDescription = (document.getElementById("effortDescription") as HTMLInputElement).value;
+
+        try {
+          const response = await fetch(`/api/createProject`, {
+              method: "POST",
+              headers: {
+                  'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                  projectTitle,
+                  projectDescription,
+                  teamMembers,
+                  reachDescription,
+                  impactDescription,
+                  confidenceDescription,
+                  effortDescription
+              })
+          });
+          if (!response.ok) {
+              throw new Error(`Failed to create project: ${response.status}`);
+          }
+        } catch (error) {
+            console.error("Error creating project:", error);
+        }
     }
     
     return ( 
@@ -55,9 +87,9 @@ export default function MetricConfiguration() {
 
                        <button className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md mt-4"
                         onClick={() => router.push("/kanban-board")}>
-                        Create Project  
+                        Create Project
                         {/* eventually this is where the createproject function will be called which will then call the api */}
-                        </button>
+                       </button>
 
 
 
