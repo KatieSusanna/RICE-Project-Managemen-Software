@@ -1,6 +1,13 @@
 import InputBox from "../../components/InputBox";
+import { useRouter } from "next/navigation";
 
 export default function MetricConfiguration() { 
+    const router = useRouter();
+
+    function createProject() { 
+        
+    }
+    
     return ( 
         <div className="flex justify-center py-2">
             <div className="flex flex-col gap-2 mt-4">
@@ -45,6 +52,14 @@ export default function MetricConfiguration() {
                           />
                         </div>
                       </section>
+
+                       <button className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md mt-4"
+                        onClick={() => router.push("/kanban-board")}>
+                        Create Project  
+                        {/* eventually this is where the createproject function will be called which will then call the api */}
+                        </button>
+
+
 
             </div>
         </div>
