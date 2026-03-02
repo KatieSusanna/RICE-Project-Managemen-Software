@@ -20,8 +20,7 @@ export default function CreateProject() {
       try {
         const res = await fetch('/api/getUsers')
         const data: UserRow[] = await res.json()
-        const names = data.map(u => `${u.user_fname} ${u.user_lname}`)
-        setTeamOptions(names)
+        setTeamOptions(data)
       } catch (error) {
         console.error('Error fetching users:', error)
         setTeamOptions([])
@@ -36,18 +35,22 @@ export default function CreateProject() {
   const { teamMembers, setTeamMembers } = useContext(TeamContext); //access context variables
   const { projectTitle, setProjectTitle } = useContext(TeamContext);
   const { projectDescription, setProjectDescription } = useContext(TeamContext);
-  const [TeamOptions, setTeamOptions] = useState<string[]>([])
+  const [TeamOptions, setTeamOptions] = useState<UserRow[]>([])
  
 
   const [visibility, setVisibility] = useState("private");
 
+  console.log(TeamOptions) //this returns just names - not their db ids 
 
 
-  const filteredOptions = TeamOptions.filter(
-    option =>
-      option.toLowerCase().includes(input.toLowerCase()) &&
-      !teamMembers.includes(option)
-  );
+
+  const filteredOptions = TeamOptions.filter(option => {
+  const fullName = `${option.user_fname} ${option.user_lname}`.toLowerCase();
+  const matchesInput = fullName.includes(input.toLowerCase());
+  const notSelected = !teamMembers.includes(option.id);
+  return matchesInput && notSelected;
+});
+
 
   const router = useRouter();
 
@@ -82,21 +85,24 @@ export default function CreateProject() {
           <label className="text-sm font-medium text-gray-700">Team Members</label>
 
           <div className="flex flex-wrap gap-2">
-            {teamMembers.map((member) => (
-              <div
-                key={member}
-                className="flex items-center gap-2 bg-gray-200 text-gray-800 rounded-full px-3 py-1 text-sm"
-              >
-                {member}
-                <button
-                  onClick={() =>
-                    setTeamMembers(teamMembers.filter((m) => m !== member))
-                  }
+            {teamMembers.map((id) => {
+              const user = TeamOptions.find(u => u.id === id);
+              return (
+                <div
+                  key={id}
+                  className="flex items-center gap-2 bg-gray-200 text-gray-800 rounded-full px-3 py-1 text-sm"
                 >
-                  <X className="w-3 h-3" />
-                </button>
-              </div>
-            ))}
+                  {user?.user_fname} {user?.user_lname}
+                  <button
+                    onClick={() =>
+                      setTeamMembers(teamMembers.filter((m) => m !== id))
+                    }
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
           <InputBox
@@ -109,14 +115,16 @@ export default function CreateProject() {
           {input && (
         <ul className="">
             {filteredOptions.map((option) => (
+              
                 <li
-                    key={option}
+                    key={option.id}
                     onClick={() => {
-                        setTeamMembers([...teamMembers, option])
+                        setTeamMembers([...teamMembers, option.id])
+                        console.log(teamMembers)
                         setInput("")
                     }}
                 >
-                    {option}
+                    {option.user_fname} {option.user_lname}
                 </li>
             ))}
         </ul>

@@ -1,10 +1,11 @@
 'use client'
 import { createContext, useState } from 'react'
 
+
 export const TeamContext = createContext<{ 
   //type definition for context variables
-  teamMembers: string[]
-  setTeamMembers: (members: string[]) => void 
+  teamMembers: number[]
+  setTeamMembers: (members: number[]) => void 
   projectTitle: string
   setProjectTitle: (title: string) => void
   projectDescription: string
@@ -25,8 +26,8 @@ export default function ProjectFlowLayout({
 }: { 
   children: React.ReactNode 
 }) {
-  const [teamMembers, setTeamMembers] = useState<string[]>([]) //state variable shared through context
-  const [projectTitle, setProjectTitle] = useState("") 
+  const [teamMembers, setTeamMembers] = useState<number[]>([]) //state variable shared through context
+  const [projectTitle, setProjectTitle] = useState("") //state variable for project title, also shared through context
   const [projectDescription, setProjectDescription] = useState("") 
   return (
     //automatically provide the context to all child components

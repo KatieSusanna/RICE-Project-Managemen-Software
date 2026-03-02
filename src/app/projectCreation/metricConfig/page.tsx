@@ -1,15 +1,17 @@
+'use client'
 import InputBox from "../../components/InputBox";
-import { useRouter } from "next/navigation";
+
 import { TeamContext } from "../layout"
 import { useContext } from "react";
 
 export default function MetricConfiguration() { 
-    const router = useRouter();
+  const projectTitle = useContext(TeamContext).projectTitle;
+  const projectDescription = useContext(TeamContext).projectDescription;
+  const teamMembers = useContext(TeamContext).teamMembers;  
+   
+  console.log(teamMembers)
 
     async function createProject() { 
-        const projectTitle = useContext(TeamContext).projectTitle;
-        const projectDescription = useContext(TeamContext).projectDescription;
-        const teamMembers = useContext(TeamContext).teamMembers;  
 
         const reachDescription = (document.getElementById("reachDescription") as HTMLInputElement).value;
         const impactDescription = (document.getElementById("impactDescription") as HTMLInputElement).value;
@@ -86,7 +88,7 @@ export default function MetricConfiguration() {
                       </section>
 
                        <button className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md mt-4"
-                        onClick={() => router.push("/kanban-board")}>
+                        onClick={() => createProject()}>
                         Create Project
                         {/* eventually this is where the createproject function will be called which will then call the api */}
                        </button>

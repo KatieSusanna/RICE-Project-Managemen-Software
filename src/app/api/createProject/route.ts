@@ -1,15 +1,36 @@
 import { sql } from '@vercel/postgres';
 
-async function POST(request: Request) {
+export async function POST(request: Request) {
     const data = await request.json();
 
     const { projectTitle, projectDescription, teamMembers, reachDescription, impactDescription, confidenceDescription, effortDescription } = data;
 
+    if (!projectTitle || !projectDescription) {
+        return new Response(JSON.stringify({ error: 'Project title and description are required' }), { status: 400 });
+    }
+
     const existingProject = await sql `SELECT project_title FROM project WHERE project_title = ${projectTitle} LIMIT 1`;
     if (existingProject.rows.length > 0) {
         return new Response(JSON.stringify({ error: 'Project title already exists' }), { status: 400 });
-
     }
 
-    
+    try {
+        const result = await sql`INSERT INTO project (project_title, project_description, project_status) VALUES (${projectTitle}, ${projectDescription}, 1) RETURNING id`;
+        const projectId = result.rows[0].id;
+        console.log('Created project with ID:', projectId);
+    } catch (error) {
+        console.error('Database error:', error);
+        return new Response(JSON.stringify({ error: 'Failed to create project' }), { status: 500 });
+    }
+
+    console.log('Received team members:', teamMembers);
+
+    return new Response(JSON.stringify({ success: true }), { status: 201 });
+
+
+
+
+
+
+
 }
