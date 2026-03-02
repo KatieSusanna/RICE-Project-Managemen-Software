@@ -21,10 +21,10 @@ export default function CreateProject() {
         const res = await fetch('/api/getUsers')
         const data: UserRow[] = await res.json()
         const names = data.map(u => `${u.user_fname} ${u.user_lname}`)
-        setDbTeamOptions(names)
+        setTeamOptions(names)
       } catch (error) {
         console.error('Error fetching users:', error)
-        setDbTeamOptions([])
+        setTeamOptions([])
       }
     }
 
@@ -36,56 +36,14 @@ export default function CreateProject() {
   const { teamMembers, setTeamMembers } = useContext(TeamContext); //access context variables
   const { projectTitle, setProjectTitle } = useContext(TeamContext);
   const { projectDescription, setProjectDescription } = useContext(TeamContext);
-  const [dbTeamOptions, setDbTeamOptions] = useState<string[]>([])
+  const [TeamOptions, setTeamOptions] = useState<string[]>([])
  
 
   const [visibility, setVisibility] = useState("private");
 
 
 
-  const teamOptions = [
-"Aelin Galathynius",
-"Rowan Whitethorn",
-"Manon Blackbeak",
-"Dorian Havilliard",
-"Chaol Westfall",
-"Lysandra Ennar",
-"Aedion Ashryver",
-"Elide Lochan",
-"Lorcan Salvaterre",
-"Fenrys Moonbeam",
-"Rhysand",
-"Feyre Archeron",
-"Azriel",
-"Cassian",
-"Mor",
-"Amren",
-"Nesta Archeron",
-"Elain Archeron",
-"Tamlin",
-"Lucien Vanserra",
-"Violet Sorrengail",
-"Xaden Riorson",
-"Rhiannon Matthias",
-"Imogen Cardoso",
-"Andarna",
-"Tairn",
-"Elspeth Spindle",
-"Ravyn Yew",
-"Elm",
-"Emory Yew",
-"Ilara Yew",
-"Knight of Mirrors",
-"Knight of Masks",
-"Ronan Spindle",
-"Finnian Grey",
-"Rin Fang",
-
-];
-
-
-
-  const filteredOptions = dbTeamOptions.filter(
+  const filteredOptions = TeamOptions.filter(
     option =>
       option.toLowerCase().includes(input.toLowerCase()) &&
       !teamMembers.includes(option)
