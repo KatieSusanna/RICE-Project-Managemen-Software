@@ -30,6 +30,15 @@ export default function CreateProject() {
     fetchUsers()
   }, [])
 
+  function handleNext() { 
+    const projectTitle = (document.getElementById("projectTitle") as HTMLInputElement).value;
+    const projectDescription = (document.getElementById("projectDescription") as HTMLInputElement).value;
+    setProjectTitle(projectTitle);
+    setProjectDescription(projectDescription);
+    router.push(`/projectCreation/metricConfig`);
+    
+  }
+
 
   const [input, setInput] = useState("");
   const { teamMembers, setTeamMembers } = useContext(TeamContext); //access context variables
@@ -192,7 +201,7 @@ export default function CreateProject() {
         
         <div className="flex justify-end">
           <button className="bg-blue-400 text-slate-950 font-bold py-2 px-6 rounded-xl"
-            onClick={() => router.push(`/projectCreation/metricConfig`)}>
+            onClick={() => handleNext()}>
             Next
           </button>
         </div>

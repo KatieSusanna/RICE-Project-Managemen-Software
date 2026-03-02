@@ -3,6 +3,8 @@ import { sql } from '@vercel/postgres';
 export async function POST(request: Request) {
     const data = await request.json();
 
+    console.log('Received data:', data);
+
     const { projectTitle, projectDescription, teamMembers, reachDescription, impactDescription, confidenceDescription, effortDescription } = data;
 
     if (!projectTitle || !projectDescription) {
@@ -15,8 +17,8 @@ export async function POST(request: Request) {
     }
 
     try {
-        const result = await sql`INSERT INTO project (project_title, project_description, project_status) VALUES (${projectTitle}, ${projectDescription}, 1) RETURNING id`;
-        const projectId = result.rows[0].id;
+        const result = await sql`INSERT INTO project (project_title, project_description, project_status) VALUES (${projectTitle}, ${projectDescription}, 1) RETURNING project_id`;
+        const projectId = result.rows[0].project_id;
         console.log('Created project with ID:', projectId);
     } catch (error) {
         console.error('Database error:', error);
