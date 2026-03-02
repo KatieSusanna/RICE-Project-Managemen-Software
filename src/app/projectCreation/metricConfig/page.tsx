@@ -12,36 +12,36 @@ export default function MetricConfiguration() {
                         <div className="flex flex-col gap-2">
                           <label className="text-sm font-medium text-gray-700">Reach</label>
                           <InputBox
-                            id="projectTitle"
+                            id="reachDescription"
                             type="text"
-                            placeholder="Project Title"
+                            placeholder="Reach Description"
                           />
                         </div>
               
                         <div className="flex flex-col gap-2">
                           <label className="text-sm font-medium text-gray-700">Impact</label>
                           <InputBox
-                            id="projectDescription"
+                            id="impactDescription"
                             type="text"
-                            placeholder="Project Description"
+                            placeholder="Impact Description"
                           />
                         </div>
 
                          <div className="flex flex-col gap-2">
                           <label className="text-sm font-medium text-gray-700">Confidence</label>
                           <InputBox
-                            id="projectDescription"
+                            id="confidenceDescription"
                             type="text"
-                            placeholder="Project Description"
+                            placeholder="Confidence Description"
                           />
                         </div>
 
                          <div className="flex flex-col gap-2">
                           <label className="text-sm font-medium text-gray-700">Effort</label>
                           <InputBox
-                            id="projectDescription"
+                            id="effortDescription"
                             type="text"
-                            placeholder="Project Description"
+                            placeholder="Effort Description"
                           />
                         </div>
                       </section>
