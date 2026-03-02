@@ -202,9 +202,7 @@ export default function CreateProject() {
         
         <div className="flex justify-end">
           <button className="bg-blue-400 text-slate-950 font-bold py-2 px-6 rounded-xl"
-            onClick={() => router.push(`/projectCreation/assignRoles`)}
-          
-          >
+            onClick={() => router.push(`/projectCreation/metricConfig`)}>
             Next
           </button>
         </div>
