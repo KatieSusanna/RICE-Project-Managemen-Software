@@ -7,8 +7,19 @@ import bcrypt from 'bcrypt';
 export const { handlers, signIn, signOut, auth } = NextAuth({
   callbacks: {
     authorized: async ({auth}) => {
-      
       return !!auth
+    },
+    jwt: async ({ token, user }) => {
+      if (user) {
+        token.id = user.id;
+        token.email = user.email;
+      }
+      return token;
+    },
+    session: async ({ session, token }) => {
+      session.user.id = token.id as string;
+      session.user.email = token.email as string;
+      return session;
     }
   },
   providers: [
@@ -35,7 +46,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           return null
         }
         
-          return user
+          const { password_hash, ...userWithoutPassword } = user;
+          return userWithoutPassword;
       }
     })
   ],

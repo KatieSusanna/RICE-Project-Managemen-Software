@@ -1,10 +1,22 @@
 import { sql } from '@vercel/postgres';
+import { auth } from '@/../auth';
 
 
 export async function POST(request: Request) {
     const data = await request.json();
 
-    console.log('Received data:', data);
+    const session = await auth();
+
+    if (!session?.user) {
+        return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 });
+    }
+
+     const currentUser = session.user;
+     const userId = session.user.id;
+     console.log('Current user:', currentUser);
+     console.log('User ID:', userId);
+
+    
 
     const { projectTitle, projectDescription, teamMembers, reachDescription, impactDescription, confidenceDescription, effortDescription } = data;
 
@@ -21,13 +33,13 @@ export async function POST(request: Request) {
     try {
         const result = await sql`INSERT INTO project (project_title, project_description, project_status) VALUES (${projectTitle}, ${projectDescription}, 1) RETURNING project_id`;
         projectId = result.rows[0].project_id;
-        console.log('Created project with ID:', projectId);
+        
     } catch (error) {
         console.error('Database error:', error);
         return new Response(JSON.stringify({ error: 'Failed to create project' }), { status: 500 });
     }
 
-    console.log('Received team members:', teamMembers);
+    
 
     teamMembers.forEach(async (member: string) => {
         try {
