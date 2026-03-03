@@ -11,10 +11,10 @@ export async function POST(request: Request) {
         return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 });
     }
 
-     const currentUser = session.user;
+ 
      const userId = session.user.id;
-     console.log('Current user:', currentUser);
-     console.log('User ID:', userId);
+     
+    
 
     
 
@@ -49,6 +49,13 @@ export async function POST(request: Request) {
             return new Response(JSON.stringify({ error: 'Failed to add team member' }), { status: 500 });
         }
     });
+
+        try {
+            await sql `INSERT INTO project_members (project_id, user_id, role_id) VALUES (${projectId}, ${userId}, 1)`;
+        } catch (error) {
+            console.error('Database error:', error);
+            return new Response(JSON.stringify({ error: 'Failed to add project owner as team member' }), { status: 500 });
+        }
 
 
 
