@@ -16,9 +16,10 @@ export async function POST(request: Request) {
         return new Response(JSON.stringify({ error: 'Project title already exists' }), { status: 400 });
     }
 
+    let projectId: number;
     try {
         const result = await sql`INSERT INTO project (project_title, project_description, project_status) VALUES (${projectTitle}, ${projectDescription}, 1) RETURNING project_id`;
-        const projectId = result.rows[0].project_id;
+        projectId = result.rows[0].project_id;
         console.log('Created project with ID:', projectId);
     } catch (error) {
         console.error('Database error:', error);
@@ -27,12 +28,14 @@ export async function POST(request: Request) {
 
     console.log('Received team members:', teamMembers);
 
+    teamMembers.forEach(async (member: string) => {
+        try {
+            await sql `INSERT INTO project_team (project_id, team_member, role_id) VALUES (${projectId}, ${member}, 2)`;
+        } catch (error) {
+            console.error('Database error:', error);
+            return new Response(JSON.stringify({ error: 'Failed to add team member' }), { status: 500 });
+        }
+    });
+
     return new Response(JSON.stringify({ success: true }), { status: 201 });
-
-
-
-
-
-
-
 }
