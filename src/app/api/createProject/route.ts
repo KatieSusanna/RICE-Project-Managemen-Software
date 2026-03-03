@@ -1,5 +1,6 @@
 import { sql } from '@vercel/postgres';
 
+
 export async function POST(request: Request) {
     const data = await request.json();
 
@@ -30,12 +31,14 @@ export async function POST(request: Request) {
 
     teamMembers.forEach(async (member: string) => {
         try {
-            await sql `INSERT INTO project_team (project_id, team_member, role_id) VALUES (${projectId}, ${member}, 2)`;
+            await sql `INSERT INTO project_members (project_id, user_id, role_id) VALUES (${projectId}, ${member}, 2)`;
         } catch (error) {
             console.error('Database error:', error);
             return new Response(JSON.stringify({ error: 'Failed to add team member' }), { status: 500 });
         }
     });
+
+
 
     return new Response(JSON.stringify({ success: true }), { status: 201 });
 }
