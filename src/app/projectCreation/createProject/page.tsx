@@ -3,7 +3,7 @@ import { useState, useContext, useEffect } from "react"
 import { X } from 'lucide-react'
 import { useRouter } from "next/navigation"
 import { TeamContext } from "../layout"
-import { auth } from '@/../auth';
+
 import  InputBox  from "../../components/InputBox";
 
 
@@ -20,9 +20,16 @@ export default function CreateProject() {
   
   useEffect(() => {
     async function fetchSession() {
-      const session = await auth();
-      if (session?.user?.id) {
-        setUserId(session.user.id);
+      try {
+        const res = await fetch('/api/auth/session', { cache: 'no-store' })
+        if (!res.ok) return
+
+        const session = await res.json()
+        if (session?.user?.id) {
+          setUserId(String(session.user.id))
+        }
+      } catch (error) {
+        console.error('Error fetching session:', error)
       }
     }
 
