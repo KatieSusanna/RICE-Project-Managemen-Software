@@ -57,6 +57,16 @@ export async function POST(request: Request) {
             return new Response(JSON.stringify({ error: 'Failed to add project owner as team member' }), { status: 500 });
         }
 
+        try { 
+            await sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 1, ${reachDescription})`;
+            await sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 2, ${impactDescription})`;
+            await sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 3, ${confidenceDescription})`;
+            await sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 4, ${effortDescription})`;
+        } catch (error) {
+            console.error('Database error:', error);
+            return new Response(JSON.stringify({ error: 'Failed to create project value metrics' }), { status: 500 });
+        }
+
 
 
     return new Response(JSON.stringify({ success: true }), { status: 201 });
