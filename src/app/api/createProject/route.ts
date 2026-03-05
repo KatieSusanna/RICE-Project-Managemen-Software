@@ -20,8 +20,8 @@ export async function POST(request: Request) {
 
     const { projectTitle, projectDescription, teamMembers, reachDescription, impactDescription, confidenceDescription, effortDescription } = data;
 
-    if (!projectTitle || !projectDescription) {
-        return new Response(JSON.stringify({ error: 'Project title and description are required' }), { status: 400 });
+    if (!projectTitle || !projectDescription || !reachDescription || !impactDescription || !confidenceDescription || !effortDescription) {
+        return new Response(JSON.stringify({ error: 'All fields are required' }), { status: 400 });
     }
 
     const existingProject = await sql `SELECT project_title FROM project WHERE project_title = ${projectTitle} LIMIT 1`;
