@@ -33,6 +33,20 @@ export default function CreateProject() {
   function handleNext() { 
     const projectTitle = (document.getElementById("projectTitle") as HTMLInputElement).value;
     const projectDescription = (document.getElementById("projectDescription") as HTMLInputElement).value;
+    
+    
+    if (!projectTitle.trim()) {
+      setError("Project title is required");
+      return;
+    }
+    
+    if (!projectDescription.trim()) {
+      setError("Project description is required");
+      return;
+    }
+    
+   
+    setError("");
     setProjectTitle(projectTitle);
     setProjectDescription(projectDescription);
     router.push(`/projectCreation/metricConfig`);
@@ -45,7 +59,7 @@ export default function CreateProject() {
   const { projectTitle, setProjectTitle } = useContext(TeamContext);
   const { projectDescription, setProjectDescription } = useContext(TeamContext);
   const [TeamOptions, setTeamOptions] = useState<UserRow[]>([])
- 
+  const [error, setError] = useState("");
 
   const [visibility, setVisibility] = useState("private");
 
@@ -69,6 +83,11 @@ export default function CreateProject() {
 
         <h1 className="text-3xl font-bold text-center">Create Project</h1>
 
+        {error && (
+          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+            {error}
+          </div>
+        )}
         
         <section className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
