@@ -17,7 +17,7 @@ export async function POST(request: Request) {
 
     const { projectTitle, projectDescription, teamMembers, reachDescription, impactDescription, confidenceDescription, effortDescription } = data;
 
-    if (!projectTitle || !projectDescription || !reachDescription || !impactDescription || !confidenceDescription || !effortDescription) {
+    if (!projectTitle.trim() || !projectDescription.trim() || !reachDescription.trim() || !impactDescription.trim() || !confidenceDescription.trim() || !effortDescription.trim()) {
         return new Response(JSON.stringify({ error: 'All fields are required' }), { status: 400 });
     }
 
