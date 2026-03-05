@@ -67,8 +67,8 @@ export default function CreateProject() {
 
   const [input, setInput] = useState("");
   const { teamMembers, setTeamMembers } = useContext(TeamContext); //access context variables
-  const { projectTitle, setProjectTitle } = useContext(TeamContext);
-  const { projectDescription, setProjectDescription } = useContext(TeamContext);
+  const { setProjectTitle } = useContext(TeamContext);
+  const { setProjectDescription } = useContext(TeamContext);
   const [TeamOptions, setTeamOptions] = useState<UserRow[]>([])
   const [error, setError] = useState("");
 
