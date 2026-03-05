@@ -37,6 +37,7 @@ export default function MetricConfiguration() {
               })
           });
           if (response.ok) {
+              alert('Project created successfully!');
               router.push('/dashboard');
           }
         } catch (error) {
