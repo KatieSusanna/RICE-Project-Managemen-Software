@@ -1,6 +1,5 @@
 'use client'
 import InputBox from "../../components/InputBox";
-
 import { TeamContext } from "../layout"
 import { useContext } from "react";
 import { useRouter } from "next/navigation";
