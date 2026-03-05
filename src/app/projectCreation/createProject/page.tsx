@@ -3,6 +3,7 @@ import { useState, useContext, useEffect } from "react"
 import { X } from 'lucide-react'
 import { useRouter } from "next/navigation"
 import { TeamContext } from "../layout"
+import { auth } from '@/../auth';
 import  InputBox  from "../../components/InputBox";
 
 
@@ -14,8 +15,17 @@ type UserRow = {
   
 export default function CreateProject() {
 
+  const [userId, setUserId] = useState<string | null>(null);
+
   
   useEffect(() => {
+    async function fetchSession() {
+      const session = await auth();
+      if (session?.user?.id) {
+        setUserId(session.user.id);
+      }
+    }
+
     async function fetchUsers() {
       try {
         const res = await fetch('/api/getUsers')
@@ -27,6 +37,7 @@ export default function CreateProject() {
       }
     }
 
+    fetchSession();
     fetchUsers()
   }, [])
 
@@ -71,7 +82,8 @@ export default function CreateProject() {
   const fullName = `${option.user_fname} ${option.user_lname}`.toLowerCase();
   const matchesInput = fullName.includes(input.toLowerCase());
   const notSelected = !teamMembers.includes(option.id);
-  return matchesInput && notSelected;
+  const isNotCurrentUser = option.id !== parseInt(userId || '0');
+  return matchesInput && notSelected && isNotCurrentUser;
 });
 
 

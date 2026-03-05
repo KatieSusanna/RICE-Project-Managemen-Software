@@ -1,4 +1,4 @@
-import { sql } from '@vercel/postgres';
+import { db, sql } from '@vercel/postgres';
 import { auth } from '@/../auth';
 
 
@@ -14,9 +14,6 @@ export async function POST(request: Request) {
  
      const userId = session.user.id;
      
-    
-
-    
 
     const { projectTitle, projectDescription, teamMembers, reachDescription, impactDescription, confidenceDescription, effortDescription } = data;
 
@@ -30,11 +27,19 @@ export async function POST(request: Request) {
     }
 
     let projectId: number;
+
+    const client = await db.connect();
+    await client.sql`BEGIN`;
+
+
+
     try {
-        const result = await sql`INSERT INTO project (project_title, project_description, project_status) VALUES (${projectTitle}, ${projectDescription}, 1) RETURNING project_id`;
+        const result = await client.sql`INSERT INTO project (project_title, project_description, project_status) VALUES (${projectTitle}, ${projectDescription}, 1) RETURNING project_id`;
         projectId = result.rows[0].project_id;
         
     } catch (error) {
+        await client.sql`ROLLBACK`;
+        client.release();
         console.error('Database error:', error);
         return new Response(JSON.stringify({ error: 'Failed to create project' }), { status: 500 });
     }
@@ -43,29 +48,39 @@ export async function POST(request: Request) {
 
     teamMembers.forEach(async (member: string) => {
         try {
-            await sql `INSERT INTO project_members (project_id, user_id, role_id) VALUES (${projectId}, ${member}, 2)`;
+            await client.sql `INSERT INTO project_members (project_id, user_id, role_id) VALUES (${projectId}, ${member}, 2)`;
         } catch (error) {
+            await client.sql`ROLLBACK`;
+            client.release();
             console.error('Database error:', error);
             return new Response(JSON.stringify({ error: 'Failed to add team member' }), { status: 500 });
         }
     });
 
         try {
-            await sql `INSERT INTO project_members (project_id, user_id, role_id) VALUES (${projectId}, ${userId}, 1)`;
+            await client.sql `INSERT INTO project_members (project_id, user_id, role_id) VALUES (${projectId}, ${userId}, 1)`;
         } catch (error) {
+            await client.sql`ROLLBACK`;
+            client.release();
             console.error('Database error:', error);
             return new Response(JSON.stringify({ error: 'Failed to add project owner as team member' }), { status: 500 });
         }
 
         try { 
-            await sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 1, ${reachDescription})`;
-            await sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 2, ${impactDescription})`;
-            await sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 3, ${confidenceDescription})`;
-            await sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 4, ${effortDescription})`;
+            await client.sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 1, ${reachDescription})`;
+            await client.sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 2, ${impactDescription})`;
+            await client.sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 3, ${confidenceDescription})`;
+            await client.sql `INSERT INTO project_value_metrics (project_id, metric_id, metric_description) VALUES (${projectId}, 4, ${effortDescription})`;
         } catch (error) {
+            await client.sql`ROLLBACK`;
+            client.release();
             console.error('Database error:', error);
             return new Response(JSON.stringify({ error: 'Failed to create project value metrics' }), { status: 500 });
         }
+
+
+    await client.sql`COMMIT`;
+    client.release();
 
 
 
