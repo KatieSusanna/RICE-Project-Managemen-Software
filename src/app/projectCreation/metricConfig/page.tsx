@@ -3,11 +3,13 @@ import InputBox from "../../components/InputBox";
 
 import { TeamContext } from "../layout"
 import { useContext } from "react";
+import { useRouter } from "next/navigation";
 
 export default function MetricConfiguration() { 
   const projectTitle = useContext(TeamContext).projectTitle;
   const projectDescription = useContext(TeamContext).projectDescription;
   const teamMembers = useContext(TeamContext).teamMembers;  
+  const router = useRouter();
    
   console.log(teamMembers)
 
@@ -34,8 +36,8 @@ export default function MetricConfiguration() {
                   effortDescription
               })
           });
-          if (!response.ok) {
-              throw new Error(`Failed to create project: ${response.status}`);
+          if (response.ok) {
+              router.push('/dashboard');
           }
         } catch (error) {
             console.error("Error creating project:", error);

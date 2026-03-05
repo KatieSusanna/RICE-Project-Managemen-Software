@@ -49,7 +49,7 @@ export default function CreateProject() {
 
   const [visibility, setVisibility] = useState("private");
 
-  console.log(TeamOptions) //this returns just names - not their db ids 
+  console.log(TeamOptions) 
 
 
 
