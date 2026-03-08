@@ -3,14 +3,16 @@ import InputBox from "../../components/InputBox";
 import { TeamContext } from "../layout"
 import { useContext } from "react";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function MetricConfiguration() { 
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const projectTitle = useContext(TeamContext).projectTitle;
   const projectDescription = useContext(TeamContext).projectDescription;
   const teamMembers = useContext(TeamContext).teamMembers;  
   const router = useRouter();
    
-  console.log(teamMembers)
 
     async function createProject() { 
 
@@ -18,6 +20,9 @@ export default function MetricConfiguration() {
         const impactDescription = (document.getElementById("impactDescription") as HTMLInputElement).value;
         const confidenceDescription = (document.getElementById("confidenceDescription") as HTMLInputElement).value;
         const effortDescription = (document.getElementById("effortDescription") as HTMLInputElement).value;
+
+        setErrorMessage(null);
+        setIsSubmitting(true);
 
         try {
           const response = await fetch(`/api/createProject`, {
@@ -35,12 +40,19 @@ export default function MetricConfiguration() {
                   effortDescription
               })
           });
+
+          const data = await response.json();
           if (response.ok) {
               alert('Project created successfully!');
-              router.push('/dashboard');
+              router.push('/kanban-board'); 
+          } else {
+              setErrorMessage(data?.error ?? 'Something went wrong. Please try again.');
           }
         } catch (error) {
             console.error("Error creating project:", error);
+            setErrorMessage("Failed to create project. Please try again.");
+        } finally {
+            setIsSubmitting(false);
         }
     }
     
@@ -87,12 +99,24 @@ export default function MetricConfiguration() {
                             placeholder="Effort Description"
                           />
                         </div>
+
+                         {errorMessage && (
+                            <p className="text-red-500 text-sm" role="alert" aria-live="polite">
+                              {errorMessage}
+                            </p> )}
+                        
                       </section>
 
+                      
+
+                      
+
                        <button className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md mt-4"
-                        onClick={() => createProject()}>
-                        Create Project
-                        {/* eventually this is where the createproject function will be called which will then call the api */}
+                        disabled={isSubmitting}
+                        onClick={() => createProject()}
+                        >
+                        {isSubmitting ? 'Creating Project...' : 'Create Project'}
+                        
                        </button>
 
 
