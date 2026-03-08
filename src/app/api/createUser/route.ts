@@ -21,6 +21,11 @@ export async function POST(request: Request) {
         return new Response(JSON.stringify({ error: 'Invalid email format' }), { status: 400 });
     }
 
+    const space = /\s/.test(password)
+    if (space) {
+        return new Response(JSON.stringify({ error: 'Password cannot contain spaces' }), { status: 400 });
+    }
+
   try {
     passwordSchema.parse(password); 
 } catch (error) {
