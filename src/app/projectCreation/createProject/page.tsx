@@ -1,66 +1,98 @@
 'use client'
-import { useState, useContext } from "react"
+import { useState, useContext, useEffect } from "react"
 import { X } from 'lucide-react'
 import { useRouter } from "next/navigation"
 import { TeamContext } from "../layout"
+
 import  InputBox  from "../../components/InputBox";
+
+
+type UserRow = {
+  id: number
+  user_fname: string
+  user_lname: string
+}
   
 export default function CreateProject() {
 
+  const [userId, setUserId] = useState<string | null>(null);
+
+  
+  useEffect(() => {
+    async function fetchSession() {
+      try {
+        const res = await fetch('/api/auth/session', { cache: 'no-store' })
+        if (!res.ok) return
+
+        const session = await res.json()
+        if (session?.user?.id) {
+          setUserId(String(session.user.id))
+        }
+      } catch (error) {
+        console.error('Error fetching session:', error)
+      }
+    }
+
+    async function fetchUsers() {
+      try {
+        const res = await fetch('/api/getUsers')
+        const data: UserRow[] = await res.json()
+        setTeamOptions(data)
+      } catch (error) {
+        console.error('Error fetching users:', error)
+        setTeamOptions([])
+      }
+    }
+
+    fetchSession();
+    fetchUsers()
+  }, [])
+
+  function handleNext() { 
+    const projectTitle = (document.getElementById("projectTitle") as HTMLInputElement).value;
+    const projectDescription = (document.getElementById("projectDescription") as HTMLInputElement).value;
+    
+    
+    if (!projectTitle.trim()) {
+      setError("Project title is required");
+      return;
+    }
+    
+    if (!projectDescription.trim()) {
+      setError("Project description is required");
+      return;
+    }
+    
+   
+    setError("");
+    setProjectTitle(projectTitle);
+    setProjectDescription(projectDescription);
+    router.push(`/projectCreation/metricConfig`);
+    
+  }
+
+
   const [input, setInput] = useState("");
-  const { teamMembers, setTeamMembers } = useContext(TeamContext); ///access context variables
- 
+  const { teamMembers, setTeamMembers } = useContext(TeamContext); //access context variables
+  const { setProjectTitle } = useContext(TeamContext);
+  const { setProjectDescription } = useContext(TeamContext);
+  const [TeamOptions, setTeamOptions] = useState<UserRow[]>([])
+  const [error, setError] = useState("");
 
   const [visibility, setVisibility] = useState("private");
 
-
-  const teamOptions = [
-"Aelin Galathynius",
-"Rowan Whitethorn",
-"Manon Blackbeak",
-"Dorian Havilliard",
-"Chaol Westfall",
-"Lysandra Ennar",
-"Aedion Ashryver",
-"Elide Lochan",
-"Lorcan Salvaterre",
-"Fenrys Moonbeam",
-"Rhysand",
-"Feyre Archeron",
-"Azriel",
-"Cassian",
-"Mor",
-"Amren",
-"Nesta Archeron",
-"Elain Archeron",
-"Tamlin",
-"Lucien Vanserra",
-"Violet Sorrengail",
-"Xaden Riorson",
-"Rhiannon Matthias",
-"Imogen Cardoso",
-"Andarna",
-"Tairn",
-"Elspeth Spindle",
-"Ravyn Yew",
-"Elm",
-"Emory Yew",
-"Ilara Yew",
-"Knight of Mirrors",
-"Knight of Masks",
-"Ronan Spindle",
-"Finnian Grey",
-"Rin Fang",
-
-];
+  console.log(TeamOptions) 
 
 
 
-  const filteredOptions = teamOptions.filter(
-    option =>
-      option.toLowerCase().includes(input.toLowerCase()) &&
-      !teamMembers.includes(option)
-  );
+  const filteredOptions = TeamOptions.filter(option => {
+  const fullName = `${option.user_fname} ${option.user_lname}`.toLowerCase();
+  const matchesInput = fullName.includes(input.toLowerCase());
+  const notSelected = !teamMembers.includes(option.id);
+  const isNotCurrentUser = option.id !== parseInt(userId || '0');
+  return matchesInput && notSelected && isNotCurrentUser;
+});
+
 
   const router = useRouter();
 
@@ -70,6 +102,11 @@ export default function CreateProject() {
 
         <h1 className="text-3xl font-bold text-center">Create Project</h1>
 
+        {error && (
+          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+            {error}
+          </div>
+        )}
         
         <section className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
@@ -95,21 +132,24 @@ export default function CreateProject() {
           <label className="text-sm font-medium text-gray-700">Team Members</label>
 
           <div className="flex flex-wrap gap-2">
-            {teamMembers.map((member) => (
-              <div
-                key={member}
-                className="flex items-center gap-2 bg-gray-200 text-gray-800 rounded-full px-3 py-1 text-sm"
-              >
-                {member}
-                <button
-                  onClick={() =>
-                    setTeamMembers(teamMembers.filter((m) => m !== member))
-                  }
+            {teamMembers.map((id) => {
+              const user = TeamOptions.find(u => u.id === id);
+              return (
+                <div
+                  key={id}
+                  className="flex items-center gap-2 bg-gray-200 text-gray-800 rounded-full px-3 py-1 text-sm"
                 >
-                  <X className="w-3 h-3" />
-                </button>
-              </div>
-            ))}
+                  {user?.user_fname} {user?.user_lname}
+                  <button
+                    onClick={() =>
+                      setTeamMembers(teamMembers.filter((m) => m !== id))
+                    }
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
           <InputBox
@@ -122,14 +162,16 @@ export default function CreateProject() {
           {input && (
         <ul className="">
             {filteredOptions.map((option) => (
+              
                 <li
-                    key={option}
+                    key={option.id}
                     onClick={() => {
-                        setTeamMembers([...teamMembers, option])
+                        setTeamMembers([...teamMembers, option.id])
+                        console.log(teamMembers)
                         setInput("")
                     }}
                 >
-                    {option}
+                    {option.user_fname} {option.user_lname}
                 </li>
             ))}
         </ul>
@@ -147,11 +189,6 @@ export default function CreateProject() {
                 key: "private",
                 title: "Private",
                 desc: "Only project members can see this project."
-              },
-              {
-                key: "internal",
-                title: "Internal",
-                desc: "Anyone in the organisation can view this project."
               },
               {
                 key: "public",
@@ -202,9 +239,7 @@ export default function CreateProject() {
         
         <div className="flex justify-end">
           <button className="bg-blue-400 text-slate-950 font-bold py-2 px-6 rounded-xl"
-            onClick={() => router.push(`/projectCreation/assignRoles`)}
-          
-          >
+            onClick={() => handleNext()}>
             Next
           </button>
         </div>

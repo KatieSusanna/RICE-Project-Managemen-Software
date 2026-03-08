@@ -1,9 +1,9 @@
 import type { NextRequest } from "next/server"
 
 export default async function proxy(req: NextRequest) {
-  const token = req.cookies.get("authjs.session-token" ) || req.cookies.get("__Secure-authjs.session-token")
-  //check to see if the session cookie exists 
-  //one for the dev environment and one for prod 
+  const token = req.cookies.get("authjs.session-token") ||  req.cookies.get("__Secure-authjs.session-token")
+  //check if the session cookie exists
+  //one for dev and one for prod 
    
   
 
@@ -16,7 +16,7 @@ export default async function proxy(req: NextRequest) {
     const newUrl = new URL("/login", req.nextUrl.origin)
     return Response.redirect(newUrl)
   }
-//if there is no session token and the path is not public, redirect to login page. 
+  //if there is no token an dthe path is not public redirect to login
 }
 export const config = {
   matcher: ["/((?!_next|favicon.ico|api).*)"],
