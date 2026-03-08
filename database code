@@ -86,3 +86,19 @@ CREATE TABLE task_history (
     FOREIGN KEY (task_id) REFERENCES tasks(task_id)
 );
 
+CREATE TABLE metrics (
+    metric_id SERIAL PRIMARY KEY,
+    metric_name VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE project_metrics (
+    PRIMARY KEY (project_id, metric_id),
+    project_id INTEGER NOT NULL,
+    metric_id INTEGER NOT NULL,
+    metric_description TEXT NOT NULL,
+    FOREIGN KEY (project_id) REFERENCES project(project_id),
+    FOREIGN KEY (metric_id) REFERENCES metrics(metric_id)
+);
+
+
+
