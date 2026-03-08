@@ -10,6 +10,8 @@ export default async function proxy(req: NextRequest) {
   const publicPaths = ["/createProfile", "/login"]
   const isPublic = publicPaths.includes(req.nextUrl.pathname)
 
+
+
   if (!token && !isPublic) {
     const newUrl = new URL("/login", req.nextUrl.origin)
     return Response.redirect(newUrl)
