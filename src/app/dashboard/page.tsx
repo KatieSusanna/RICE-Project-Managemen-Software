@@ -43,11 +43,11 @@ export default function Dashboard() {
             <div className={`flex flex-row gap-6 items-start`}>
 
             {/* recent projects component */}
-            <div className={`w-[400px] border border-blue-300 rounded-xl shadow-lg mt-6 ml-10`}>
+            <div className={`w-[400px] border border-blue-300 rounded-xl shadow-lg mt-6 ml-10 mb-6`}>
                 <h2 className={`ml-4 mt-4 text-xl`}>Recent Projects</h2>
 
                     {projects.map((project: any) => (
-                        <ProjectCard key={project.project_id} />
+                        <ProjectCard key={project.project_id} project={project} />
                     ))}
             </div>
         
