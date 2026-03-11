@@ -17,7 +17,6 @@ export default function Dashboard() {
             try {
                 const res = await fetch('/api/getProjects');
                 const data = await res.json();
-                console.log(data)
                 setProjects(data);
             } catch (error) {
                 console.error('Error fetching projects:', error);
@@ -25,18 +24,11 @@ export default function Dashboard() {
         }
 
         fetchProjects();
-
-        
         
         
     }, []);
 
-
-
     
-
-    
-
 
     return(
         //full page component - vertical container
@@ -54,10 +46,9 @@ export default function Dashboard() {
             <div className={`w-[400px] border border-blue-300 rounded-xl shadow-lg mt-6 ml-10`}>
                 <h2 className={`ml-4 mt-4 text-xl`}>Recent Projects</h2>
 
-                    <ProjectCard/>
-                    <ProjectCard/>
-                    <ProjectCard/>
-
+                    {projects.map((project: any) => (
+                        <ProjectCard key={project.project_id} />
+                    ))}
             </div>
         
             {/* open tasks component */}
