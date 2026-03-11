@@ -1,5 +1,6 @@
 import { sql } from '@vercel/postgres';
 
+
 export async function getUserByEmail(email: string) {
   try {
     const result = await sql`
@@ -25,7 +26,16 @@ export async function getUserByEmail(email: string) {
       return null;
     } }
 
-
-
-
-
+  export async function getUserProjects(userID: number) {
+    console.log(userID)
+    try { 
+      const projects = await sql`SELECT * FROM project 
+      JOIN project_members ON project.project_id = project_members.project_id 
+      WHERE project_members.user_id = ${userID}`;
+      return projects.rows;
+    } 
+    catch (error) {
+      console.error('Database error:', error);
+      return null;  
+      }
+    }
