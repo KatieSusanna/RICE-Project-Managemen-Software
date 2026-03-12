@@ -5,6 +5,7 @@ import { DndContext } from "@dnd-kit/core";
 import { useParams, useRouter } from "next/navigation";
 import { useDragAndDrop } from "../../../hooks/useDragAndDrop";
 import { useEffect, useState } from "react";
+import { set } from "zod";
 
 export default function KanbanBoard() {
     const router = useRouter();
@@ -12,6 +13,8 @@ export default function KanbanBoard() {
     const params = useParams<{ project_title: string }>();
     const projectTitle = decodeURIComponent(params.project_title);
     const [mounted, setMounted] = useState(false);
+
+    const [isOwner, setIsOwner] = useState(false);
 
     useEffect(() => {
         setMounted(true);
@@ -24,7 +27,7 @@ export default function KanbanBoard() {
             try {
                 const res = await fetch(`/api/getProjectInfo/${encodeURIComponent(projectTitle)}`);
                 const data = await res.json();
-                console.log(data);
+                setIsOwner(data.isOwner);
             } catch (error) {
                 console.error("Error fetching project info:", error);
             }
@@ -36,6 +39,8 @@ export default function KanbanBoard() {
     if (!mounted) {
         return null;
     }
+
+    
 
 
 
@@ -52,6 +57,11 @@ export default function KanbanBoard() {
                     className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md mr-4 hover:bg-blue-500">
                     View Metrics
                 </button>
+                {isOwner && (
+                    <button className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md hover:bg-blue-500">
+                        Edit Project
+                    </button>
+                )}
             </div>
             <div className="flex flex-row gap-6 pt-4 px-4 h-full items-stretch">
                 {columns.map((column) => (
