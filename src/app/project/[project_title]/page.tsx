@@ -4,10 +4,18 @@ import Column from "./components/column";
 import { DndContext } from "@dnd-kit/core";
 import { useRouter } from "next/navigation";
 import { useDragAndDrop } from "../../../hooks/useDragAndDrop";
+import { useEffect, useState } from "react";
 
 export default function KanbanBoard() {
     const router = useRouter();
     const { columns, handleDragEnd } = useDragAndDrop();
+
+
+    
+
+   
+
+
 
     return (
         <DndContext onDragEnd={handleDragEnd}>
