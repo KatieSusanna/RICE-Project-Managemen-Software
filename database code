@@ -102,3 +102,45 @@ CREATE TABLE project_metrics (
 
 
 
+
+ALTER TABLE project_members
+DROP CONSTRAINT IF EXISTS project_members_project_id_fkey;
+ALTER TABLE project_members
+ADD CONSTRAINT project_members_project_id_fkey
+FOREIGN KEY (project_id) REFERENCES project(project_id) ON DELETE CASCADE;
+
+ALTER TABLE sprint
+DROP CONSTRAINT IF EXISTS sprint_project_id_fkey;
+ALTER TABLE sprint
+ADD CONSTRAINT sprint_project_id_fkey
+FOREIGN KEY (project_id) REFERENCES project(project_id) ON DELETE CASCADE;
+
+ALTER TABLE tasks
+DROP CONSTRAINT IF EXISTS tasks_project_id_fkey;
+ALTER TABLE tasks
+ADD CONSTRAINT tasks_project_id_fkey
+FOREIGN KEY (project_id) REFERENCES project(project_id) ON DELETE CASCADE;
+
+ALTER TABLE tasks
+DROP CONSTRAINT IF EXISTS tasks_current_sprint_fkey;
+ALTER TABLE tasks
+ADD CONSTRAINT tasks_current_sprint_fkey
+FOREIGN KEY (current_sprint) REFERENCES sprint(sprint_id) ON DELETE CASCADE;
+
+ALTER TABLE task_history
+DROP CONSTRAINT IF EXISTS task_history_task_id_fkey;
+ALTER TABLE task_history
+ADD CONSTRAINT task_history_task_id_fkey
+FOREIGN KEY (task_id) REFERENCES tasks(task_id) ON DELETE CASCADE;
+
+ALTER TABLE task_history
+DROP CONSTRAINT IF EXISTS task_history_sprint_id_fkey;
+ALTER TABLE task_history
+ADD CONSTRAINT task_history_sprint_id_fkey
+FOREIGN KEY (sprint_id) REFERENCES sprint(sprint_id) ON DELETE CASCADE;
+
+ALTER TABLE project_metrics
+DROP CONSTRAINT IF EXISTS project_metrics_project_id_fkey;
+ALTER TABLE project_metrics
+ADD CONSTRAINT project_metrics_project_id_fkey
+FOREIGN KEY (project_id) REFERENCES project(project_id) ON DELETE CASCADE;
