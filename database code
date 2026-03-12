@@ -139,8 +139,8 @@ ALTER TABLE task_history
 ADD CONSTRAINT task_history_sprint_id_fkey
 FOREIGN KEY (sprint_id) REFERENCES sprint(sprint_id) ON DELETE CASCADE;
 
-ALTER TABLE project_metrics
+ALTER TABLE project_value_metrics
 DROP CONSTRAINT IF EXISTS project_metrics_project_id_fkey;
-ALTER TABLE project_metrics
+ALTER TABLE project_value_metrics
 ADD CONSTRAINT project_metrics_project_id_fkey
 FOREIGN KEY (project_id) REFERENCES project(project_id) ON DELETE CASCADE;
