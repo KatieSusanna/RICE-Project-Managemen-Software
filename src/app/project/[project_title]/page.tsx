@@ -3,7 +3,7 @@
 import Column from "./components/column";
 import { DndContext } from "@dnd-kit/core";
 import { useRouter } from "next/navigation";
-import { useDragAndDrop } from "../../hooks/useDragAndDrop";
+import { useDragAndDrop } from "../../../hooks/useDragAndDrop";
 
 export default function KanbanBoard() {
     const router = useRouter();
