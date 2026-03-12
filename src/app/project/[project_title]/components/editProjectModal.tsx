@@ -38,7 +38,17 @@ export default function EditProjectModal({
     const handleDelete = async () => {
         setIsLoading(true);
         try {
+            const response = await fetch('/api/deleteProject', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ projectId: project.id }),
+            });
+
+            if (!response.ok) throw new Error('Failed to delete project');
+
             onDelete();
+        } catch (error) {
+            console.error('Error deleting project:', error);
         } finally {
             setIsLoading(false);
         }
