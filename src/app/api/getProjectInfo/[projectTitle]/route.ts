@@ -2,6 +2,7 @@ import { auth } from '../../../../../auth';
 import { getProjectOwner } from '@/app/lib/data';
 import { getProjectInfo } from '@/app/lib/data';
 import { NextResponse } from 'next/server';
+import { ProjectInfo } from '@/app/project/[project_title]/types';
 
 
 export async function GET(request: Request, { params }: { params: { projectTitle: string } }) {
@@ -26,14 +27,24 @@ export async function GET(request: Request, { params }: { params: { projectTitle
         return NextResponse.json({ error: 'Project owner not found' }, { status: 404 });
     }
 
-    console.log("Project owner ID:", projectOwnerID.id);
     
 
-    // console.log(await getProjectOwner(Number(userId)))
+    console.log("Project owner ID:", projectOwnerID.id, "User ID:", userId);
+        const isOwner = Number(projectOwnerID.id) === Number(userId);
+    console.log("Is user the owner?", isOwner);
+
+    const responseData: ProjectInfo = {
+        id: projectInfo.project_id,
+        title: projectInfo.project_title,
+        description: projectInfo.project_description,
+        isOwner: isOwner,
+    };
+
+    
 
 
-
-    return NextResponse.json({ message: 'Project info fetched successfully' }, { status: 200 });    
+    return NextResponse.json(responseData, { status: 200 });    
+    
 
 
 
