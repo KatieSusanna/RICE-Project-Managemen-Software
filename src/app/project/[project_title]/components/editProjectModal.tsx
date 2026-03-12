@@ -20,6 +20,7 @@ export default function EditProjectModal({
     const [description, setDescription] = useState(project.description || "");
     const [isLoading, setIsLoading] = useState(false);
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     const handleSave = async () => {
         setIsLoading(true);
@@ -37,6 +38,7 @@ export default function EditProjectModal({
 
     const handleDelete = async () => {
         setIsLoading(true);
+        setError(null);
         try {
             const response = await fetch('/api/deleteProject', {
                 method: 'DELETE',
@@ -44,10 +46,16 @@ export default function EditProjectModal({
                 body: JSON.stringify({ projectId: project.id }),
             });
 
-            if (!response.ok) throw new Error('Failed to delete project');
+            const data = await response.json();
+
+            if (!response.ok) {
+                setError(data.error || 'Failed to delete project');
+                return;
+            }
 
             onDelete();
         } catch (error) {
+            setError('An unexpected error occurred');
             console.error('Error deleting project:', error);
         } finally {
             setIsLoading(false);
@@ -114,6 +122,9 @@ export default function EditProjectModal({
                         <p className="text-slate-950 mb-6">
                             Are you sure you want to delete this project? This action cannot be undone.
                         </p>
+                        {error && (
+                            <p className="text-red-500 text-sm mb-4">{error}</p>
+                        )}
                         <div className="flex gap-3 justify-end">
                             <button
                                 onClick={() => setShowDeleteConfirm(false)}
