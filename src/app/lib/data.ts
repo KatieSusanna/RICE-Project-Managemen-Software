@@ -39,3 +39,27 @@ export async function getUserByEmail(email: string) {
       return null;  
       }
     }
+
+    export async function getProjectInfo(projectTitle: string) {
+      try {
+        const projectInfo = await sql`SELECT * FROM project WHERE project_title = ${projectTitle}`;
+        return projectInfo.rows[0];
+      }
+      catch (error) {
+        console.error('Database error:', error);
+        return null;
+      }
+    }
+
+    export async function getProjectOwner(projectId: number) {
+      console.log("Getting project owner for project ID:", projectId);
+      try {
+        const ownerInfo = await sql`SELECT users.id, users.user_fname, users.user_lname 
+        FROM users JOIN project_members ON users.id = project_members.user_id WHERE project_members.role_id = 1 AND project_members.project_id = ${projectId}`;
+        console.log("Fetched project owner info from database:", ownerInfo.rows[0]);
+        return ownerInfo.rows[0];
+      } catch (error) {
+        console.error('Database error:', error);
+        return null;
+      } 
+    }

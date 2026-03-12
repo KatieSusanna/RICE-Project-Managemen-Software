@@ -2,18 +2,40 @@
 
 import Column from "./components/column";
 import { DndContext } from "@dnd-kit/core";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useDragAndDrop } from "../../../hooks/useDragAndDrop";
 import { useEffect, useState } from "react";
 
 export default function KanbanBoard() {
     const router = useRouter();
     const { columns, handleDragEnd } = useDragAndDrop();
+    const params = useParams<{ project_title: string }>();
+    const projectTitle = decodeURIComponent(params.project_title);
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
 
-    
+   useEffect(() => {
+        async function fetchProjectInfo() {
+            console.log("Fetching project info for:", projectTitle);
+            try {
+                const res = await fetch(`/api/getProjectInfo/${encodeURIComponent(projectTitle)}`);
+                const data = await res.json();
+                console.log(data);
+            } catch (error) {
+                console.error("Error fetching project info:", error);
+            }
+        }
 
-   
+        fetchProjectInfo();
+    }, [projectTitle]);
+
+    if (!mounted) {
+        return null;
+    }
 
 
 
