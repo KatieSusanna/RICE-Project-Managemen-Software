@@ -12,7 +12,7 @@ export async function GET(request: Request, { params }: { params: { projectTitle
     }
 
     const userId = session.user.id;
-       const { projectTitle: encodedTitle } = await params;
+    const { projectTitle: encodedTitle } = await params;
     const projectTitle = decodeURIComponent(encodedTitle);
     const projectInfo = await getProjectInfo(projectTitle);
     console.log("Project info fetched for title:", projectTitle, projectInfo);
@@ -27,11 +27,7 @@ export async function GET(request: Request, { params }: { params: { projectTitle
         return NextResponse.json({ error: 'Project owner not found' }, { status: 404 });
     }
 
-    
-
-    console.log("Project owner ID:", projectOwnerID.id, "User ID:", userId);
-        const isOwner = Number(projectOwnerID.id) === Number(userId);
-    console.log("Is user the owner?", isOwner);
+    const isOwner = Number(projectOwnerID.id) === Number(userId);
 
     const responseData: ProjectInfo = {
         id: projectInfo.project_id,
@@ -39,9 +35,6 @@ export async function GET(request: Request, { params }: { params: { projectTitle
         description: projectInfo.project_description,
         isOwner: isOwner,
     };
-
-    
-
 
     return NextResponse.json(responseData, { status: 200 });    
     

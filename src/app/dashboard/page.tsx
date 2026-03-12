@@ -28,8 +28,6 @@ export default function Dashboard() {
         
     }, []);
 
-    
-
     return(
         //full page component - vertical container
         <div className={`flex flex-col pt-4 px-4 h-full`}>
