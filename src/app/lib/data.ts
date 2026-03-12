@@ -27,7 +27,7 @@ export async function getUserByEmail(email: string) {
     } }
 
   export async function getUserProjects(userID: number) {
-    console.log(userID)
+   
     try { 
       const projects = await sql`SELECT * FROM project 
       JOIN project_members ON project.project_id = project_members.project_id 
