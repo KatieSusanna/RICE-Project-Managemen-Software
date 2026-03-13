@@ -1,18 +1,38 @@
-'use client'
-
+'use client';
 import ProjectCard from "../components/projectCard";
 import TaskCard from "../components/taskCard";
 import {gowun_dodum} from "@/app/UI/fonts";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+
+
+
 
 export default function Dashboard() {
     const router = useRouter();
+    const [projects, setProjects] = useState([]);
+
+    useEffect(() => {
+        async function fetchProjects() {
+            try {
+                const res = await fetch('/api/getProjects');
+                const data = await res.json();
+                setProjects(data);
+            } catch (error) {
+                console.error('Error fetching projects:', error);
+            }
+        }
+
+        fetchProjects();
+        
+        
+    }, []);
 
     return(
         //full page component - vertical container
         <div className={`flex flex-col pt-4 px-4 h-full`}>
             <div className={`flex flex-row justify-between items-center`}>
-            <h1 className={`${gowun_dodum.className} text-3xl`}>Welcome back user 👋</h1>
+            <h1 className={`${gowun_dodum.className} text-3xl`}>Welcome back user👋</h1>
             <button className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md w-32 mt-4 text-md`}
             onClick={() => router.push("/projectCreation/createProject")}>
                 Create New Project
@@ -21,13 +41,12 @@ export default function Dashboard() {
             <div className={`flex flex-row gap-6 items-start`}>
 
             {/* recent projects component */}
-            <div className={`w-[400px] border border-blue-300 rounded-xl shadow-lg mt-6 ml-10`}>
+            <div className={`w-[400px] border border-blue-300 rounded-xl shadow-lg mt-6 ml-10 mb-6`}>
                 <h2 className={`ml-4 mt-4 text-xl`}>Recent Projects</h2>
 
-                    <ProjectCard/>
-                    <ProjectCard/>
-                    <ProjectCard/>
-
+                    {projects.map((project: any) => (
+                        <ProjectCard key={project.project_id} project={project} />
+                    ))}
             </div>
         
             {/* open tasks component */}
