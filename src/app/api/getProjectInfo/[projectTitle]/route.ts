@@ -3,6 +3,7 @@ import { getProjectOwner } from '@/app/lib/data';
 import { getProjectInfo } from '@/app/lib/data';
 import { NextResponse } from 'next/server';
 import { ProjectInfo } from '@/app/project/[project_title]/types';
+import { sql } from '@vercel/postgres';
 
 
 export async function GET(request: Request, { params }: { params: { projectTitle: string } }) {
@@ -28,11 +29,18 @@ export async function GET(request: Request, { params }: { params: { projectTitle
     }
 
     const isOwner = Number(projectOwnerID.id) === Number(userId);
+    const projectMembers = await sql`
+        SELECT user_id
+        FROM project_members
+        WHERE project_id = ${projectInfo.project_id}
+        AND role_id = 2
+    `;
 
     const responseData: ProjectInfo = {
         id: projectInfo.project_id,
         title: projectInfo.project_title,
         description: projectInfo.project_description,
+        teamMembers: projectMembers.rows.map((row) => Number(row.user_id)),
         isOwner: isOwner,
     };
 

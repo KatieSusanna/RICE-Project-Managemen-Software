@@ -56,6 +56,7 @@ export default function KanbanBoard() {
                     projectId: updatedProject.id,
                     title: updatedProject.title,
                     description: updatedProject.description,
+                    teamMembers: updatedProject.teamMembers,
                 }),
             });
 

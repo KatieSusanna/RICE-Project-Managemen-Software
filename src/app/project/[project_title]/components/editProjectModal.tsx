@@ -1,7 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 import { ProjectInfo } from "../types";
+
+type UserRow = {
+    id: number;
+    user_fname: string;
+    user_lname: string;
+};
 
 interface EditProjectModalProps {
     project: ProjectInfo;
@@ -18,9 +25,56 @@ export default function EditProjectModal({
 }: EditProjectModalProps) {
     const [title, setTitle] = useState(project.title);
     const [description, setDescription] = useState(project.description || "");
+    const [input, setInput] = useState("");
+    const [teamMembers, setTeamMembers] = useState<number[]>(project.teamMembers || []);
+    const [teamOptions, setTeamOptions] = useState<UserRow[]>([]);
+    const [userId, setUserId] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        async function fetchSession() {
+            try {
+                const res = await fetch('/api/auth/session', { cache: 'no-store' });
+                if (!res.ok) return;
+
+                const session = await res.json();
+                if (session?.user?.id) {
+                    setUserId(String(session.user.id));
+                }
+            } catch (sessionError) {
+                console.error('Error fetching session:', sessionError);
+            }
+        }
+
+        async function fetchUsers() {
+            try {
+                const res = await fetch('/api/getUsers');
+                const data: UserRow[] = await res.json();
+                setTeamOptions(data);
+            } catch (usersError) {
+                console.error('Error fetching users:', usersError);
+                setTeamOptions([]);
+            }
+        }
+
+        fetchSession();
+        fetchUsers();
+    }, []);
+
+    useEffect(() => {
+        setTeamMembers(project.teamMembers || []);
+    }, [project.teamMembers]);
+
+    const filteredOptions = teamOptions.filter((option) => {
+        const fullName = `${option.user_fname} ${option.user_lname}`.toLowerCase();
+        const matchesInput = fullName.includes(input.toLowerCase());
+        const notSelected = !teamMembers.includes(option.id);
+        const isNotCurrentUser = option.id !== parseInt(userId || '0');
+
+        return matchesInput && notSelected && isNotCurrentUser;
+    });
 
     const handleSave = async () => {
         setIsLoading(true);
@@ -29,6 +83,7 @@ export default function EditProjectModal({
                 ...project,
                 title,
                 description,
+                teamMembers,
             };
             onSave(updatedProject);
         } finally {
@@ -91,6 +146,57 @@ export default function EditProjectModal({
                                 rows={4}
                                 className="w-full px-3 py-2 border border-blue-300 rounded-md bg-white text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-400"
                             />
+                        </div>
+
+                        <div className="mb-6">
+                            <label className="block text-sm font-medium text-slate-950 mb-2">
+                                Team Members
+                            </label>
+
+                            <div className="flex flex-wrap gap-2 mb-3">
+                                {teamMembers.map((id) => {
+                                    const user = teamOptions.find((u) => u.id === id);
+                                    return (
+                                        <div
+                                            key={id}
+                                            className="flex items-center gap-2 bg-gray-200 text-gray-800 rounded-full px-3 py-1 text-sm"
+                                        >
+                                            {user?.user_fname} {user?.user_lname}
+                                            <button
+                                                onClick={() => setTeamMembers(teamMembers.filter((m) => m !== id))}
+                                                className="hover:text-red-500"
+                                            >
+                                                <X className="w-3 h-3" />
+                                            </button>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+
+                            <input
+                                type="text"
+                                value={input}
+                                onChange={(e) => setInput(e.target.value)}
+                                placeholder="Add team members"
+                                className="w-full px-3 py-2 border border-blue-300 rounded-md bg-white text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            />
+
+                            {input && (
+                                <ul className="mt-2 border border-blue-200 rounded-md bg-white max-h-36 overflow-auto">
+                                    {filteredOptions.map((option) => (
+                                        <li
+                                            key={option.id}
+                                            onClick={() => {
+                                                setTeamMembers([...teamMembers, option.id]);
+                                                setInput("");
+                                            }}
+                                            className="px-3 py-2 cursor-pointer hover:bg-blue-50 text-slate-900"
+                                        >
+                                            {option.user_fname} {option.user_lname}
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
                         </div>
 
                         <div className="flex gap-3 justify-end">
