@@ -1,18 +1,22 @@
 import { auth } from '../../../../../auth';
 import { getProjectOwner } from '@/app/lib/data';
 import { getProjectInfo } from '@/app/lib/data';
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { ProjectInfo } from '@/app/project/[project_title]/types';
 import { sql } from '@vercel/postgres';
 
 
-export async function GET(request: Request, { params }: { params: { projectTitle: string } }) {
+export async function GET(
+    request: NextRequest,
+    context: { params: Promise<{ projectTitle: string }> }
+) {
     const session = await auth();
     if (!session?.user) {
         return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
     const userId = session.user.id;
+    const { params } = context;
     const { projectTitle: encodedTitle } = await params;
     const projectTitle = decodeURIComponent(encodedTitle);
     const projectInfo = await getProjectInfo(projectTitle);
