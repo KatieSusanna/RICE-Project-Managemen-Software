@@ -21,11 +21,15 @@ export async function POST(request: Request) {
         return new Response(JSON.stringify({ error: 'All fields are required' }), { status: 400 });
     }
 
-    const existingProject = await sql `SELECT project_title FROM project WHERE project_title = ${projectTitle} LIMIT 1`;
-    if (existingProject.rows.length > 0) {
-        return new Response(JSON.stringify({ error: 'Project title already exists' }), { status: 400 });
+    try {
+        const existingProject = await sql `SELECT project_title FROM project WHERE project_title = ${projectTitle} LIMIT 1`;
+        if (existingProject.rows.length > 0) {
+            return new Response(JSON.stringify({ error: 'Project title already exists' }), { status: 400 });
+        }
+    } catch (error) {
+        console.error('Database error:', error);
+        return new Response(JSON.stringify({ error: 'Failed to check for existing project' }), { status: 500 });
     }
-
     let projectId: number;
 
     const client = await db.connect();

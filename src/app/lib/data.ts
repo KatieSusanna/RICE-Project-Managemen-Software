@@ -22,7 +22,7 @@ export async function getUserByEmail(email: string) {
     }
     catch (error) {
       console.error("Database error:", error);
-      return [];
+      return null;
     } }
 
 
