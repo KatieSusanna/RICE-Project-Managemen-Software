@@ -47,7 +47,7 @@ export default function KanbanBoard() {
 
     const handleSaveProject = async (updatedProject: ProjectInfo) => {
         try {
-            const response = await fetch(`/api/updateProject`, {
+            const response = await fetch(`/api/editProject`, {
                 method: "PUT",
                 headers: {
                     "Content-Type": "application/json",
