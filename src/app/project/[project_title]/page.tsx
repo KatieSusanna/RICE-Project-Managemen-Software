@@ -6,7 +6,6 @@ import { DndContext } from "@dnd-kit/core";
 import { useParams, useRouter } from "next/navigation";
 import { useDragAndDrop } from "../../../hooks/useDragAndDrop";
 import { useEffect, useState } from "react";
-import { set } from "zod";
 import { ProjectInfo } from "./types";
 
 export default function KanbanBoard() {

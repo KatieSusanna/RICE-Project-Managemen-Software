@@ -16,7 +16,7 @@ export async function POST(request: Request) {
 
     try {
         validatedEmail = z.email({ pattern: z.regexes.email }).parse(email);
-    } catch (error) {
+    } catch {
         
         return new Response(JSON.stringify({ error: 'Invalid email format' }), { status: 400 });
     }
