@@ -47,7 +47,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           return null
         }
         
-          const { password_hash, ...userWithoutPassword } = user;
+          const userWithoutPassword = { ...user };
+          delete userWithoutPassword.password_hash;
           return userWithoutPassword;
       }
     })

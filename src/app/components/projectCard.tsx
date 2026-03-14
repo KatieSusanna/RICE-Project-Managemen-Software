@@ -1,5 +1,11 @@
 import { useRouter } from "next/navigation";
-export default function ProjectCard({ project }: { project: any }) {
+
+type ProjectCardData = {
+    project_id: number;
+    project_title: string;
+};
+
+export default function ProjectCard({ project }: { project: ProjectCardData }) {
     const router = useRouter();
 
     return (

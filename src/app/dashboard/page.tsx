@@ -5,18 +5,23 @@ import {gowun_dodum} from "@/app/UI/fonts";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+type Project = {
+    project_id: number;
+    project_title: string;
+};
+
 
 
 
 export default function Dashboard() {
     const router = useRouter();
-    const [projects, setProjects] = useState([]);
+    const [projects, setProjects] = useState<Project[]>([]);
 
     useEffect(() => {
         async function fetchProjects() {
             try {
                 const res = await fetch('/api/getProjects');
-                const data = await res.json();
+                const data: Project[] = await res.json();
                 setProjects(data);
             } catch (error) {
                 console.error('Error fetching projects:', error);
@@ -44,7 +49,7 @@ export default function Dashboard() {
             <div className={`w-[400px] border border-blue-300 rounded-xl shadow-lg mt-6 ml-10 mb-6`}>
                 <h2 className={`ml-4 mt-4 text-xl`}>Recent Projects</h2>
 
-                    {projects.map((project: any) => (
+                    {projects.map((project) => (
                         <ProjectCard key={project.project_id} project={project} />
                     ))}
             </div>
