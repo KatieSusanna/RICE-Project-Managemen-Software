@@ -1,6 +1,11 @@
+"use client";
+import { useState } from "react";
 import BacklogTask from "./components/backlogTask";
+import Modal from "./components/CreateTask";
 
 export default function Backlog() {
+  const [showModal, setShowModal] = useState(false);
+
   const sprintTasks = [
     "Set up project structure",
     "Configure CI/CD pipeline",
@@ -18,31 +23,40 @@ export default function Backlog() {
 
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] px-0 sm:px-8 py-8">
-      <div className="max-w-2xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8 text-center">Backlog</h1>
-        <section className="mb-10">
-          <div className="flex items-center mb-4">
-            <span className="h-8 w-1 bg-blue-400 rounded-full mr-3"></span>
-            <h2 className="text-2xl font-semibold">Sprint Backlog</h2>
+      <div className="max-w-2xl mx-auto relative">
+        <button
+          className="absolute right-0 top-0 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md shadow transition focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 z-10"
+          onClick={() => setShowModal(true)}
+        >
+          + New Task
+        </button>
+            <h1 className="text-4xl font-bold mb-8 text-center">Backlog</h1>
+            <section className="mb-10">
+              <div className="flex items-center mb-4">
+                <span className="h-8 w-1 bg-blue-400 rounded-full mr-3"></span>
+                <h2 className="text-2xl font-semibold">Sprint Backlog</h2>
+              </div>
+              <div className="flex flex-col gap-3">
+                {sprintTasks.map((task, index) => (
+                  <BacklogTask key={index} taskTitle={task} />
+                ))}
+              </div>
+            </section>
+            <section>
+              <div className="flex items-center mb-4">
+                <span className="h-8 w-1 bg-fuchsia-400 rounded-full mr-3"></span>
+                <h2 className="text-2xl font-semibold">Product Backlog</h2>
+              </div>
+              <div className="flex flex-col gap-3">
+                {productTasks.map((task, index) => (
+                  <BacklogTask key={index} taskTitle={task} />
+                ))}
+              </div>
+            </section>
           </div>
-          <div className="flex flex-col gap-3">
-            {sprintTasks.map((task, index) => (
-              <BacklogTask key={index} taskTitle={task} />
-            ))}
-          </div>
-        </section>
-        <section>
-          <div className="flex items-center mb-4">
-            <span className="h-8 w-1 bg-fuchsia-400 rounded-full mr-3"></span>
-            <h2 className="text-2xl font-semibold">Product Backlog</h2>
-          </div>
-          <div className="flex flex-col gap-3">
-            {productTasks.map((task, index) => (
-              <BacklogTask key={index} taskTitle={task} />
-            ))}
-          </div>
-        </section>
-      </div>
-    </main>
-  );
-}
+          <Modal show={showModal} onClose={() => setShowModal(false)}>
+            <h3 className="text-lg font-semibold mb-4">New Task (placeholder)</h3>
+          </Modal>
+        </main>
+      );
+    }
