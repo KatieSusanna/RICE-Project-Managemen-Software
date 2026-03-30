@@ -11,38 +11,77 @@ type ModalProps = {
 export default function Modal({ show, onClose, children }: ModalProps) {
   if (!show) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-      <div className="bg-white rounded-2xl shadow-xl border border-gray-200 p-8 min-w-[320px] relative transition-all duration-300">
-        <InputBox id="taskTitle" type="text" placeholder="Task Title" />
-        <input id="taskDescription" placeholder="Task Description" className="w-full h-24 p-2 border rounded mt-4 border text-gray-900 border border-gray-500" />
-        <div className="flex justify-center mt-4">
-          <div className="grid grid-cols-2 gap-8">
-            <div className="flex items-center gap-2">
-              <label htmlFor="score-R" className="text-gray-700 font-semibold">R</label>
-              <ScoreInput id="score-R" />
-            </div>
-            <div className="flex items-center gap-2">
-              <label htmlFor="score-I" className="text-gray-700 font-semibold">I</label>
-              <ScoreInput id="score-I" />
-            </div>
-            <div className="flex items-center gap-2">
-              <label htmlFor="score-C" className="text-gray-700 font-semibold">C</label>
-              <ScoreInput id="score-C" />
-            </div>
-            <div className="flex items-center gap-2">
-              <label htmlFor="score-E" className="text-gray-700 font-semibold">E</label>
-              <ScoreInput id="score-E" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 font-sans">
+      <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 p-10 min-w-[350px] max-w-[95vw] w-full sm:w-[400px] relative transition-all duration-300">
+        <div className="absolute right-8 top-8">
+          <select
+            defaultValue="todo"
+            className="px-3 py-1 rounded font-semibold text-sm shadow border focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition outline-none"
+            style={{
+              backgroundColor: 'var(--status-bg, #f3f4f6)',
+              color: 'var(--status-color, #374151)'
+            }}
+            onChange={e => {
+              const colorMap = {
+                todo: ['#f3f4f6', '#374151'],
+                'in-progress': ['#fef9c3', '#b45309'],
+                done: ['#d1fae5', '#047857'],
+                blocked: ['#fee2e2', '#b91c1c']
+              };
+              type Status = keyof typeof colorMap;
+              const status = e.target.value as Status;
+              const [bg, color] = colorMap[status] || colorMap.todo;
+              e.target.style.setProperty('--status-bg', bg);
+              e.target.style.setProperty('--status-color', color);
+            }}
+          >
+            <option value="todo" style={{ backgroundColor: '#f3f4f6', color: '#374151' }}>To do</option>
+            <option value="in-progress" style={{ backgroundColor: '#fef9c3', color: '#b45309' }}>In Progress</option>
+            <option value="done" style={{ backgroundColor: '#d1fae5', color: '#047857' }}>Done</option>
+            <option value="blocked" style={{ backgroundColor: '#fee2e2', color: '#b91c1c' }}>Blocked</option>
+          </select>
+        </div>
+        <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center tracking-tight">Create Task</h2>
+        <div className="space-y-5">
+          <InputBox id="taskTitle" type="text" placeholder="Task Title" className="w-full text-base" />
+          <textarea id="taskDescription" placeholder="Task Description" rows={3} className="w-full p-3 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-blue-200 focus:border-blue-400 resize-none transition" />
+          <div>
+            <div className="grid grid-cols-2 gap-6">
+              <div className="flex items-center gap-2">
+                <label htmlFor="score-R" className="text-gray-600 font-medium text-base">R</label>
+                <ScoreInput id="score-R" />
+              </div>
+              <div className="flex items-center gap-2">
+                <label htmlFor="score-I" className="text-gray-600 font-medium text-base">I</label>
+                <ScoreInput id="score-I" />
+              </div>
+              <div className="flex items-center gap-2">
+                <label htmlFor="score-C" className="text-gray-600 font-medium text-base">C</label>
+                <ScoreInput id="score-C" />
+              </div>
+              <div className="flex items-center gap-2">
+                <label htmlFor="score-E" className="text-gray-600 font-medium text-base">E</label>
+                <ScoreInput id="score-E" />
+              </div>
             </div>
           </div>
         </div>
-
-        <button
-          className="mt-4 px-4 py-2 bg-blue-500 text-white rounded shadow-md hover:bg-blue-600 absolute right-4 top-4 transition-all duration-200 focus:ring-2 focus:ring-blue-400 focus:outline-none"
-          onClick={onClose}
-        >
-          Close
-        </button>
-        
+        <div className="flex justify-end gap-3 mt-10">
+          <button
+            className="px-5 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition-all duration-200 focus:ring-2 focus:ring-blue-300 focus:outline-none font-semibold text-base"
+            // TODO: Add save logic here
+            type="button"
+          >
+            Save
+          </button>
+          <button
+            className="px-5 py-2 bg-gray-200 text-gray-700 rounded-lg shadow hover:bg-gray-300 transition-all duration-200 focus:ring-2 focus:ring-gray-300 focus:outline-none font-semibold text-base"
+            onClick={onClose}
+            type="button"
+          >
+            Close
+          </button>
+        </div>
       </div>
     </div>
   );
