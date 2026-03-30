@@ -1,15 +1,14 @@
 type BacklogTaskProps = {
-  taskTitle: string
-}
+  taskTitle: string;
+};
 
 export default function BacklogTask({ taskTitle }: BacklogTaskProps) {
   return (
-    <div className="grid grid-cols-[1fr_3fr_2fr_1fr_1fr] p-4 bg-slate-500 rounded-md border-gray-300 text-center w-300 pr-4 mb-2">
-      <h2 className="bg-fuchsia-500 rounded-sm">Task ID</h2>
-      <h2>{taskTitle}</h2>
-      <h2>Task status</h2>
-      <h2>Task priority</h2>
-      <h2>Task assignee</h2>
+    <div className="w-full bg-slate-100 rounded-md shadow-sm border border-slate-200 flex flex-row items-center px-4 py-3 hover:shadow-md transition">
+      <span className="text-base font-medium text-slate-700 flex-1 text-left truncate">{taskTitle}</span>
+      <span className="text-xs text-slate-500 ml-4">Status</span>
+      <span className="text-xs text-slate-500 ml-4">Priority</span>
+      <span className="text-xs text-slate-500 ml-4">Assignee</span>
     </div>
-  )
+  );
 }

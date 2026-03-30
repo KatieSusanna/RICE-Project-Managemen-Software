@@ -102,7 +102,6 @@ CREATE TABLE project_metrics (
 
 
 
-
 ALTER TABLE project_members
 DROP CONSTRAINT IF EXISTS project_members_project_id_fkey;
 ALTER TABLE project_members

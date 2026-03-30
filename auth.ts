@@ -3,9 +3,15 @@ import NextAuth from "next-auth"
 import Credentials from "next-auth/providers/credentials"
 import { getUserByEmail } from "@/app/lib/data"
 import bcrypt from 'bcrypt';
+import { Pool } from "@neondatabase/serverless"
+import NeonAdapter from "@auth/neon-adapter"
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL })
 
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  adapter: NeonAdapter(pool),
+  session: { strategy: "jwt" },
   callbacks: {
     authorized: async ({auth}) => {
       return !!auth

@@ -101,7 +101,7 @@ export default function KanbanBoard() {
                 <h1 className="text-3xl pt-1 ml-5">{projectInfo?.title || "Project title"}</h1>
                 <button
                     className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md ml-auto mr-4 hover:bg-blue-500"
-                    onClick={() => router.push("/kanban-board/backlog")}>
+                    onClick={() => router.push(`/project/${encodeURIComponent(projectTitle)}/backlog`)}>
                     View Backlog
                 </button>
                 <button
