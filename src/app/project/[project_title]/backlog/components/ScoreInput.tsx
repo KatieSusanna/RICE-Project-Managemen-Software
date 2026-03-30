@@ -5,10 +5,11 @@ import { useState } from 'react';
 
 type ScoreInputProps = {
   id?: string;
+  value: string | number;
+  onChange: (value: string | number) => void;
 };
 
-export default function ScoreInput({ id }: ScoreInputProps) {
-  const [selected, setSelected] = useState<string | number>("");
+export default function ScoreInput({ id, value, onChange }: ScoreInputProps) {
   const options = [1, 2, 3, 5, 8, 13];
 
   return (
@@ -18,7 +19,7 @@ export default function ScoreInput({ id }: ScoreInputProps) {
           <>
             <MenuButton className="w-full flex items-center justify-between gap-1 rounded border border-gray-300 bg-gray-100 px-2 py-1 text-sm font-medium text-gray-800 hover:bg-gray-200 focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition min-h-7">
               <span className="w-full text-center truncate select-none">
-                {selected || <span className="text-gray-400">Select</span>}
+                {value || <span className="text-gray-400">Select</span>}
               </span>
               <LucideChevronDown aria-hidden="true" className="ml-1 size-3 text-gray-400" />
             </MenuButton>
@@ -32,7 +33,7 @@ export default function ScoreInput({ id }: ScoreInputProps) {
                     {({ active }) => (
                       <button
                         type="button"
-                        onClick={() => setSelected(option)}
+                        onClick={() => onChange(option)}
                         className={`block w-full text-center px-2 py-1 text-sm rounded ${active ? 'bg-blue-100 text-blue-700' : 'text-gray-800'}`}
                       >
                         {option}

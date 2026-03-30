@@ -1,19 +1,50 @@
 import React from "react";
 import InputBox from "@/app/components/InputBox";
 import ScoreInput from "./ScoreInput";
+import lucideInfo, { LucideInfo } from "lucide-react";
 
 type ModalProps = {
   show: boolean;
   onClose: () => void;
   children: React.ReactNode;
+  projectTitle: string;
 };
 
-export default function Modal({ show, onClose, children }: ModalProps) {
+export default function Modal({ show, onClose, children, projectTitle }: ModalProps) {
+  const [scoreR, setScoreR] = React.useState<string | number>("");
+  const [scoreI, setScoreI] = React.useState<string | number>("");
+  const [scoreC, setScoreC] = React.useState<string | number>("");
+  const [scoreE, setScoreE] = React.useState<string | number>("");
+  const [taskTitle, setTaskTitle] = React.useState("");
+  const [taskDescription, setTaskDescription] = React.useState("");
+
   if (!show) return null;
+
+  async function handleSave() {
+    try {
+      const Response = await fetch(`/api/createTask`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          title: taskTitle,
+          description: taskDescription,
+          projectTitle: projectTitle,
+          scoreR: scoreR,
+          scoreI: scoreI,
+          scoreC: scoreC,
+          scoreE: scoreE
+        })
+      });
+    } catch (error) {
+      console.error("Error creating task:", error);
+    }
+  }
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 font-sans">
-      <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 p-10 min-w-[350px] max-w-[95vw] w-full sm:w-[400px] relative transition-all duration-300">
-        <div className="absolute right-8 top-8">
+      <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 p-10 min-w-[420px] max-w-[98vw] w-full sm:w-[520px] relative transition-all duration-300">
+        <div className="flex justify-end mb-2">
           <select
             defaultValue="todo"
             className="px-3 py-1 rounded font-semibold text-sm shadow border focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition outline-none"
@@ -43,33 +74,51 @@ export default function Modal({ show, onClose, children }: ModalProps) {
         </div>
         <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center tracking-tight">Create Task</h2>
         <div className="space-y-5">
-          <InputBox id="taskTitle" type="text" placeholder="Task Title" className="w-full text-base" />
-          <textarea id="taskDescription" placeholder="Task Description" rows={3} className="w-full p-3 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-blue-200 focus:border-blue-400 resize-none transition" />
-          <div>
+          <InputBox
+            id="taskTitle"
+            type="text"
+            placeholder="Task Title"
+            className="w-full text-base"
+            value={taskTitle}
+            onChange={e => setTaskTitle(e.target.value)}
+          />
+          <textarea
+            id="taskDescription"
+            placeholder="Task Description"
+            rows={3}
+            className="w-full p-3 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-blue-200 focus:border-blue-400 resize-none transition"
+            value={taskDescription}
+            onChange={e => setTaskDescription(e.target.value)}
+          />
+          <div className="flex justify-center">
             <div className="grid grid-cols-2 gap-6">
               <div className="flex items-center gap-2">
+                <LucideInfo className="size-4 text-gray-400" />
                 <label htmlFor="score-R" className="text-gray-600 font-medium text-base">R</label>
-                <ScoreInput id="score-R" />
+                <ScoreInput id="score-R" value={scoreR} onChange={setScoreR} />
               </div>
               <div className="flex items-center gap-2">
+                <LucideInfo className="size-4 text-gray-400" />
                 <label htmlFor="score-I" className="text-gray-600 font-medium text-base">I</label>
-                <ScoreInput id="score-I" />
+                <ScoreInput id="score-I" value={scoreI} onChange={setScoreI} />
               </div>
               <div className="flex items-center gap-2">
+                <LucideInfo className="size-4 text-gray-400" />
                 <label htmlFor="score-C" className="text-gray-600 font-medium text-base">C</label>
-                <ScoreInput id="score-C" />
+                <ScoreInput id="score-C" value={scoreC} onChange={setScoreC} />
               </div>
               <div className="flex items-center gap-2">
+                <LucideInfo className="size-4 text-gray-400" />
                 <label htmlFor="score-E" className="text-gray-600 font-medium text-base">E</label>
-                <ScoreInput id="score-E" />
+                <ScoreInput id="score-E" value={scoreE} onChange={setScoreE} />
               </div>
             </div>
           </div>
         </div>
-        <div className="flex justify-end gap-3 mt-10">
+        <div className="flex justify-center gap-3 mt-10">
           <button
             className="px-5 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition-all duration-200 focus:ring-2 focus:ring-blue-300 focus:outline-none font-semibold text-base"
-            // TODO: Add save logic here
+            onClick={() => { handleSave(); onClose(); }}
             type="button"
           >
             Save
