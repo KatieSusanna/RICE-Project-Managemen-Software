@@ -2,6 +2,7 @@ import React from "react";
 import InputBox from "@/app/components/InputBox";
 import ScoreInput from "./ScoreInput";
 import lucideInfo, { LucideInfo } from "lucide-react";
+import { useState } from "react";
 
 type ModalProps = {
   show: boolean;
@@ -11,12 +12,13 @@ type ModalProps = {
 };
 
 export default function Modal({ show, onClose, children, projectTitle }: ModalProps) {
-  const [scoreR, setScoreR] = React.useState<string | number>("");
-  const [scoreI, setScoreI] = React.useState<string | number>("");
-  const [scoreC, setScoreC] = React.useState<string | number>("");
-  const [scoreE, setScoreE] = React.useState<string | number>("");
-  const [taskTitle, setTaskTitle] = React.useState("");
-  const [taskDescription, setTaskDescription] = React.useState("");
+  const [scoreR, setScoreR] = useState<string | number>("");
+  const [scoreI, setScoreI] = useState<string | number>("");
+  const [scoreC, setScoreC] = useState<string | number>("");
+  const [scoreE, setScoreE] = useState<string | number>("");
+  const [taskTitle, setTaskTitle] = useState("");
+  const [taskDescription, setTaskDescription] = useState("");
+  const [taskStatus, setTaskStatus] = useState("todo");
 
   if (!show) return null;
 
@@ -34,7 +36,8 @@ export default function Modal({ show, onClose, children, projectTitle }: ModalPr
           scoreR: scoreR,
           scoreI: scoreI,
           scoreC: scoreC,
-          scoreE: scoreE
+          scoreE: scoreE,
+          taskStatus: taskStatus
         })
       });
     } catch (error) {
@@ -55,12 +58,13 @@ export default function Modal({ show, onClose, children, projectTitle }: ModalPr
             onChange={e => {
               const colorMap = {
                 todo: ['#f3f4f6', '#374151'],
-                'in-progress': ['#fef9c3', '#b45309'],
+                "in-progress": ['#fef9c3', '#b45309'],
                 done: ['#d1fae5', '#047857'],
                 blocked: ['#fee2e2', '#b91c1c']
               };
               type Status = keyof typeof colorMap;
               const status = e.target.value as Status;
+              setTaskStatus(status);
               const [bg, color] = colorMap[status] || colorMap.todo;
               e.target.style.setProperty('--status-bg', bg);
               e.target.style.setProperty('--status-color', color);
