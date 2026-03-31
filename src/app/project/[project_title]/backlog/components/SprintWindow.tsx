@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 type SprintWindowProps = { 
     show: boolean;
@@ -6,11 +6,30 @@ type SprintWindowProps = {
     children?: React.ReactNode;
 };
 
+function getTodayISO() {
+    return new Date().toISOString().split("T")[0];
+}
+
+function getFutureISO(days: number) {
+    const date = new Date();
+    date.setDate(date.getDate() + days);
+    return date.toISOString().split("T")[0];
+}
+
 export default function SprintWindow({ show, onClose }: SprintWindowProps) {
     const [sprintName, setSprintName] = useState("");
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
     const [error, setError] = useState("");
+
+    useEffect(() => {
+        if (show) {
+            const today = getTodayISO();
+            const twoWeeks = getFutureISO(14);
+            setStartDate(today);
+            setEndDate(twoWeeks);
+        }
+    }, [show]);
 
     if (!show) return null;
 
