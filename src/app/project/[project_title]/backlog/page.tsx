@@ -1,10 +1,15 @@
 "use client";
 import { useState } from "react";
 import BacklogTask from "./components/backlogTask";
-import Modal from "./components/CreateTask";
+import CreateTaskWindow from "./components/CreateTaskWindow";
+import { useParams, useRouter } from "next/navigation";
 
 export default function Backlog() {
   const [showModal, setShowModal] = useState(false);
+  const params = useParams();
+  const projectTitle = decodeURIComponent(typeof params.project_title === "string" ? params.project_title : "");
+
+  console.log("Backlog component rendered for project:", projectTitle);
 
   const sprintTasks = [
     "Set up project structure",
@@ -20,6 +25,8 @@ export default function Backlog() {
     "Set up logging and monitoring",
     "Prepare deployment configuration",
   ];
+
+ 
 
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] px-0 sm:px-8 py-8">
@@ -54,9 +61,9 @@ export default function Backlog() {
               </div>
             </section>
           </div>
-          <Modal show={showModal} onClose={() => setShowModal(false)}>
+          <CreateTaskWindow show={showModal} onClose={() => setShowModal(false)} projectTitle={projectTitle}>
             <h3 className="text-lg font-semibold mb-4">New Task (placeholder)</h3>
-          </Modal>
+          </CreateTaskWindow>
         </main>
       );
     }

@@ -1,7 +1,7 @@
 "use client";
 
 import Column from "./components/column";
-import EditProjectModal from "./components/editProjectModal";
+import EditProjectModal from "./components/editProject";
 import { DndContext } from "@dnd-kit/core";
 import { useParams, useRouter } from "next/navigation";
 import { useDragAndDrop } from "../../../hooks/useDragAndDrop";

@@ -20,6 +20,7 @@ export default function MetricConfiguration() {
         const impactDescription = (document.getElementById("impactDescription") as HTMLInputElement).value;
         const confidenceDescription = (document.getElementById("confidenceDescription") as HTMLInputElement).value;
         const effortDescription = (document.getElementById("effortDescription") as HTMLInputElement).value;
+        
 
         setErrorMessage(null);
         setIsSubmitting(true);
@@ -37,7 +38,7 @@ export default function MetricConfiguration() {
                   reachDescription,
                   impactDescription,
                   confidenceDescription,
-                  effortDescription
+                  effortDescription,
               })
           });
 

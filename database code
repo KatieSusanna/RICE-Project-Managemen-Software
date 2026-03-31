@@ -86,7 +86,7 @@ CREATE TABLE task_history (
     FOREIGN KEY (task_id) REFERENCES tasks(task_id)
 );
 
-CREATE TABLE metrics (
+CREATE TABLE value_metrics (
     metric_id SERIAL PRIMARY KEY,
     metric_name VARCHAR(50) NOT NULL
 );
@@ -143,3 +143,13 @@ DROP CONSTRAINT IF EXISTS project_metrics_project_id_fkey;
 ALTER TABLE project_value_metrics
 ADD CONSTRAINT project_metrics_project_id_fkey
 FOREIGN KEY (project_id) REFERENCES project(project_id) ON DELETE CASCADE;
+
+
+CREATE TABLE task_value_metrics_score (
+    PRIMARY KEY (task_id, metric_id),
+    task_id INTEGER NOT NULL,
+    metric_id INTEGER NOT NULL,
+    score INTEGER NOT NULL,
+    FOREIGN KEY (task_id) REFERENCES tasks(task_id) ON DELETE CASCADE,
+    FOREIGN KEY (metric_id) REFERENCES metrics(metric_id) ON DELETE CASCADE
+);
