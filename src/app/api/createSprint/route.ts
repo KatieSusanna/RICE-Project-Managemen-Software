@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     }
 
     try { 
-        const result = await sql`INSERT INTO sprints (sprint_name, start_date, end_date, project_id) VALUES (${sprintName}, ${startDate}, ${endDate}, (SELECT id FROM projects WHERE title = ${projectTitle} LIMIT 1))`;
+        const result = await sql`INSERT INTO sprint (sprint_name, start_date, end_date, project_id) VALUES (${sprintName}, ${startDate}, ${endDate}, (SELECT id FROM projects WHERE title = ${projectTitle} LIMIT 1))`;
     }
     catch (error) {
         console.error("Error creating sprint:", error);
