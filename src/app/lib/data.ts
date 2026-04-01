@@ -67,7 +67,7 @@ export async function getUserByEmail(email: string) {
 
     export async function getLatestSprintNumber(projectId: number) {
       try {
-        const result = await sql`SELECT MAX(sprint_number) AS latest_sprint FROM sprint WHERE project_id = ${projectId}`;
+        const result = await sql`SELECT MAX(sprint_id) AS latest_sprint FROM sprint WHERE project_id = ${projectId}`;
         return result.rows[0].latest_sprint || 0;
       } catch (error) {
         console.error('Database error:', error);
@@ -78,7 +78,7 @@ export async function getUserByEmail(email: string) {
     //idk if this is the best way of doing this lol 
 
     export async function getSprintInfo(sprintId: number) {
-      const result = await sql`SELECT sprint.*, sprint_status.status_name FROM sprint LEFT JOIN sprint_status ON sprint.status_id = sprint_status.status_id WHERE sprint.sprint_id = ${sprintId}`;
+      const result = await sql`SELECT sprint.*, sprint_status.status_name FROM sprint LEFT JOIN sprint_status ON sprint.sprint_status_id = sprint_status.status_id WHERE sprint.sprint_id = ${sprintId}`;
       return result.rows[0];
     }
 
