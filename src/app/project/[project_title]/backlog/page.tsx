@@ -75,9 +75,11 @@ export default function Backlog() {
             <h3 className="text-lg font-semibold mb-4">New Task (placeholder)</h3>
           </CreateTaskWindow>
           {/* SprintWindow modal for configuring sprints */}
-          <SprintWindow show={showSprintWindow} onClose={() => setShowSprintWindow(false)}>
-            <h3 className="text-lg font-semibold mb-4">Configure Sprint (placeholder)</h3>
-          </SprintWindow>
+          <SprintWindow 
+            show={showSprintWindow} 
+            onClose={() => setShowSprintWindow(false)} 
+            projectTitle={projectTitle}
+          />
         </main>
       );
     }

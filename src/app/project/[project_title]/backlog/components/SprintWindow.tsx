@@ -3,7 +3,8 @@ import React, { useState, useEffect } from "react";
 type SprintWindowProps = { 
     show: boolean;
     onClose: () => void;
-    children?: React.ReactNode;
+    projectTitle?: string;
+    nextSprintNumber?: number;
 };
 
 function getTodayISO() {
@@ -16,8 +17,9 @@ function getFutureISO(days: number) {
     return date.toISOString().split("T")[0];
 }
 
-export default function SprintWindow({ show, onClose }: SprintWindowProps) {
-    const [sprintName, setSprintName] = useState("");
+export default function SprintWindow({ show, onClose, projectTitle = "", nextSprintNumber = 1 }: SprintWindowProps) {
+    const defaultSprintName = `${projectTitle} Sprint ${nextSprintNumber}`.trim();
+    const [sprintName, setSprintName] = useState(defaultSprintName);
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
     const [error, setError] = useState("");
@@ -28,8 +30,9 @@ export default function SprintWindow({ show, onClose }: SprintWindowProps) {
             const twoWeeks = getFutureISO(14);
             setStartDate(today);
             setEndDate(twoWeeks);
+            setSprintName(`${projectTitle} Sprint ${nextSprintNumber}`.trim());
         }
-    }, [show]);
+    }, [show, projectTitle, nextSprintNumber]);
 
     if (!show) return null;
 
@@ -69,11 +72,10 @@ export default function SprintWindow({ show, onClose }: SprintWindowProps) {
                         <label className="block text-sm font-semibold mb-1 text-gray-700">Sprint Name</label>
                         <input
                             type="text"
-                            className="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:border-fuchsia-400 bg-gray-50 text-gray-900 transition"
+                            className="w-full border border-gray-200 rounded-lg px-3 py-2 bg-gray-100 text-gray-900 transition cursor-not-allowed focus:outline-none"
                             value={sprintName}
-                            onChange={e => setSprintName(e.target.value)}
-                            placeholder="e.g. Sprint 1"
-                            autoFocus
+                            readOnly
+                            tabIndex={-1}
                         />
                     </div>
                     <div className="flex gap-3">
