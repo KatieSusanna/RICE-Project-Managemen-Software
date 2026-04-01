@@ -83,7 +83,12 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
             setError("An unexpected error occurred");
         }
 
+       
     }
+     async function handleEndSprint() {
+            return null; // Placeholder for end sprint functionality
+        }
+
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 font-sans backdrop-blur-sm">
             <div className="bg-white rounded-3xl shadow-2xl border border-gray-100 px-0 pt-0 pb-8 min-w-[340px] max-w-[98vw] w-full sm:w-[440px] relative transition-all duration-300">
@@ -99,7 +104,7 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                     </button>
                 </div>
                 {/* Form */}
-                <form onSubmit={handleSave} className="flex flex-col gap-5 px-8 pt-6">
+                <form onSubmit={sprintStatus === "Active" ? handleEndSprint : handleSave} className="flex flex-col gap-5 px-8 pt-6">
                     <div>
                         <label className="block text-sm font-semibold mb-1 text-gray-700">Sprint Name</label>
                         <input
@@ -137,7 +142,7 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                         className="mt-2 bg-gradient-to-r from-fuchsia-500 to-blue-500 hover:from-fuchsia-600 hover:to-blue-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:ring-offset-2 text-base"
                         
                     >
-                        Save Sprint
+                         {sprintStatus === "Active" ? "End Sprint" : "Save Sprint"}
                     </button>
                 </form>
             </div>
