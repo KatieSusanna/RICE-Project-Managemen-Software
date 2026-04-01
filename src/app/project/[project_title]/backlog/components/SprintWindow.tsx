@@ -36,22 +36,25 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
 
     if (!show) return null;
 
-    const handleSave = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!sprintName.trim() || !startDate || !endDate) {
-            setError("All fields are required.");
-            return;
+    async function handleSave() {
+        try { 
+            const response = await fetch(`/api/createSprint`, {
+                method: "POST", 
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    projectTitle,   
+                    sprintName,
+                    startDate,
+                    endDate
+                })
+            });
+        } catch (err) {
+            setError("Failed to save sprint. Please try again.");
         }
-        if (new Date(startDate) > new Date(endDate)) {
-            setError("Start date must be before end date.");
-            return;
-        }
-        setError("");
-        // Placeholder: Replace with API call to save sprint
-        alert(`Sprint Created!\nName: ${sprintName}\nStart: ${startDate}\nEnd: ${endDate}`);
-        onClose();
-    };
 
+    }
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 font-sans backdrop-blur-sm">
             <div className="bg-white rounded-3xl shadow-2xl border border-gray-100 px-0 pt-0 pb-8 min-w-[340px] max-w-[98vw] w-full sm:w-[440px] relative transition-all duration-300">
@@ -102,6 +105,7 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                     <button
                         type="submit"
                         className="mt-2 bg-gradient-to-r from-fuchsia-500 to-blue-500 hover:from-fuchsia-600 hover:to-blue-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:ring-offset-2 text-base"
+                        onClick={handleSave}
                     >
                         Save Sprint
                     </button>
