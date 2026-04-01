@@ -12,14 +12,13 @@ function getTodayISO() {
     return new Date().toISOString().split("T")[0];
 }
 
-    
-
-
 function getFutureISO(days: number) {
     const date = new Date();
     date.setDate(date.getDate() + days);
     return date.toISOString().split("T")[0];
 }
+
+
 
 export default function SprintWindow({ show, onClose, projectTitle = "", nextSprintNumber = 1 }: SprintWindowProps) {
     const defaultSprintName = `${projectTitle} Sprint ${nextSprintNumber}`.trim();
