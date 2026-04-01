@@ -50,8 +50,15 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                     endDate
                 })
             });
-        } catch (err) {
-            setError("Failed to save sprint. Please try again.");
+            if (!response.ok) {
+                const errorData = await response.json();
+                setError(errorData.error || "Failed to create sprint");
+            } else {
+                onClose();
+            }       
+        } catch (error) {
+            console.error("Error creating sprint:", error);
+            setError("An unexpected error occurred");
         }
 
     }
@@ -101,11 +108,12 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                             />
                         </div>
                     </div>
+                    
                     {error && <div className="text-red-500 text-sm text-center mt-1">{error}</div>}
                     <button
                         type="submit"
                         className="mt-2 bg-gradient-to-r from-fuchsia-500 to-blue-500 hover:from-fuchsia-600 hover:to-blue-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:ring-offset-2 text-base"
-                        onClick={handleSave}
+                        
                     >
                         Save Sprint
                     </button>
