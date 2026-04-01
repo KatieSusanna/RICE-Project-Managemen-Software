@@ -44,10 +44,9 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
             fetch(`/api/getSprintStatus?project_title=${encodeURIComponent(projectTitle)}`)
                 .then(response => response.json())
                 .then(data => {
-                    // const status = data.sprintStatus 
-
-                    console.log("Fetched sprint status:", data);
-                    // setSprintStatus(status);
+                    const status = data.sprintInfo.status_name || "Unknown";
+                    setSprintStatus(status);
+                    
                 })
                     
                 .catch(error => {

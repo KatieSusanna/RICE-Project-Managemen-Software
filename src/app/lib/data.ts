@@ -75,8 +75,6 @@ export async function getUserByEmail(email: string) {
       } 
     }
 
-    //idk if this is the best way of doing this lol 
-
     export async function getSprintInfo(sprintId: number) {
       const result = await sql`SELECT sprint.*, sprint_status.status_name FROM sprint LEFT JOIN sprint_status ON sprint.sprint_status_id = sprint_status.status_id WHERE sprint.sprint_id = ${sprintId}`;
       return result.rows[0];
