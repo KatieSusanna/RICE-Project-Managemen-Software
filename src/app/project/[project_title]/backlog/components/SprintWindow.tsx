@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { getLatestSprintNumber } from "@/app/lib/data";
+import { set } from "zod";
 
 type SprintWindowProps = { 
     show: boolean;
@@ -26,6 +27,7 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
     const [error, setError] = useState("");
+    const [sprintStatus , setSprintStatus] = useState("");
 
     useEffect(() => {
         if (show) {
@@ -36,6 +38,24 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
             setSprintName(`${projectTitle} Sprint ${nextSprintNumber}`.trim());
         }
     }, [show, projectTitle, nextSprintNumber]);
+
+    useEffect(() => {
+        if (show) {
+            fetch(`/api/getSprintStatus?project_title=${encodeURIComponent(projectTitle)}`)
+                .then(response => response.json())
+                .then(data => {
+                    // const status = data.sprintStatus 
+
+                    console.log("Fetched sprint status:", data);
+                    // setSprintStatus(status);
+                })
+                    
+                .catch(error => {
+                    console.error("Error fetching sprint status:", error);
+                    setSprintStatus("Error fetching sprint status");
+                });
+        }
+    }, [show, projectTitle]);
 
     if (!show) return null;
 
