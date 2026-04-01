@@ -1,7 +1,7 @@
 import React from "react";
 import InputBox from "@/app/components/InputBox";
 import ScoreInput from "./ScoreInput";
-import lucideInfo, { LucideInfo } from "lucide-react";
+import { LucideInfo } from "lucide-react";
 import { useState } from "react";
 
 type ModalProps = {
