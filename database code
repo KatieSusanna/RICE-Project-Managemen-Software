@@ -153,3 +153,8 @@ CREATE TABLE task_value_metrics_score (
     FOREIGN KEY (task_id) REFERENCES tasks(task_id) ON DELETE CASCADE,
     FOREIGN KEY (metric_id) REFERENCES metrics(metric_id) ON DELETE CASCADE
 );
+
+CREATE TABLE sprint_status (
+    status_id SERIAL PRIMARY KEY,
+    status_name VARCHAR(50) NOT NULL
+);

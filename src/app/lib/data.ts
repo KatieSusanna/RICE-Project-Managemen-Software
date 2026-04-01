@@ -63,3 +63,14 @@ export async function getUserByEmail(email: string) {
         return null;
       } 
     }
+
+
+    export async function getLatestSprintNumber(projectId: number) {
+      try {
+        const result = await sql`SELECT MAX(sprint_number) AS latest_sprint FROM sprint WHERE project_id = ${projectId}`;
+        return result.rows[0].latest_sprint || 0;
+      } catch (error) {
+        console.error('Database error:', error);
+        return 0;
+      } 
+    }
