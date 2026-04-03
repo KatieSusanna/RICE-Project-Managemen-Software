@@ -7,6 +7,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useDragAndDrop } from "../../../../hooks/useDragAndDrop";
 import BacklogDropContainer from "./components/BacklogDropContainer";
 import { DndContext } from "@dnd-kit/core";
+import { useEffect } from "react";
 
 export default function Backlog() {
   const [showCreateTask, setShowCreateTask] = useState(false);
@@ -43,6 +44,8 @@ export default function Backlog() {
     },
   ];
   const { columns, handleDragEnd } = useDragAndDrop(sprintProductColumns);
+
+    
 
 
   return (

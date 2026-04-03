@@ -80,5 +80,10 @@ export async function getUserByEmail(email: string) {
       return result.rows[0];
     }
 
+    export async function getProjectTasks(projectId: number) {
+      const result = await sql `SELECT * FROM tasks WHERE project_id = ${projectId}`;
+      return result.rows;
+    }
+
 
   
