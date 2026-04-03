@@ -10,19 +10,17 @@ import { ProjectInfo } from "./types";
 
 export default function KanbanBoard() {
         const router = useRouter();
-        // Kanban columns
-        const kanbanColumns = [
-            { id: 'todo', title: 'To Do', tasks: [
-                { id: '1', title: 'Create Login page' },
-            ] },
-            { id: 'in-progress', title: 'In Progress', tasks: [
-                { id: '2', title: 'Login Page Design' },
-            ] },
-            { id: 'done', title: 'Done', tasks: [
-                { id: '3', title: 'Set up project repo' },
-            ] },
-        ];
-        const { columns, handleDragEnd } = useDragAndDrop(kanbanColumns);
+        type Column = {
+            id: string;
+            title: string;
+            tasks: any[];
+        };
+        const [columns, setColumns] = useState<Column[]>([
+            { id: 'todo', title: 'To Do', tasks: [ { id: '1', title: 'Create Login page' } ] },
+            { id: 'in-progress', title: 'In Progress', tasks: [ { id: '2', title: 'Login Page Design' } ] },
+            { id: 'done', title: 'Done', tasks: [ { id: '3', title: 'Set up project repo' } ] },
+        ]);
+        const { handleDragEnd } = useDragAndDrop(columns, setColumns);
     const params = useParams<{ project_title: string }>();
     const projectTitle = decodeURIComponent(params.project_title);
     const [mounted, setMounted] = useState(false);

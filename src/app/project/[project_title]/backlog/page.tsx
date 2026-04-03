@@ -16,7 +16,6 @@ export default function Backlog() {
   const [showSprintWindow, setShowSprintWindow] = useState(false);
   const params = useParams();
   const projectTitle = decodeURIComponent(typeof params.project_title === "string" ? params.project_title : "");
-  // null = loading, [] = no tasks, [task, ...] = tasks loaded
   const [tasks, setTasks] = useState<any[] | null>(null);
   
 
@@ -30,36 +29,59 @@ export default function Backlog() {
 
 
   
-  const sprintProductColumns = [
+  type Column = {
+    id: string;
+    title: string;
+    tasks: any[];
+  };
+
+  const [columns, setColumns] = useState<Column[]>([
     {
       id: 'sprint-backlog',
       title: 'Sprint Backlog',
-      tasks: [
-        { id: '1', title: 'Set up project structure' },
-        { id: '2', title: 'Configure CI/CD pipeline' },
-      ],
+      tasks: [],
     },
     {
       id: 'product-backlog',
       title: 'Product Backlog',
-      tasks: [
-        { id: '3', title: 'Implement user authentication' },
-        { id: '4', title: 'Design database schema' },
-        { id: '5', title: 'Build REST API endpoints' },
-      ],
+      tasks: [],
     },
-  ];
-  const { columns, handleDragEnd } = useDragAndDrop(sprintProductColumns);
+  ]);
 
   useEffect(() => {
-    const fetchProjectTasks = async () => {
-      const res = await fetch(`/api/getTasks?projectTitle=${encodeURIComponent(projectTitle)}`);
-      const data = await res.json();
-      setTasks(data.tasks || []);
-      console.log("Fetched tasks for project:", data.tasks);
-    };
-    fetchProjectTasks();
-  }, [projectTitle]);
+    setColumns([
+      {
+        id: 'sprint-backlog',
+        title: 'Sprint Backlog',
+        tasks: (tasks ?? []).filter(t => t.backlog === "sprint-backlog"),
+      },
+      {
+        id: 'product-backlog',
+        title: 'Product Backlog',
+        tasks: (tasks ?? []).filter(t => t.backlog === "product-backlog"),
+      },
+    ]);
+  }, [tasks]);
+
+  const { handleDragEnd } = useDragAndDrop(columns, setColumns);
+
+useEffect(() => {
+  const fetchProjectTasks = async () => {
+    const res = await fetch(`/api/getTasks?projectTitle=${encodeURIComponent(projectTitle)}`);
+    const data = await res.json();
+    // Map tasks to expected format
+    const mappedTasks = (data.tasks || []).map((t: any) => ({
+      id: String(t.task_id),
+      title: t.task_title,
+      
+      backlog: t.backlog || "product-backlog", 
+    
+    }));
+    setTasks(mappedTasks);
+    console.log("Mapped tasks for project:", mappedTasks);
+  };
+  fetchProjectTasks();
+}, [projectTitle]);
 
     
 

@@ -12,11 +12,7 @@ export type Column = {
   tasks: Task[];
 };
 
-export function useDragAndDrop(initialColumns: Column[]) {
-  const [columns, setColumns] = useState<Column[]>(initialColumns);
-
-
-
+export function useDragAndDrop(columns: Column[], setColumns: (cols: Column[]) => void) {
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
     if (!over) return;
@@ -46,5 +42,5 @@ export function useDragAndDrop(initialColumns: Column[]) {
     setColumns(addTaskToDestination);
   }
 
-  return { columns, handleDragEnd };
+  return { handleDragEnd };
 }
