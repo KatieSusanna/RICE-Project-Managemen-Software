@@ -2,10 +2,11 @@ import { useDroppable } from "@dnd-kit/core";
 import BacklogTask from "./../components/backlogTask";
 
 
+import type { Task } from '../../../../../hooks/useDragAndDrop';
 type BacklogDropContainerProps = {
     id: string;
     title: string;
-    tasks?: string[];
+    tasks?: Task[];
 };
 
 export default function BacklogDropContainer({ id, title, tasks = [] }: BacklogDropContainerProps) {
@@ -21,8 +22,8 @@ export default function BacklogDropContainer({ id, title, tasks = [] }: BacklogD
                 <h2 className="text-2xl font-semibold">{title}</h2>
             </div>
             <div className="flex flex-col gap-3">
-                {tasks.map((task, index) => (
-                    <BacklogTask key={index} id={index.toString()} taskTitle={task} />
+                {tasks.map((task) => (
+                    <BacklogTask key={task.id} id={task.id} taskTitle={task.title} />
                 ))}
             </div>
         </div>
