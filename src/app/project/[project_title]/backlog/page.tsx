@@ -1,4 +1,4 @@
-`use client`;
+'use client';
 import { use, useState } from "react";
 import BacklogTask from "./components/backlogTask";
 import CreateTaskWindow from "./components/CreateTaskWindow";
@@ -26,6 +26,8 @@ export default function Backlog() {
 
 // // Get IDs of tasks in Product Backlog
 // const productBacklogTaskIds = columns.find(col => col.id === "product-backlog")?.tasks.map(task => task.id) || [];
+
+
 
   
   const sprintProductColumns = [
