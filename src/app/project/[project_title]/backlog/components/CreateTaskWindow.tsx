@@ -9,6 +9,7 @@ type ModalProps = {
   onClose: () => void;
   children: React.ReactNode;
   projectTitle: string;
+  onTaskCreated?: (newTask: any) => void;
 };
 
 export default function Modal({ show, onClose, children, projectTitle }: ModalProps) {

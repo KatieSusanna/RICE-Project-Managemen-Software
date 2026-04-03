@@ -82,6 +82,7 @@ export async function getUserByEmail(email: string) {
 
     export async function getProjectTasks(projectId: number) {
       const result = await sql `SELECT * FROM tasks WHERE project_id = ${projectId}`;
+      console.log("Fetched tasks for project ID", projectId, ":", result.rows);
       return result.rows;
     }
 

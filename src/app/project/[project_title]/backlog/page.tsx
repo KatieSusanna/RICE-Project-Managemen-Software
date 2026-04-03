@@ -16,10 +16,10 @@ export default function Backlog() {
   const [showSprintWindow, setShowSprintWindow] = useState(false);
   const params = useParams();
   const projectTitle = decodeURIComponent(typeof params.project_title === "string" ? params.project_title : "");
-  const [tasks, setTasks] = useState<any[]>([]);
+  // null = loading, [] = no tasks, [task, ...] = tasks loaded
+  const [tasks, setTasks] = useState<any[] | null>(null);
   
 
-  console.log("Backlog component rendered for project:", projectTitle);
 
 // Get IDs of tasks in Sprint Backlog
 // const sprintBacklogTaskIds = columns.find(col => col.id === "sprint-backlog")?.tasks.map(task => task.id) || [];
@@ -51,19 +51,27 @@ export default function Backlog() {
   ];
   const { columns, handleDragEnd } = useDragAndDrop(sprintProductColumns);
 
-   useEffect(() => {
-  const fetchProjectTasks = async () => {
-    const res = await fetch(`/api/project-tasks?projectTitle=${encodeURIComponent(projectTitle)}`);
-    const data = await res.json();
-    if (data.tasks) {
-      setTasks(data.tasks);
-    }
-  };
-  fetchProjectTasks();
-}, [projectTitle]);
+  useEffect(() => {
+    const fetchProjectTasks = async () => {
+      const res = await fetch(`/api/getTasks?projectTitle=${encodeURIComponent(projectTitle)}`);
+      const data = await res.json();
+      setTasks(data.tasks || []);
+      console.log("Fetched tasks for project:", data.tasks);
+    };
+    fetchProjectTasks();
+  }, [projectTitle]);
 
     
-    console.log(tasks)
+
+  console.log("tasks", tasks);
+
+  if (tasks === null) {
+    return <div>Loading...</div>;
+  }
+  if (tasks.length === 0) {
+    return <div>No tasks found for this project.</div>;
+  }
+
 
   return (
     <DndContext onDragEnd={handleDragEnd}>
@@ -95,10 +103,14 @@ export default function Backlog() {
             ))}
           </div>
         </div>
-        <CreateTaskWindow show={showCreateTask} onClose={() => setShowCreateTask(false)} projectTitle={projectTitle}>
+        <CreateTaskWindow
+          show={showCreateTask}
+          onClose={() => setShowCreateTask(false)}
+          projectTitle={projectTitle}
+          onTaskCreated={(newTask) => setTasks((prev) => (prev ? [...prev, newTask] : [newTask]))}
+        >
           <h3 className="text-lg font-semibold mb-4">New Task (placeholder)</h3>
         </CreateTaskWindow>
-        
         <SprintWindow
           show={showSprintWindow}
           onClose={() => setShowSprintWindow(false)}
