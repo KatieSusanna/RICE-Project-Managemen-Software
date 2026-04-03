@@ -1,5 +1,5 @@
-"use client";
-import { useState } from "react";
+`use client`;
+import { use, useState } from "react";
 import BacklogTask from "./components/backlogTask";
 import CreateTaskWindow from "./components/CreateTaskWindow";
 import SprintWindow from "./components/SprintWindow";
@@ -8,12 +8,16 @@ import { useDragAndDrop } from "../../../../hooks/useDragAndDrop";
 import BacklogDropContainer from "./components/BacklogDropContainer";
 import { DndContext } from "@dnd-kit/core";
 import { useEffect } from "react";
+import { getProjectTasks, getProjectInfo } from "@/app/lib/data";
+
 
 export default function Backlog() {
   const [showCreateTask, setShowCreateTask] = useState(false);
   const [showSprintWindow, setShowSprintWindow] = useState(false);
   const params = useParams();
   const projectTitle = decodeURIComponent(typeof params.project_title === "string" ? params.project_title : "");
+  const [tasks, setTasks] = useState<any[]>([]);
+  
 
   console.log("Backlog component rendered for project:", projectTitle);
 
@@ -45,8 +49,19 @@ export default function Backlog() {
   ];
   const { columns, handleDragEnd } = useDragAndDrop(sprintProductColumns);
 
-    
+   useEffect(() => {
+  const fetchProjectTasks = async () => {
+    const res = await fetch(`/api/project-tasks?projectTitle=${encodeURIComponent(projectTitle)}`);
+    const data = await res.json();
+    if (data.tasks) {
+      setTasks(data.tasks);
+    }
+  };
+  fetchProjectTasks();
+}, [projectTitle]);
 
+    
+    console.log(tasks)
 
   return (
     <DndContext onDragEnd={handleDragEnd}>
