@@ -1,14 +1,13 @@
 'use client';
-import { use, useState } from "react";
-import BacklogTask from "./components/backlogTask";
+import {  useState } from "react";
 import CreateTaskWindow from "./components/CreateTaskWindow";
 import SprintWindow from "./components/SprintWindow";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useDragAndDrop } from "../../../../hooks/useDragAndDrop";
 import BacklogDropContainer from "./components/BacklogDropContainer";
 import { DndContext } from "@dnd-kit/core";
 import { useEffect } from "react";
-import { getProjectTasks, getProjectInfo } from "@/app/lib/data";
+
 
 
 export default function Backlog() {
@@ -69,7 +68,7 @@ useEffect(() => {
   const fetchProjectTasks = async () => {
     const res = await fetch(`/api/getTasks?projectTitle=${encodeURIComponent(projectTitle)}`);
     const data = await res.json();
-    // Map tasks to expected format
+  
     const mappedTasks = (data.tasks || []).map((t: any) => ({
       id: String(t.task_id),
       title: t.task_title,
@@ -78,7 +77,7 @@ useEffect(() => {
     
     }));
     setTasks(mappedTasks);
-    console.log("Mapped tasks for project:", mappedTasks);
+    
   };
   fetchProjectTasks();
 }, [projectTitle]);
