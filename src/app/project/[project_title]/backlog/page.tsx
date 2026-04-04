@@ -74,7 +74,7 @@ useEffect(() => {
   const fetchProjectTasks = async () => {
     const res = await fetch(`/api/getTasks?projectTitle=${encodeURIComponent(projectTitle)}`);
     const data = await res.json();
-    console.log("Raw fetched tasks:", data.tasks);
+    
   
     const mappedTasks = (data.tasks || []).map((t: any) => ({
       id: String(t.task_id),
@@ -88,7 +88,7 @@ useEffect(() => {
       
     
     }));
-    console.log("Fetched tasks:", mappedTasks);
+    
     setTasks(mappedTasks);
   
   };
@@ -97,7 +97,7 @@ useEffect(() => {
 
     
 
-  console.log("tasks", tasks);
+ 
 
   if (tasks === null) {
     return <div>Loading...</div>;

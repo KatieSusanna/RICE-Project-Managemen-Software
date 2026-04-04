@@ -3,7 +3,7 @@ import { getProjectInfo } from '@/app/lib/data';
 
 export async function POST(request: Request) {
 
-    console.log("Received request to create sprint");
+    
     let data;
     try {
         data = await request.json();
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
        const projectId = projectInfo.project_id;
 
     try { 
-        const result = await sql`INSERT INTO sprint (sprint_name, start_date, end_date, project_id) VALUES (${sprintName}, ${startDate}, ${endDate}, ${projectId})`;
+        const result = await sql`INSERT INTO sprint (sprint_name, start_date, end_date, project_id, sprint_status_id) VALUES (${sprintName}, ${startDate}, ${endDate}, ${projectId}, 1)`;
     }
     catch (error) {
         console.error("Error creating sprint:", error);

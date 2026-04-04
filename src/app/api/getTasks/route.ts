@@ -14,6 +14,6 @@ export async function GET(req: NextRequest) {
   }
 
   const tasks = await getProjectTasks(projectInfo.project_id);
-  console.log("Tasks fetched for project:", tasks);
+  
   return NextResponse.json({ tasks });
-}
+} 

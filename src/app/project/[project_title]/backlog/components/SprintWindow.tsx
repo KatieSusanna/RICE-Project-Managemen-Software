@@ -45,14 +45,15 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
             fetch(`/api/getSprintStatus?project_title=${encodeURIComponent(projectTitle)}`)
                 .then(response => response.json())
                 .then(data => {
-                    const status = data.sprintInfo.status_name || "Unknown";
-                    setSprintStatus(status);
-                    
+                    if (data.sprintInfo && data.sprintInfo.status_name) {
+                        setSprintStatus(data.sprintInfo.status_name);
+                    } else {
+                        setSprintStatus("");
+                    }
                 })
-                    
                 .catch(error => {
                     console.error("Error fetching sprint status:", error);
-                    setSprintStatus("Error fetching sprint status");
+                    setSprintStatus("");
                 });
         }
     }, [show, projectTitle]);
@@ -60,15 +61,14 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
     if (!show) return null;
 
     async function handleSave() {
-        let sprintId: number | null = null;
-        try {
+        try { 
             const response = await fetch(`/api/createSprint`, {
-                method: "POST",
+                method: "POST", 
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    projectTitle,
+                    projectTitle,   
                     sprintName,
                     startDate,
                     endDate
@@ -77,34 +77,30 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
             if (!response.ok) {
                 const errorData = await response.json();
                 setError(errorData.error || "Failed to create sprint");
-                return;
             } else {
-                const data = await response.json();
-                sprintId = data.sprintId;
-            }
+                onClose();
+            }       
         } catch (error) {
             console.error("Error creating sprint:", error);
             setError("An unexpected error occurred");
-            return;
         }
 
-        if (sprintId) {
-            try {
-                await fetch(`/api/assignTasksToSprint`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        taskIds: sprintBacklogTaskIds,
-                        sprintId: sprintId
-                    })
-                });
-                onClose();
-            } catch (error) {
-                console.error("Error assigning tasks to sprint:", error);
-                setError("An unexpected error occurred while assigning tasks to the sprint");
-            }
+        console.log("Sprint Backlog Task IDs:", sprintBacklogTaskIds);
+
+        try { 
+            const assignResponse = await fetch(`/api/assignTasksToSprint`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"  
+                },
+                body: JSON.stringify({
+                    taskIds: sprintBacklogTaskIds || [],
+                    sprintId: 1 // Replace with actual sprint ID if available
+                })
+            });
+        } catch (error) {
+            console.error("Error assigning tasks to sprint:", error);
+            setError("An unexpected error occurred while assigning tasks to the sprint");
         }
     }
      async function handleEndSprint() {
@@ -121,7 +117,7 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
             } catch (error) {
                 console.error("Error ending sprint:", error);
                 setError("An unexpected error occurred while ending the sprint");
-            }
+            }   
         }
 
     return (
@@ -170,15 +166,14 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                             />
                         </div>
                     </div>
-                    
                     {error && <div className="text-red-500 text-sm text-center mt-1">{error}</div>}
                     <button
                         type="submit"
                         className="mt-2 bg-gradient-to-r from-fuchsia-500 to-blue-500 hover:from-fuchsia-600 hover:to-blue-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:ring-offset-2 text-base"
-                        
                     >
-                         {sprintStatus === "Active" ? "End Sprint" : "Start Sprint"}
+                        {sprintStatus === "Active" ? "End Sprint" : "Start Sprint"}
                     </button>
+                    
                 </form>
             </div>
         </div>
