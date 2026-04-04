@@ -32,6 +32,8 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
     const [error, setError] = useState("");
     const [sprintStatus , setSprintStatus] = useState("");
 
+    console.log("SprintWindow props:", { show, projectTitle, nextSprintNumber, sprintBacklogTaskIds });
+
     useEffect(() => {
         if (show) {
             const today = getTodayISO();
@@ -86,57 +88,57 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
         }
     }, [show, projectTitle]);
 
+    
+
     if (!show) return null;
 
-    async function handleSave() {
-        let sprintId: number | null = null;
-        try {
-            const response = await fetch(`/api/createSprint`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    projectTitle,
-                    sprintName: `${projectTitle} Sprint ${sprintNumber}`.trim(),
-                    startDate,
-                    endDate,
-                    sprintNumber
-                })
-            });
-            if (!response.ok) {
-                const errorData = await response.json();
-                setError(errorData.error || "Failed to create sprint");
-                return;
-            } else {
-                const data = await response.json();
-                sprintId = data.sprintId;
-            }
-        } catch (error) {
-            console.error("Error creating sprint:", error);
-            setError("An unexpected error occurred");
+   async function handleSave() {
+    console.log("handleSave called");
+
+    try {
+        const numericTaskIds = (sprintBacklogTaskIds || []).map(id => Number(id));
+
+        console.log("Creating sprint + assigning tasks:", {
+            projectTitle,
+            sprintName: `${projectTitle} Sprint ${sprintNumber}`.trim(),
+            startDate,
+            endDate,
+            taskIds: numericTaskIds
+        });
+
+        const response = await fetch(`/api/createSprint`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                projectTitle,
+                sprintName: `${projectTitle} Sprint ${sprintNumber}`.trim(),
+                startDate,
+                endDate,
+                taskIds: numericTaskIds
+            })
+        });
+
+        console.log("createSprint response status:", response.status);
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            console.error("createSprint error:", data);
+            setError(data.error || "Failed to create sprint");
             return;
         }
 
-        if (sprintId) {
-            try {
-                await fetch(`/api/assignTasksToSprint`, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        taskIds: sprintBacklogTaskIds,
-                        sprintId: sprintId
-                    })
-                });
-                onClose();
-            } catch (error) {
-                console.error("Error assigning tasks to sprint:", error);
-                setError("An unexpected error occurred while assigning tasks to the sprint");
-            }
-        }
+        console.log("Sprint created + tasks assigned:", data);
+
+
+    } catch (error) {
+        console.error("Error creating sprint:", error);
+        setError("An unexpected error occurred");
     }
+}
+
      async function handleEndSprint() {
             try { 
                 const response = await fetch(`/api/endSprint`, {
