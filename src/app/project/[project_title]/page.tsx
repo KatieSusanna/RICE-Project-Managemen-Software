@@ -8,7 +8,10 @@ import { useDragAndDrop } from "../../../hooks/useDragAndDrop";
 import { useEffect, useState } from "react";
 import { ProjectInfo } from "./types";
 
+
 export default function KanbanBoard() {
+    const params = useParams<{ project_title: string }>();
+    const projectTitle = decodeURIComponent(params.project_title);
         const router = useRouter();
         type Column = {
             id: string;
@@ -16,13 +19,30 @@ export default function KanbanBoard() {
             tasks: any[];
         };
         const [columns, setColumns] = useState<Column[]>([
-            { id: 'todo', title: 'To Do', tasks: [ { id: '1', title: 'Create Login page' } ] },
-            { id: 'in-progress', title: 'In Progress', tasks: [ { id: '2', title: 'Login Page Design' } ] },
-            { id: 'done', title: 'Done', tasks: [ { id: '3', title: 'Set up project repo' } ] },
+            { id: 'todo', title: 'To Do', tasks: [] },
+            { id: 'in-progress', title: 'In Progress', tasks: [] },
+            { id: 'blocked', title: 'Blocked', tasks: [] },
+            { id: 'done', title: 'Done', tasks: [] },
         ]);
+
+        useEffect(() => {
+            async function fetchProjectTasks() {
+                const res = await fetch(`/api/getTasks?projectTitle=${encodeURIComponent(projectTitle)}`);
+                const data = await res.json();
+                const tasks = data.tasks || [];
+                setColumns([
+                    { id: 'todo', title: 'To Do', tasks: tasks.filter((t: any) => t.task_status === 1). map((t: any) => ({ id: String(t.task_id), title: t.task_title })) },
+                    { id: 'in-progress', title: 'In Progress', tasks: tasks.filter((t: any) => t.task_status === 2). map((t: any) => ({ id: String(t.task_id), title: t.task_title })) },
+                    { id: 'blocked', title: 'Blocked', tasks: tasks.filter((t: any) => t.task_status === 3). map((t: any) => ({ id: String(t.task_id), title: t.task_title })) },
+                    { id: 'done', title: 'Done', tasks: tasks.filter((t: any) => t.task_status === 4). map((t: any) => ({ id: String(t.task_id), title: t.task_title })) },
+                ]);
+            }
+            fetchProjectTasks();
+        }, [projectTitle]);
+
         const { handleDragEnd } = useDragAndDrop(columns, setColumns);
-    const params = useParams<{ project_title: string }>();
-    const projectTitle = decodeURIComponent(params.project_title);
+    
+   
     const [mounted, setMounted] = useState(false);
 
     const [isOwner, setIsOwner] = useState(false);
@@ -32,6 +52,8 @@ export default function KanbanBoard() {
     useEffect(() => {
         setMounted(true);
     }, []);
+
+    
 
 
    useEffect(() => {
