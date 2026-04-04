@@ -7,6 +7,7 @@ type SprintWindowProps = {
     onClose: () => void;
     projectTitle?: string;
     nextSprintNumber?: number;
+    sprintBacklogTaskIds?: string[]; 
 };
 
 function getTodayISO() {
@@ -21,7 +22,7 @@ function getFutureISO(days: number) {
 
 
 
-export default function SprintWindow({ show, onClose, projectTitle = "", nextSprintNumber = 1 }: SprintWindowProps) {
+export default function SprintWindow({ show, onClose, projectTitle = "", nextSprintNumber = 1, sprintBacklogTaskIds = [], }: SprintWindowProps) {
     const defaultSprintName = `${projectTitle} Sprint ${nextSprintNumber}`.trim();
     const [sprintName, setSprintName] = useState(defaultSprintName);
     const [startDate, setStartDate] = useState("");
@@ -83,10 +84,24 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
             setError("An unexpected error occurred");
         }
 
-       
+        try { 
+            const assignResponse = await fetch(`/api/assignTasksToSprint`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"  
+                },
+                body: JSON.stringify({
+                    taskIds: sprintBacklogTaskIds || [],
+                    sprintId: 1 // Replace with actual sprint ID if available
+                })
+            });
+        } catch (error) {
+            console.error("Error assigning tasks to sprint:", error);
+            setError("An unexpected error occurred while assigning tasks to the sprint");
+        }
     }
      async function handleEndSprint() {
-            return null; // Placeholder for end sprint functionality
+            return null;
         }
 
     return (
@@ -142,7 +157,7 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                         className="mt-2 bg-gradient-to-r from-fuchsia-500 to-blue-500 hover:from-fuchsia-600 hover:to-blue-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:ring-offset-2 text-base"
                         
                     >
-                         {sprintStatus === "Active" ? "End Sprint" : "Save Sprint"}
+                         {sprintStatus === "Active" ? "End Sprint" : "Start Sprint"}
                     </button>
                 </form>
             </div>

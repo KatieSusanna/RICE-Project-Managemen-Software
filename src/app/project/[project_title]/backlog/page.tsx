@@ -8,7 +8,7 @@ import BacklogDropContainer from "./components/BacklogDropContainer";
 import { DndContext } from "@dnd-kit/core";
 import { useEffect } from "react";
 
-
+ 
 
 export default function Backlog() {
   const [showCreateTask, setShowCreateTask] = useState(false);
@@ -16,6 +16,12 @@ export default function Backlog() {
   const params = useParams();
   const projectTitle = decodeURIComponent(typeof params.project_title === "string" ? params.project_title : "");
   const [tasks, setTasks] = useState<any[] | null>(null);
+
+    const getSprintBacklogTaskIds = () => {
+    return columns.find(col => col.id === "sprint-backlog")?.tasks.map(task => task.id) || [];
+  };
+
+ 
   
 
 
@@ -26,7 +32,7 @@ export default function Backlog() {
 // const productBacklogTaskIds = columns.find(col => col.id === "product-backlog")?.tasks.map(task => task.id) || [];
 
 
-
+ 
   
   type Column = {
     id: string;
@@ -68,16 +74,23 @@ useEffect(() => {
   const fetchProjectTasks = async () => {
     const res = await fetch(`/api/getTasks?projectTitle=${encodeURIComponent(projectTitle)}`);
     const data = await res.json();
+    console.log("Raw fetched tasks:", data.tasks);
   
     const mappedTasks = (data.tasks || []).map((t: any) => ({
       id: String(t.task_id),
       title: t.task_title,
       
-      backlog: t.backlog || "product-backlog", 
+      backlog: t.current_sprint === null 
+    ? (t.backlog || "product-backlog")
+    : "sprint-backlog"
+
+
+      
     
     }));
+    console.log("Fetched tasks:", mappedTasks);
     setTasks(mappedTasks);
-    
+  
   };
   fetchProjectTasks();
 }, [projectTitle]);
@@ -136,6 +149,7 @@ useEffect(() => {
           show={showSprintWindow}
           onClose={() => setShowSprintWindow(false)}
           projectTitle={projectTitle}
+          sprintBacklogTaskIds={getSprintBacklogTaskIds()}
         />
       </main>
     </DndContext>
