@@ -60,14 +60,15 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
     if (!show) return null;
 
     async function handleSave() {
-        try { 
+        let sprintId: number | null = null;
+        try {
             const response = await fetch(`/api/createSprint`, {
-                method: "POST", 
+                method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    projectTitle,   
+                    projectTitle,
                     sprintName,
                     startDate,
                     endDate
@@ -76,32 +77,51 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
             if (!response.ok) {
                 const errorData = await response.json();
                 setError(errorData.error || "Failed to create sprint");
+                return;
             } else {
-                onClose();
-            }       
+                const data = await response.json();
+                sprintId = data.sprintId;
+            }
         } catch (error) {
             console.error("Error creating sprint:", error);
             setError("An unexpected error occurred");
+            return;
         }
 
-        try { 
-            const assignResponse = await fetch(`/api/assignTasksToSprint`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"  
-                },
-                body: JSON.stringify({
-                    taskIds: sprintBacklogTaskIds || [],
-                    sprintId: 1 // Replace with actual sprint ID if available
-                })
-            });
-        } catch (error) {
-            console.error("Error assigning tasks to sprint:", error);
-            setError("An unexpected error occurred while assigning tasks to the sprint");
+        if (sprintId) {
+            try {
+                await fetch(`/api/assignTasksToSprint`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        taskIds: sprintBacklogTaskIds,
+                        sprintId: sprintId
+                    })
+                });
+                onClose();
+            } catch (error) {
+                console.error("Error assigning tasks to sprint:", error);
+                setError("An unexpected error occurred while assigning tasks to the sprint");
+            }
         }
     }
      async function handleEndSprint() {
-            return null;
+            try { 
+                const response = await fetch(`/api/endSprint`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        projectTitle,
+                    })
+                }); 
+            } catch (error) {
+                console.error("Error ending sprint:", error);
+                setError("An unexpected error occurred while ending the sprint");
+            }
         }
 
     return (
