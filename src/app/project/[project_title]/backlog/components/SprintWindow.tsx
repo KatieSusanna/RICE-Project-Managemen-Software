@@ -22,9 +22,11 @@ function getFutureISO(days: number) {
 
 
 
-export default function SprintWindow({ show, onClose, projectTitle = "", nextSprintNumber = 1, sprintBacklogTaskIds = [], }: SprintWindowProps) {
-    const defaultSprintName = `${projectTitle} Sprint ${nextSprintNumber}`.trim();
-    const [sprintName, setSprintName] = useState(defaultSprintName);
+export default function SprintWindow({ show, onClose, projectTitle = "", nextSprintNumber = 0, sprintBacklogTaskIds = [], }: SprintWindowProps) {
+    const [sprintNumber, setSprintNumber] = useState<number>(nextSprintNumber || 1);
+    const [sprintName, setSprintName] = useState(`${projectTitle} Sprint ${nextSprintNumber}`.trim());
+    const [currentSprintNumber, setCurrentSprintNumber] = useState<number | null>(null);
+    const [currentSprintName, setCurrentSprintName] = useState<string>("");
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
     const [error, setError] = useState("");
@@ -36,9 +38,24 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
             const twoWeeks = getFutureISO(14);
             setStartDate(today);
             setEndDate(twoWeeks);
-            setSprintName(`${projectTitle} Sprint ${nextSprintNumber}`.trim());
+            // Fetch the next sprint number from the backend
+            async function fetchNextSprintNumber() {
+                const res = await fetch(`/api/getLatestSprintNumber?projectTitle=${encodeURIComponent(projectTitle)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    const nextNum = (data.latestSprintNumber || 0) + 1;
+                    setSprintNumber(nextNum);
+                    setSprintName(`${projectTitle} Sprint ${nextNum}`.trim());
+                } else {
+                    setSprintNumber(1);
+                    setSprintName(`${projectTitle} Sprint 1`.trim());
+                }
+            }
+            if (projectTitle) fetchNextSprintNumber();
+            setCurrentSprintNumber(null);
+            setCurrentSprintName("");
         }
-    }, [show, projectTitle, nextSprintNumber]);
+    }, [show, projectTitle]);
 
     useEffect(() => {
         if (show) {
@@ -47,13 +64,24 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                 .then(data => {
                     if (data.sprintInfo && data.sprintInfo.status_name) {
                         setSprintStatus(data.sprintInfo.status_name);
+                        if (data.sprintInfo.status_name === "Active") {
+                            setCurrentSprintNumber(data.sprintInfo.sprint_number);
+                            setCurrentSprintName(data.sprintInfo.sprint_name);
+                        } else {
+                            setCurrentSprintNumber(null);
+                            setCurrentSprintName("");
+                        }
                     } else {
                         setSprintStatus("");
+                        setCurrentSprintNumber(null);
+                        setCurrentSprintName("");
                     }
                 })
                 .catch(error => {
                     console.error("Error fetching sprint status:", error);
                     setSprintStatus("");
+                    setCurrentSprintNumber(null);
+                    setCurrentSprintName("");
                 });
         }
     }, [show, projectTitle]);
@@ -61,46 +89,52 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
     if (!show) return null;
 
     async function handleSave() {
-        try { 
+        let sprintId: number | null = null;
+        try {
             const response = await fetch(`/api/createSprint`, {
-                method: "POST", 
+                method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    projectTitle,   
-                    sprintName,
+                    projectTitle,
+                    sprintName: `${projectTitle} Sprint ${sprintNumber}`.trim(),
                     startDate,
-                    endDate
+                    endDate,
+                    sprintNumber
                 })
             });
             if (!response.ok) {
                 const errorData = await response.json();
                 setError(errorData.error || "Failed to create sprint");
+                return;
             } else {
-                onClose();
-            }       
+                const data = await response.json();
+                sprintId = data.sprintId;
+            }
         } catch (error) {
             console.error("Error creating sprint:", error);
             setError("An unexpected error occurred");
+            return;
         }
 
-        console.log("Sprint Backlog Task IDs:", sprintBacklogTaskIds);
-
-        try { 
-            const assignResponse = await fetch(`/api/assignTasksToSprint`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"  
-                },
-                body: JSON.stringify({
-                    taskIds: sprintBacklogTaskIds || [],
-                    sprintId: 1 // Replace with actual sprint ID if available
-                })
-            });
-        } catch (error) {
-            console.error("Error assigning tasks to sprint:", error);
-            setError("An unexpected error occurred while assigning tasks to the sprint");
+        if (sprintId) {
+            try {
+                await fetch(`/api/assignTasksToSprint`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        taskIds: sprintBacklogTaskIds,
+                        sprintId: sprintId
+                    })
+                });
+                onClose();
+            } catch (error) {
+                console.error("Error assigning tasks to sprint:", error);
+                setError("An unexpected error occurred while assigning tasks to the sprint");
+            }
         }
     }
      async function handleEndSprint() {
@@ -141,7 +175,7 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                         <input
                             type="text"
                             className="w-full border border-gray-200 rounded-lg px-3 py-2 bg-gray-100 text-gray-900 transition cursor-not-allowed focus:outline-none"
-                            value={sprintName}
+                            value={sprintStatus === "Active" && currentSprintName ? currentSprintName : sprintName}
                             readOnly
                             tabIndex={-1}
                         />
