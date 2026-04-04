@@ -26,10 +26,29 @@ export default function KanbanBoard() {
         ]);
 
         useEffect(() => {
+
+            
             async function fetchProjectTasks() {
+                const sprintRes = await fetch(`/api/getLatestSprintNumber?projectTitle=${encodeURIComponent(projectTitle)}`);
+                const sprintData = await sprintRes.json();
+                console.log("Latest sprint number data:", sprintData);
+                
+
+                const sprintStatusRes = await fetch(`/api/getSprintStatus?project_title=${encodeURIComponent(projectTitle)}`);
+                const sprintStatusData = await sprintStatusRes.json();
+                const sprintStatus = sprintStatusData?.sprintInfo?.status_name ?? "No sprint";
+                console.log("Sprint status data:", sprintStatusData);
+                console.log(sprintStatus);
+
+                if (sprintStatus === "Active") {
                 const res = await fetch(`/api/getTasks?projectTitle=${encodeURIComponent(projectTitle)}`);
                 const data = await res.json();
-                const tasks = data.tasks || [];
+                let tasks = data.tasks || [];
+                
+
+                tasks = tasks.filter((t: any) => t.current_sprint === sprintStatusData.sprintInfo.sprint_id);
+
+
                 setColumns([
                     { id: 'todo', title: 'To Do', tasks: tasks.filter((t: any) => t.task_status === 1). map((t: any) => ({ id: String(t.task_id), title: t.task_title })) },
                     { id: 'in-progress', title: 'In Progress', tasks: tasks.filter((t: any) => t.task_status === 2). map((t: any) => ({ id: String(t.task_id), title: t.task_title })) },
@@ -37,6 +56,7 @@ export default function KanbanBoard() {
                     { id: 'done', title: 'Done', tasks: tasks.filter((t: any) => t.task_status === 4). map((t: any) => ({ id: String(t.task_id), title: t.task_title })) },
                 ]);
             }
+        }
             fetchProjectTasks();
         }, [projectTitle]);
 
@@ -59,6 +79,7 @@ export default function KanbanBoard() {
    useEffect(() => {
         async function fetchProjectInfo() {
             console.log("Fetching project info for:", projectTitle);
+
             try {
                 const res = await fetch(`/api/getProjectInfo/${encodeURIComponent(projectTitle)}`);
                 const data = await res.json();
@@ -165,3 +186,7 @@ export default function KanbanBoard() {
         </DndContext>
     );
 }
+
+// okay, now I need to limit it to just sprints so I am guessing the best way of doing this would be to query the database for the latest active sprint of a project, if nothing returns there are no tasks
+// if something does return, use that sprint id to query for the tasks
+
