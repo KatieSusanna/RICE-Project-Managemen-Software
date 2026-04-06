@@ -24,6 +24,10 @@ export function useDragAndDrop(columns: Column[], setColumns: (cols: Column[]) =
     const movedTask = allTasks.find((task) => task.id === movedTaskId);
     if (!movedTask) return;
 
+    const sourceColumn = columns.find((column) =>
+      column.tasks.some((task) => task.id === movedTaskId)
+    );
+
     const removeTaskFromColumns = columns.map((column) => ({
       ...column,
       tasks: column.tasks.filter((task) => task.id !== movedTaskId),
@@ -40,6 +44,13 @@ export function useDragAndDrop(columns: Column[], setColumns: (cols: Column[]) =
     });
 
     setColumns(addTaskToDestination);
+
+     return {
+      taskId: movedTaskId,
+      fromColumnId: sourceColumn?.id,
+      toColumnId: destinationColumnId
+    };
+
   }
 
   return { handleDragEnd };
