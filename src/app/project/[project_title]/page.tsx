@@ -26,7 +26,6 @@ export default function KanbanBoard() {
         ]);
 
         useEffect(() => {
-
             
             async function fetchProjectTasks() {
                 const sprintRes = await fetch(`/api/getLatestSprintNumber?projectTitle=${encodeURIComponent(projectTitle)}`);
@@ -60,7 +59,7 @@ export default function KanbanBoard() {
             fetchProjectTasks();
         }, [projectTitle]);
 
-        const { handleDragEnd } = useDragAndDrop(columns, setColumns);
+        const { handleDragEnd: handleDragEndHook } = useDragAndDrop(columns, setColumns);
     
    
     const [mounted, setMounted] = useState(false);
@@ -72,8 +71,6 @@ export default function KanbanBoard() {
     useEffect(() => {
         setMounted(true);
     }, []);
-
-    
 
 
    useEffect(() => {
@@ -97,6 +94,39 @@ export default function KanbanBoard() {
         return null;
     }
 
+    
+    const handleDragEnd = async (event: any) => {
+        const move = await handleDragEndHook(event);
+        console.log("Drag and drop move details:", move);
+         
+        if (move) {
+            const { taskId, fromColumnId, toColumnId } = move;
+            try { 
+                const response = await fetch(`/api/updateTaskStatus?project_title=${encodeURIComponent(projectTitle)}`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ 
+                        taskId,
+                        fromColumnId,
+                        toColumnId,
+                    }),
+                });
+                if (!response.ok) {
+                    console.error("Failed to update task status");
+                }
+            } catch (error) {
+                console.error("Error updating task status:", error);
+            }
+        }
+    };
+
+   
+    
+
+
+
     const handleSaveProject = async (updatedProject: ProjectInfo) => {
         try {
             const response = await fetch(`/api/editProject`, {
@@ -115,7 +145,7 @@ export default function KanbanBoard() {
             if (response.ok) {
                 setProjectInfo(updatedProject);
                 setShowEditModal(false);
-                // Optionally refresh the page or show a success message
+               
                 console.log("Project updated successfully");
             } else {
                 console.error("Failed to update project");
@@ -186,6 +216,7 @@ export default function KanbanBoard() {
         </DndContext>
     );
 }
+
 
 // okay, now I need to limit it to just sprints so I am guessing the best way of doing this would be to query the database for the latest active sprint of a project, if nothing returns there are no tasks
 // if something does return, use that sprint id to query for the tasks
