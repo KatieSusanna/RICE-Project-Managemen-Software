@@ -5,16 +5,11 @@ export async function POST(request: Request) {
         const data = await request.json();
         const { taskId, fromColumnId, toColumnId } = data;
 
-        const { searchParams } = new URL(request.url);
-        const project_title = searchParams.get("project_title");
 
-        if (!project_title) {
-            return new Response(JSON.stringify({ error: 'Missing project_title parameter' }), { status: 400 });
-        }
-
+    
         let projectResult;
         try {
-            projectResult = await sql`SELECT project_id FROM project WHERE project_title = ${project_title}`;
+            projectResult = await sql`SELECT project_id FROM project WHERE project_id = 9`;
         } catch (error) {
             console.error('Database error (project lookup):', error);
             return new Response(JSON.stringify({ error: 'Failed to lookup project' }), { status: 500 });
