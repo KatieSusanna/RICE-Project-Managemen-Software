@@ -1,0 +1,45 @@
+
+-- SELECT 
+--     s.sprint_id,
+--     s.sprint_name,
+--     s.start_date,
+--     s.end_date,
+--     s.sprint_number,
+--     ss.status_name as sprint_status,
+--     t.task_id,
+--     t.task_title,
+--     t.task_description,
+--     ts.status_name as task_status,
+--     CASE WHEN tvms2.score IS NOT NULL THEN tvms2.score END as metric_2_score,
+--     CASE WHEN tvms4.score IS NOT NULL THEN tvms4.score END as metric_4_score
+-- FROM sprint s
+-- LEFT JOIN sprint_status ss ON s.sprint_status_id = ss.status_id
+-- LEFT JOIN tasks t ON t.current_sprint = s.sprint_idWHERE s.project_id = 9 
+--     AND s.start_date >= CURRENT_DATE - INTERVAL '6 months'
+-- ORDER BY s.sprint_number, t
+-- LEFT JOIN task_status ts ON t.task_status = ts.status_id
+-- LEFT JOIN task_value_metrics_score tvms2 ON t.task_id = tvms2.task_id AND tvms2.metric_id = 2
+-- LEFT JOIN task_value_metric.task_id;s_score tvms4 k_id AND tvms4.metric_id = 4
+-- sat.4smvt = di_ksat.tON 
+SELECT 
+    s.sprint_id,
+    s.sprint_name,
+    s.start_date,
+    s.end_date,
+    s.sprint_number,
+    ss.status_name as sprint_status,
+    t.task_id,
+    t.task_title,
+    t.task_description,
+    ts.status_name as task_status,
+    CASE WHEN tvms2.score IS NOT NULL THEN tvms2.score END as metric_2_score,
+    CASE WHEN tvms4.score IS NOT NULL THEN tvms4.score END as metric_4_score
+FROM sprint s
+LEFT JOIN sprint_status ss ON s.sprint_status_id = ss.status_id
+LEFT JOIN tasks t ON t.current_sprint = s.sprint_id
+LEFT JOIN task_status ts ON t.task_status = ts.status_id
+LEFT JOIN task_value_metrics_score tvms2 ON t.task_id = tvms2.task_id AND tvms2.metric_id = 2
+LEFT JOIN task_value_metrics_score tvms4 ON t.task_id = tvms4.task_id AND tvms4.metric_id = 4
+WHERE s.project_id = 9 
+    AND s.start_date >= CURRENT_DATE - INTERVAL '6 months'
+ORDER BY s.sprint_number
