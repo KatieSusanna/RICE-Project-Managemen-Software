@@ -1,6 +1,46 @@
 import { sql } from '@vercel/postgres';
 import { getProjectInfo } from "@/app/lib/data"
 
+function groupBySprint(historyRows: any[]) {
+  const grouped: Record<number, any[]> = {};
+
+  for (const row of historyRows) {
+    const sprintId = row.sprint_id as number;
+
+    if (!grouped[sprintId]) {
+      grouped[sprintId] = [];
+    }
+
+    grouped[sprintId].push(row);
+  }
+
+  return grouped;
+}
+
+
+function extractTaskIds(groupedHistory: Record<number, any[]>) {
+  const committedTaskIds = new Set<number>();
+  const completedTaskIds = new Set<number>();
+
+  for (const sprintId in groupedHistory) {
+    const rows = groupedHistory[sprintId];
+    console.log(rows)
+
+    for (const row of rows) {
+        console.log(row.status_to)
+      committedTaskIds.add(row.task_id);
+
+      if (row.status_to === 4) {
+        
+        completedTaskIds.add(row.task_id);
+      }
+    }
+  }
+
+  return { committedTaskIds, completedTaskIds };
+}
+
+
 export async function POST(request: Request) {
 console.log("Received request to fetch effort vs impact data");
 
@@ -22,8 +62,15 @@ console.log("Received request to fetch effort vs impact data");
         projectId = projectInfo.project_id;
 
         const project_history = await sql`SELECT * FROM task_history JOIN tasks ON task_history.task_id = tasks.task_id WHERE project_id = ${projectId}`;
-        console.log("Fetched project history from database:", project_history.rows);
-        return new Response(JSON.stringify({ projectHistory: project_history.rows }), { status: 200 });
+        
+        const groupedHistory = groupBySprint(project_history.rows);
+        // console.log("Grouped project history by sprint:", groupedHistory);
+
+        const { committedTaskIds, completedTaskIds } = extractTaskIds(groupedHistory);
+        console.log("Committed task IDs:", committedTaskIds);
+        console.log("Completed task IDs:", completedTaskIds);
+
+        return new Response(JSON.stringify(groupedHistory), { status: 200 });
     } catch (error) {
         console.error('API error:', error);
         return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500 });
