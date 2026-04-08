@@ -19,20 +19,20 @@ function groupBySprint(historyRows: any[]) {
 
 
 function extractTaskIds(groupedHistory: Record<number, any[]>) {
-  const committedTaskIds = new Set<number>();
-  const completedTaskIds = new Set<number>();
+  const committedTaskIds: Record<number, number[]> = {};
+  const completedTaskIds: Record<number, number[]> = {};
 
   for (const sprintId in groupedHistory) {
     const rows = groupedHistory[sprintId];
-    console.log(rows)
+    console.log(rows);
 
     for (const row of rows) {
-        console.log(row.status_to)
-      committedTaskIds.add(row.task_id);
-
-      if (row.status_to === 4) {
-        
-        completedTaskIds.add(row.task_id);
+      console.log(row);
+      if (!committedTaskIds[row.sprint_id]) {
+        committedTaskIds[row.sprint_id] = [];
+      }
+      if (!committedTaskIds[row.sprint_id].includes(row.task_id)) {
+        committedTaskIds[row.sprint_id].push(row.task_id);
       }
     }
   }
@@ -44,7 +44,7 @@ function extractTaskIds(groupedHistory: Record<number, any[]>) {
 export async function POST(request: Request) {
 console.log("Received request to fetch effort vs impact data");
 
-    const body = await request.json();
+        const body = await request.json();
     const projectTitle = body.projectTitle;
     console.log("Project title from request:", projectTitle);
   if (!projectTitle) {
