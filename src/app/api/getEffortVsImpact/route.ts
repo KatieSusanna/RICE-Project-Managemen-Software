@@ -37,7 +37,7 @@ function extractTaskIds(groupedHistory: Record<number, any[]>) {
     }
   }
 
-  return { committedTaskIds, completedTaskIds };
+  return { committedTaskIds};
 }
 
 
@@ -66,9 +66,14 @@ console.log("Received request to fetch effort vs impact data");
         const groupedHistory = groupBySprint(project_history.rows);
         // console.log("Grouped project history by sprint:", groupedHistory);
 
-        const { committedTaskIds, completedTaskIds } = extractTaskIds(groupedHistory);
+        const { committedTaskIds} = extractTaskIds(groupedHistory);
         console.log("Committed task IDs:", committedTaskIds);
-        console.log("Completed task IDs:", completedTaskIds);
+
+        for (const taskId in committedTaskIds) {
+            await sql `SELECT task_id, task_status FROM tasks JOIN task_value_metric_score ON tasks.task_id = task_value_metric_score.task_id WHERE tasks.task_id = ${taskId}`;
+//need to do this for every task in every sprint then calculate the average effort and impact scores for the committed tasks in each sprint, and return that data to the frontend to be displayed in the metrics dashboard
+        }
+        
 
         return new Response(JSON.stringify(groupedHistory), { status: 200 });
     } catch (error) {
