@@ -1,7 +1,7 @@
 import {sql }  from '@vercel/postgres';
 import { getProjectInfo } from "@/app/lib/data"
 import { getLatestSprintNumber } from "@/app/lib/data";
-import { getSprintInfo } from "@/app/lib/data";
+
 
 export async function POST(request: Request) {
     let project_title;

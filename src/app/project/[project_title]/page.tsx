@@ -6,6 +6,8 @@ import { DndContext } from "@dnd-kit/core";
 import { useParams, useRouter } from "next/navigation";
 import { useDragAndDrop } from "../../../hooks/useDragAndDrop";
 import { useEffect, useState } from "react";
+import type { Task } from "../../../hooks/useDragAndDrop";
+import type { DragEndEvent } from "@dnd-kit/core";
 import { ProjectInfo } from "./types";
 
 
@@ -16,7 +18,7 @@ export default function KanbanBoard() {
         type Column = {
             id: string;
             title: string;
-            tasks: any[];
+            tasks: Task[];
         };
         const [columns, setColumns] = useState<Column[]>([
             { id: 'todo', title: 'To Do', tasks: [] },
@@ -42,17 +44,15 @@ export default function KanbanBoard() {
                 if (sprintStatus === "Active") {
                 const res = await fetch(`/api/getTasks?projectTitle=${encodeURIComponent(projectTitle)}`);
                 const data = await res.json();
-                let tasks = data.tasks || [];
-                
+                let tasks: { task_id: string | number; task_title: string; task_status: number; current_sprint: string | number | null; }[] = data.tasks || [];
 
-                tasks = tasks.filter((t: any) => t.current_sprint === sprintStatusData.sprintInfo.sprint_id);
-
+                tasks = tasks.filter((t) => t.current_sprint === sprintStatusData.sprintInfo.sprint_id);
 
                 setColumns([
-                    { id: 'todo', title: 'To Do', tasks: tasks.filter((t: any) => t.task_status === 1). map((t: any) => ({ id: String(t.task_id), title: t.task_title })) },
-                    { id: 'in-progress', title: 'In Progress', tasks: tasks.filter((t: any) => t.task_status === 2). map((t: any) => ({ id: String(t.task_id), title: t.task_title })) },
-                    { id: 'blocked', title: 'Blocked', tasks: tasks.filter((t: any) => t.task_status === 3). map((t: any) => ({ id: String(t.task_id), title: t.task_title })) },
-                    { id: 'done', title: 'Done', tasks: tasks.filter((t: any) => t.task_status === 4). map((t: any) => ({ id: String(t.task_id), title: t.task_title })) },
+                    { id: 'todo', title: 'To Do', tasks: tasks.filter((t) => t.task_status === 1).map((t) => ({ id: String(t.task_id), title: t.task_title })) },
+                    { id: 'in-progress', title: 'In Progress', tasks: tasks.filter((t) => t.task_status === 2).map((t) => ({ id: String(t.task_id), title: t.task_title })) },
+                    { id: 'blocked', title: 'Blocked', tasks: tasks.filter((t) => t.task_status === 3).map((t) => ({ id: String(t.task_id), title: t.task_title })) },
+                    { id: 'done', title: 'Done', tasks: tasks.filter((t) => t.task_status === 4).map((t) => ({ id: String(t.task_id), title: t.task_title })) },
                 ]);
             }
         }
@@ -95,7 +95,7 @@ export default function KanbanBoard() {
     }
 
     
-    const handleDragEnd = async (event: any) => {
+    const handleDragEnd = async (event: DragEndEvent) => {
         const move = await handleDragEndHook(event);
         console.log("Drag and drop move details:", move);
          
@@ -188,7 +188,8 @@ export default function KanbanBoard() {
                     View Backlog
                 </button>
                 <button
-                    className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md mr-4 hover:bg-blue-500">
+                    className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md mr-4 hover:bg-blue-500"
+                    onClick={() => router.push(`/project/${encodeURIComponent(projectTitle)}/MetricsDashboard`)}>
                     View Metrics
                 </button>
                 {isOwner && (

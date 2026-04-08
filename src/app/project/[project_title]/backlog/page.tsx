@@ -1,5 +1,10 @@
-'use client';
-import {  useState } from "react";
+"use client";
+import { useState } from "react";
+import type { Task as BaseTask } from "../../../../hooks/useDragAndDrop";
+
+type Task = BaseTask & {
+  backlog: string;
+};
 import CreateTaskWindow from "./components/CreateTaskWindow";
 import SprintWindow from "./components/SprintWindow";
 import { useParams } from "next/navigation";
@@ -15,7 +20,7 @@ export default function Backlog() {
   const [showSprintWindow, setShowSprintWindow] = useState(false);
   const params = useParams();
   const projectTitle = decodeURIComponent(typeof params.project_title === "string" ? params.project_title : "");
-  const [tasks, setTasks] = useState<any[] | null>(null);
+  const [tasks, setTasks] = useState<Task[] | null>(null);
 
     const getSprintBacklogTaskIds = () => {
     return columns.find(col => col.id === "sprint-backlog")?.tasks.map(task => task.id) || [];
@@ -37,7 +42,7 @@ export default function Backlog() {
   type Column = {
     id: string;
     title: string;
-    tasks: any[];
+    tasks: Task[];
   };
 
   const [columns, setColumns] = useState<Column[]>([
@@ -68,7 +73,10 @@ export default function Backlog() {
     ]);
   }, [tasks]);
 
-  const { handleDragEnd } = useDragAndDrop(columns, setColumns);
+  const { handleDragEnd } = useDragAndDrop(
+    columns as unknown as import("../../../../hooks/useDragAndDrop").Column[],
+    setColumns as unknown as (cols: import("../../../../hooks/useDragAndDrop").Column[]) => void
+  );
 
 useEffect(() => {
   const fetchProjectTasks = async () => {
@@ -76,17 +84,12 @@ useEffect(() => {
     const data = await res.json();
     
   
-    const mappedTasks = (data.tasks || []).map((t: any) => ({
+    const mappedTasks = (data.tasks || []).map((t: { task_id: string | number; task_title: string; backlog?: string; current_sprint: string | null; }) => ({
       id: String(t.task_id),
       title: t.task_title,
-      
       backlog: t.current_sprint === null 
-    ? (t.backlog || "product-backlog")
-    : "sprint-backlog"
-
-
-      
-    
+        ? (t.backlog || "product-backlog")
+        : "sprint-backlog"
     }));
     
     setTasks(mappedTasks);
