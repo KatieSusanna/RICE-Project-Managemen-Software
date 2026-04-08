@@ -144,7 +144,7 @@ useEffect(() => {
           show={showCreateTask}
           onClose={() => setShowCreateTask(false)}
           projectTitle={projectTitle}
-          onTaskCreated={(newTask) => setTasks((prev) => (prev ? [...prev, newTask] : [newTask]))}
+          onTaskCreated={(newTask) => setTasks((prev) => (prev ? [...prev, { ...newTask, backlog: "product-backlog" }] : [{ ...newTask, backlog: "product-backlog" }]))}
         >
           <h3 className="text-lg font-semibold mb-4">New Task (placeholder)</h3>
         </CreateTaskWindow>
