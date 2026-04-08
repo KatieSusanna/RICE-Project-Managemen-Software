@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     const projectId = projectInfo.project_id;
 
     try { 
-        const taskResult = await sql `INSERT INTO tasks (task_title, task_description, project_id, task_status) VALUES (${title}, ${description}, ${projectId}, ${taskStatus}) RETURNING task_id`;
+        const taskResult = await sql `INSERT INTO tasks (task_title, task_description, project_id, task_status) VALUES (${title}, ${description}, ${projectId}, 1) RETURNING task_id`;
         const taskID = taskResult.rows[0].task_id;
         await sql `INSERT INTO task_value_metrics_score (task_id, metric_id, score) VALUES (${taskID}, 1, ${scoreR})`
         await sql `INSERT INTO task_value_metrics_score (task_id, metric_id, score) VALUES (${taskID}, 2, ${scoreI})`

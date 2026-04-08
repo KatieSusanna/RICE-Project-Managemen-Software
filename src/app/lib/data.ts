@@ -63,3 +63,28 @@ export async function getUserByEmail(email: string) {
         return null;
       } 
     }
+
+
+    export async function getLatestSprintNumber(projectId: number) {
+      try {
+        const result = await sql`SELECT MAX(sprint_id) AS latest_sprint FROM sprint WHERE project_id = ${projectId}`;
+        return result.rows[0].latest_sprint || 0;
+      } catch (error) {
+        console.error('Database error:', error);
+        return 0;
+      } 
+    }
+
+    export async function getSprintInfo(sprintId: number) {
+      const result = await sql`SELECT sprint.*, sprint_status.status_name FROM sprint LEFT JOIN sprint_status ON sprint.sprint_status_id = sprint_status.status_id WHERE sprint.sprint_id = ${sprintId}`;
+      return result.rows[0];
+    }
+
+    export async function getProjectTasks(projectId: number) {
+      const result = await sql `SELECT * FROM tasks WHERE project_id = ${projectId}`;
+      console.log("Fetched tasks for project ID", projectId, ":", result.rows);
+      return result.rows;
+    }
+
+
+  
