@@ -4,12 +4,24 @@ import ScoreInput from "./ScoreInput";
 import { LucideInfo } from "lucide-react";
 import { useState } from "react";
 
+type NewTask = {
+  id: string;
+  title: string;
+  description: string;
+  projectTitle: string;
+  scoreR: string | number;
+  scoreI: string | number;
+  scoreC: string | number;
+  scoreE: string | number;
+  taskStatus: string;
+};
+
 type ModalProps = {
   show: boolean;
   onClose: () => void;
   children: React.ReactNode;
   projectTitle: string;
-  onTaskCreated?: (newTask: any) => void;
+  onTaskCreated?: (newTask: NewTask) => void;
 };
 
 export default function Modal({ show, onClose, children, projectTitle }: ModalProps) {
