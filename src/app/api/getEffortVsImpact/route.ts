@@ -69,13 +69,42 @@ console.log("Received request to fetch effort vs impact data");
         const { committedTaskIds} = extractTaskIds(groupedHistory);
         console.log("Committed task IDs:", committedTaskIds);
 
-        for (const taskId in committedTaskIds) {
-            await sql `SELECT task_id, task_status FROM tasks JOIN task_value_metric_score ON tasks.task_id = task_value_metric_score.task_id WHERE tasks.task_id = ${taskId}`;
-//need to do this for every task in every sprint then calculate the average effort and impact scores for the committed tasks in each sprint, and return that data to the frontend to be displayed in the metrics dashboard
-        }
-        
+        const sprintEffortImpact: Record<number, { averageEffort: number, averageImpact: number }> = {};
 
-        return new Response(JSON.stringify(groupedHistory), { status: 200 });
+    for (const sprintId in committedTaskIds) {
+      const taskIds = committedTaskIds[sprintId];
+      if (taskIds.length === 0) continue;
+
+    
+      const scores = await sql`
+        SELECT
+          t.task_id,
+          MAX(CASE WHEN tvms.metric_id = 2 THEN tvms.score END) AS effort_score,
+          MAX(CASE WHEN tvms.metric_id = 4 THEN tvms.score END) AS impact_score
+        FROM tasks t
+        JOIN task_value_metrics_score tvms ON t.task_id = tvms.task_id
+        WHERE t.task_id = ANY(${taskIds as any})
+        GROUP BY t.task_id
+      `;
+
+      const effortScores = scores.rows.map((row: any) => row.effort_score);
+      const impactScores = scores.rows.map((row: any) => row.impact_score);
+
+      const averageEffort = effortScores.length
+        ? effortScores.reduce((a: number, b: number) => a + b, 0) / effortScores.length
+        : 0;
+      const averageImpact = impactScores.length
+        ? impactScores.reduce((a: number, b: number) => a + b, 0) / impactScores.length
+        : 0;
+
+      sprintEffortImpact[sprintId] = {
+        averageEffort,
+        averageImpact,
+      };
+    }
+        
+      console.log("Calculated average effort and impact for each sprint:", sprintEffortImpact); 
+        return new Response(JSON.stringify(sprintEffortImpact), { status: 200 });
     } catch (error) {
         console.error('API error:', error);
         return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500 });
