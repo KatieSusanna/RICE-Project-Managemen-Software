@@ -11,8 +11,12 @@ interface ImpactVsEffortScatterChartProps {
   completedSprintsData: ChartData[];
 }
 
-export default function ImpactVsEffortScatterChart({ allSprintsData, completedSprintsData }: ImpactVsEffortScatterChartProps) {
 
+export default function ImpactVsEffortScatterChart({ allSprintsData, completedSprintsData }: ImpactVsEffortScatterChartProps) {
+  const valueFormatter = (point: any) => {
+    if (!point || typeof point !== 'object' || !('id' in point)) return '';
+    return `Sprint ${point.id}`;
+  };
 
   const series = [
     {
@@ -20,20 +24,20 @@ export default function ImpactVsEffortScatterChart({ allSprintsData, completedSp
       data: allSprintsData,
       yAxisId: "leftAxis",
       color: "#8884d8",
+      valueFormatter,
     }
   ];
 
- 
   if (completedSprintsData && completedSprintsData.length > 0) {
     series.push({
       label: "Completed Sprints",
       data: completedSprintsData,
       yAxisId: "leftAxis",
       color: "#82ca9d",
+      valueFormatter,
     });
   }
 
-  
   if (!allSprintsData || allSprintsData.length === 0) {
     return <div>No sprint metrics available yet.</div>;
   }

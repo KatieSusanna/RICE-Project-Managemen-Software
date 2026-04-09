@@ -100,10 +100,10 @@ console.log("Received request to fetch effort vs impact data");
         : 0;
 
       const completedEffortScores = scores.rows
-        .filter((row: any) => row.task_status === 'completed')
+        .filter((row: any) => row.task_status === 4)
         .map((row: any) => row.effort_score);
       const completedImpactScores = scores.rows
-        .filter((row: any) => row.task_status === 'completed')
+        .filter((row: any) => row.task_status === 4)
         .map((row: any) => row.impact_score);
 
       const averageCompletedEffort = completedEffortScores.length
