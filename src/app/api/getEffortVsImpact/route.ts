@@ -70,6 +70,7 @@ console.log("Received request to fetch effort vs impact data");
         console.log("Committed task IDs:", committedTaskIds);
 
         const sprintEffortImpact: Record<number, { averageEffort: number, averageImpact: number }> = {};
+        const completedSprintEffortImpact: Record<number, { averageEffort: number, averageImpact: number }> = {};
 
     for (const sprintId in committedTaskIds) {
       const taskIds = committedTaskIds[sprintId];
@@ -79,12 +80,13 @@ console.log("Received request to fetch effort vs impact data");
       const scores = await sql`
         SELECT
           t.task_id,
+          t.task_status,
           MAX(CASE WHEN tvms.metric_id = 2 THEN tvms.score END) AS effort_score,
           MAX(CASE WHEN tvms.metric_id = 4 THEN tvms.score END) AS impact_score
         FROM tasks t
         JOIN task_value_metrics_score tvms ON t.task_id = tvms.task_id
         WHERE t.task_id = ANY(${taskIds as any})
-        GROUP BY t.task_id
+        GROUP BY t.task_id, t.task_status
       `;
 
       const effortScores = scores.rows.map((row: any) => row.effort_score);
@@ -97,14 +99,45 @@ console.log("Received request to fetch effort vs impact data");
         ? impactScores.reduce((a: number, b: number) => a + b, 0) / impactScores.length
         : 0;
 
+      const completedEffortScores = scores.rows
+        .filter((row: any) => row.task_status === 'completed')
+        .map((row: any) => row.effort_score);
+      const completedImpactScores = scores.rows
+        .filter((row: any) => row.task_status === 'completed')
+        .map((row: any) => row.impact_score);
+
+      const averageCompletedEffort = completedEffortScores.length
+        ? completedEffortScores.reduce((a: number, b: number) => a + b, 0) / completedEffortScores.length
+        : 0;
+      const averageCompletedImpact = completedImpactScores.length
+        ? completedImpactScores.reduce((a: number, b: number) => a + b, 0) / completedImpactScores.length
+        : 0;
+
+
+
+
       sprintEffortImpact[sprintId] = {
         averageEffort,
         averageImpact,
       };
+      
+      if (completedEffortScores.length > 0 || completedImpactScores.length > 0) {
+        completedSprintEffortImpact[sprintId] = {
+          averageEffort: averageCompletedEffort,
+          averageImpact: averageCompletedImpact,
+        };
+      }
     }
         
       console.log("Calculated average effort and impact for each sprint:", sprintEffortImpact); 
-        return new Response(JSON.stringify(sprintEffortImpact), { status: 200 });
+      console.log("Calculated average effort and impact for completed sprints:", completedSprintEffortImpact);
+      return new Response(
+        JSON.stringify({
+          allSprints: sprintEffortImpact,
+          completedSprints: completedSprintEffortImpact,
+        }),
+        { status: 200 }
+      );
     } catch (error) {
         console.error('API error:', error);
         return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500 });
