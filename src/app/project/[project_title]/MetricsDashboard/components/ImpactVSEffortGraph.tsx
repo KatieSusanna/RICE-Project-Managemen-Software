@@ -14,16 +14,21 @@ const data1 = [
 ];
 
 
-export default function ImpactVsEffortScatterChart() {
+type ChartData = { x: number; y: number; id: string };
+
+export default function ImpactVsEffortScatterChart({ data }: { data: ChartData[] }) {
+  console.log("Rendering ImpactVsEffortScatterChart with data:", data);
+  if (!data) {
+  console.log("No data prop received!");
+}
   return (
     <Box sx={{ width: '50%', height: 300 }}>
       <ScatterChart
         series={[
           {
-            data: data1,
+            data: data,
             yAxisId: 'leftAxis',
           },
-         
         ]}
         xAxis={[{ min: 0, height: 28 }]}
         yAxis={[
