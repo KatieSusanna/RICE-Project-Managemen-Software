@@ -38,9 +38,9 @@ export default function MetricsDashboard() {
             id: sprintId
           };
         });
-        console.log("Transformed chart data:", updatedChartData);
+       
         setChartData(updatedChartData);
-        console.log("Updated chartData state:", chartData);
+        
         
       } catch (error) {
         console.error("Error fetching project history:", error);
