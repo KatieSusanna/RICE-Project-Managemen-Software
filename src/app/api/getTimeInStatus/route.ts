@@ -23,7 +23,7 @@ export async function POST(request: Request) {
 
 
 
-    const projectHistory = await sql `SELECT * FROM task_history JOIN tasks on task_history.task_id = tasks.task_id WHERE tasks.project_id = ${projectId} ORDER BY task_history.updated_at ASC`;
+    const projectHistory = await sql `SELECT * FROM task_history JOIN tasks on task_history.task_id = tasks.task_id WHERE tasks.project_id = ${projectId} ORDER BY task_history.task_id, task_history.updated_at ASC`;
 
     console.log("Fetched project history:", projectHistory.rows);
 
