@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import ImpactVsEffortScatterChart from "./components/ImpactVSEffortGraph";
-import { set } from "zod";
+import TimeInStatus from "./components/TimeInStatusGraph";
 
 type ChartData = {
   x: number;
@@ -68,6 +68,7 @@ export default function MetricsDashboard() {
     <div>
       <h1>Metrics Dashboard</h1>
       <ImpactVsEffortScatterChart allSprintsData={chartData} completedSprintsData={completedChartData} />
+      <TimeInStatus />
     </div>
   );
 }

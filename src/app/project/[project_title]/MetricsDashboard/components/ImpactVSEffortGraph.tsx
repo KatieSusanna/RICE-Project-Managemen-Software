@@ -5,6 +5,7 @@ import { axisClasses } from '@mui/x-charts/ChartsAxis';
 import Box from '@mui/material/Box';
 import { ChartsTooltip } from '@mui/x-charts/ChartsTooltip';
 import { ChartsLegend } from '@mui/x-charts/ChartsLegend';
+import { useState } from 'react';
 
 type ChartData = { x: number; y: number; id: string };
 
@@ -20,19 +21,26 @@ export default function ImpactVsEffortScatterChart({ allSprintsData, completedSp
     return `Sprint ${point.id}`;
   };
 
+  const [showCompleted, setShowCompleted] = useState(true);
+  const [showCommitted, setShowCommitted] = useState(true);
+
   const series = [
-    {
-      label: "All Sprints",
+   
+  ];
+
+  if (showCommitted) {
+    series.push({ 
+      label: "Committed Effort vs Impact",
       data: allSprintsData,
       yAxisId: "leftAxis",
       color: "#8884d8",
       valueFormatter,
-    }
-  ];
+    })
+  }
 
-  if (completedSprintsData && completedSprintsData.length > 0) {
+  if (showCompleted && completedSprintsData && completedSprintsData.length > 0) {
     series.push({
-      label: "Completed Sprints",
+      label: "Completed Effort vs Impact",
       data: completedSprintsData,
       yAxisId: "leftAxis",
       color: "#82ca9d",
@@ -50,8 +58,10 @@ export default function ImpactVsEffortScatterChart({ allSprintsData, completedSp
       <ScatterChart
         series={series.map(s => ({
           ...s,
-          markerSize: 12,
+          markerSize: 6,
           markerShape: 'circle',
+          showLine: true, 
+          lineStyle: { strokeWidth: 2, stroke: s.color, strokeDasharray: '0' },
         }))}
         xAxis={[{ min: 0, max: 10, height: 28, label: "Effort" }]}
         yAxis={[{ id: 'leftAxis', min: 0, max: 10, label: "Impact" }]}
@@ -70,6 +80,18 @@ export default function ImpactVsEffortScatterChart({ allSprintsData, completedSp
         <ChartsTooltip />
         <ChartsLegend />
       </ScatterChart>
+
+      <div style={{ display: "flex", gap: "12px", marginBottom: "12px" }}>
+    <button onClick={() => setShowCommitted(prev => !prev)}>
+      {showCommitted ? "Hide Committed" : "Show Committed"}
+    </button>
+
+    <button onClick={() => setShowCompleted(prev => !prev)}>
+      {showCompleted ? "Hide Completed" : "Show Completed"}
+    </button>
+  </div>
+
+
     </Box>
   );
 }
