@@ -3,6 +3,8 @@
 import { ScatterChart } from '@mui/x-charts/ScatterChart';
 import { axisClasses } from '@mui/x-charts/ChartsAxis';
 import Box from '@mui/material/Box';
+import { ChartsTooltip } from '@mui/x-charts/ChartsTooltip';
+import { ChartsLegend } from '@mui/x-charts/ChartsLegend';
 
 type ChartData = { x: number; y: number; id: string };
 
@@ -43,9 +45,14 @@ export default function ImpactVsEffortScatterChart({ allSprintsData, completedSp
   }
 
   return (
-    <Box sx={{ width: '50%', height: 300 }}>
+    <Box sx={{ width: '100%', maxWidth: 700, height: 450, background: '#f8fafc', borderRadius: 3, boxShadow: 2, p: 3, mt: 2 }}>
+      <h2 style={{ textAlign: 'center', marginBottom: 16, fontWeight: 600, color: '#222' }}>Effort vs Impact by Sprint</h2>
       <ScatterChart
-        series={series}
+        series={series.map(s => ({
+          ...s,
+          markerSize: 12,
+          markerShape: 'circle',
+        }))}
         xAxis={[{ min: 0, max: 10, height: 28, label: "Effort" }]}
         yAxis={[{ id: 'leftAxis', min: 0, max: 10, label: "Impact" }]}
         sx={{
@@ -53,8 +60,16 @@ export default function ImpactVsEffortScatterChart({ allSprintsData, completedSp
             line: { stroke: '#8884d8' },
             text: { fill: '#8884d8' },
           },
+          [`& .${axisClasses.bottom}`]: {
+            line: { stroke: '#8884d8' },
+            text: { fill: '#8884d8' },
+          },
         }}
-      />
+        margin={{ top: 40, right: 40, bottom: 40, left: 60 }}
+      >
+        <ChartsTooltip />
+        <ChartsLegend />
+      </ScatterChart>
     </Box>
   );
 }

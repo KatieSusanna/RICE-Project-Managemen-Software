@@ -2,8 +2,13 @@ import { sql } from '@vercel/postgres';
 
 export async function POST(request: Request) {
     try {
+        console.log("Received request to update task status");
         const data = await request.json();
         const { taskId, fromColumnId, toColumnId } = data;
+
+        console.log("Parsed request data:", { taskId, fromColumnId, toColumnId });
+
+
 
 
     
@@ -27,6 +32,8 @@ export async function POST(request: Request) {
             return new Response(JSON.stringify({ error: 'Failed to lookup sprint' }), { status: 500 });
         }
 
+        console.log("Active sprint lookup result:", sprintID);
+
         if (!sprintID || sprintID.rowCount === 0) {
             return new Response(JSON.stringify({ error: "No active sprint found for this project" }), { status: 404 });
         }
@@ -40,6 +47,8 @@ export async function POST(request: Request) {
 
         const fromStatusId = typeof fromColumnId === 'string' ? columnMap[fromColumnId] : fromColumnId;
         const toStatusId = typeof toColumnId === 'string' ? columnMap[toColumnId] : toColumnId;
+
+        console.log("Mapped column IDs to status IDs:", { fromStatusId, toStatusId });  
 
         if (!taskId || fromStatusId == null || toStatusId == null) {
             return new Response(JSON.stringify({ error: 'Missing required fields' }), { status: 400 });

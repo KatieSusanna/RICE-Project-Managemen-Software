@@ -17,7 +17,6 @@ function groupBySprint(historyRows: any[]) {
   return grouped;
 }
 
-
 function extractTaskIds(groupedHistory: Record<number, any[]>) {
   const committedTaskIds: Record<number, number[]> = {};
   const completedTaskIds: Record<number, number[]> = {};
@@ -112,9 +111,6 @@ console.log("Received request to fetch effort vs impact data");
       const averageCompletedImpact = completedImpactScores.length
         ? completedImpactScores.reduce((a: number, b: number) => a + b, 0) / completedImpactScores.length
         : 0;
-
-
-
 
       sprintEffortImpact[sprintId] = {
         averageEffort,
