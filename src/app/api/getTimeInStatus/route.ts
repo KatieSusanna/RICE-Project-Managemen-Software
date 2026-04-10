@@ -16,6 +16,31 @@ function computeTimeInStatusForTask(rows: any[]): Record<string, number> {
   return timeInStatus;
 }
 
+function calculateAverageTimeInStatus(result: Record<string, Record<string, number>>): Record<string, number> {
+  const statusTotals: Record<string, number> = {};
+  const statusCounts: Record<string, number> = {};
+
+  for (const taskId in result) {
+    const taskStatusTimes = result[taskId];
+    for (const status in taskStatusTimes) {
+      if (!statusTotals[status]) {
+        statusTotals[status] = 0;
+        statusCounts[status] = 0;
+      }
+      statusTotals[status] += taskStatusTimes[status];
+      statusCounts[status]++;
+    }
+  }
+
+  const averages: Record<string, number> = {};
+  for (const status in statusTotals) {
+    averages[status] = (statusTotals[status] / statusCounts[status]) / (1000 * 60 * 60 * 24); 
+  }
+
+  console.log("Calculated average time in status across all tasks:", averages);
+
+  return averages;
+} 
 
 
 export async function POST(request: Request) {
@@ -57,6 +82,11 @@ export async function POST(request: Request) {
 
         console.log("Calculated time in status for each task:", result);
 
-        return new Response(JSON.stringify({ message: 'Time in status calculated successfully', data: result }), { status: 200 });
+        const averages = calculateAverageTimeInStatus(result);
+
+
+        return new Response(JSON.stringify(averages), { status: 200 });
+
+
 
 }

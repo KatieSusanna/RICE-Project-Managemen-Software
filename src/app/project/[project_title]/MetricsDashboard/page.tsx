@@ -5,16 +5,24 @@ import { useParams } from "next/navigation";
 import ImpactVsEffortScatterChart from "./components/ImpactVSEffortGraph";
 import TimeInStatus from "./components/TimeInStatusGraph";
 
+
 type ChartData = {
   x: number;
   y: number;
   id: string;
 }
+
+export type TimeInStatusProps = {
+  status: string;
+  timeInStatus: number;
+};
+
 export default function MetricsDashboard() {
   const params = useParams();
   const projectTitle = decodeURIComponent(typeof params.project_title === "string" ? params.project_title : "");
   const [chartData, setChartData] = useState<ChartData[]>([]);
   const [completedChartData, setCompletedChartData] = useState<ChartData[]>([]);
+  const [timeInStatusData, setTimeInStatusData] = useState<TimeInStatusProps[]>([]);
   console.log("Rendering MetricsDashboard with chartData:", chartData);
 
   useEffect(() => {
@@ -66,17 +74,34 @@ export default function MetricsDashboard() {
 
   useEffect(() => {
     async function timeInStatusInfo() { 
+      console.log("timeInStatusInfo called for projectTitle:", projectTitle);
       try { 
         const res = await fetch(`/api/getTimeInStatus?projectTitle=${encodeURIComponent(projectTitle)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ projectTitle: projectTitle }),
         });
-  
+        const text = await res.text();
+        let data = {};
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          console.error("Failed to parse JSON:", e);
+        }
+
+
+        const formattedAverages = Object.entries(data).map(([status, average]) => ({
+          status,
+          timeInStatus: typeof average === "number" ? average : Number(average)
+        }));
+        
+
+        setTimeInStatusData(formattedAverages);
+
+     
       } catch (error) {
         console.error("Error fetching time in status info:", error);
       } 
-
     }
     timeInStatusInfo();
   }, []);
@@ -84,7 +109,7 @@ export default function MetricsDashboard() {
     <div>
       <h1>Metrics Dashboard</h1>
       <ImpactVsEffortScatterChart allSprintsData={chartData} completedSprintsData={completedChartData} />
-      <TimeInStatus />
+      <TimeInStatus timeInStatus={timeInStatusData} />
     </div>
   );
 }
