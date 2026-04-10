@@ -9,3 +9,9 @@ export default function TimeInStatus() {
     />
     );
 }
+
+//to do 
+
+//get all task history and order by task_id and timestamp
+//iterate through task history and calculate time in each status for each task
+//group by sprint and calculate average time in status for each sprint

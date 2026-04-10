@@ -64,6 +64,22 @@ export default function MetricsDashboard() {
     fetchProjectHistory();
   }, []);
 
+  useEffect(() => {
+    async function timeInStatusInfo() { 
+      try { 
+        const res = await fetch(`/api/getTimeInStatus?projectTitle=${encodeURIComponent(projectTitle)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ projectTitle: projectTitle }),
+        });
+  
+      } catch (error) {
+        console.error("Error fetching time in status info:", error);
+      } 
+
+    }
+    timeInStatusInfo();
+  }, []);
   return (
     <div>
       <h1>Metrics Dashboard</h1>

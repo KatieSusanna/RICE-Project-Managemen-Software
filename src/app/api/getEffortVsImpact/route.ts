@@ -23,10 +23,10 @@ function extractTaskIds(groupedHistory: Record<number, any[]>) {
 
   for (const sprintId in groupedHistory) {
     const rows = groupedHistory[sprintId];
-    console.log(rows);
+    // console.log(rows);
 
     for (const row of rows) {
-      console.log(row);
+      // console.log(row);
       if (!committedTaskIds[row.sprint_id]) {
         committedTaskIds[row.sprint_id] = [];
       }
@@ -66,7 +66,7 @@ console.log("Received request to fetch effort vs impact data");
         // console.log("Grouped project history by sprint:", groupedHistory);
 
         const { committedTaskIds} = extractTaskIds(groupedHistory);
-        console.log("Committed task IDs:", committedTaskIds);
+        
 
         const sprintEffortImpact: Record<number, { averageEffort: number, averageImpact: number }> = {};
         const completedSprintEffortImpact: Record<number, { averageEffort: number, averageImpact: number }> = {};
@@ -125,8 +125,8 @@ console.log("Received request to fetch effort vs impact data");
       }
     }
         
-      console.log("Calculated average effort and impact for each sprint:", sprintEffortImpact); 
-      console.log("Calculated average effort and impact for completed sprints:", completedSprintEffortImpact);
+      // console.log("Calculated average effort and impact for each sprint:", sprintEffortImpact); 
+      // console.log("Calculated average effort and impact for completed sprints:", completedSprintEffortImpact);
       return new Response(
         JSON.stringify({
           allSprints: sprintEffortImpact,
