@@ -25,9 +25,18 @@ export async function POST(request: Request) {
 
     const projectHistory = await sql `SELECT * FROM task_history JOIN tasks on task_history.task_id = tasks.task_id WHERE tasks.project_id = ${projectId} ORDER BY task_history.task_id, task_history.updated_at ASC`;
 
-    console.log("Fetched project history:", projectHistory.rows);
+    
 
 
-    return new Response(JSON.stringify({ message: 'Project history fetched successfully', data: projectHistory.rows }), { status: 200 });
+    const groupedHistory: Record<string, any[]> = {};
+    for (const row of projectHistory.rows) {
+        if (!groupedHistory[row.task_id]) groupedHistory[row.task_id] = [];
+        groupedHistory[row.task_id].push(row);
+    }
+
+    console.log("Grouped project history by task:", groupedHistory);
+
+
+    return new Response(JSON.stringify({ message: 'Project history fetched successfully', data: groupedHistory }), { status: 200 });
 
 }
