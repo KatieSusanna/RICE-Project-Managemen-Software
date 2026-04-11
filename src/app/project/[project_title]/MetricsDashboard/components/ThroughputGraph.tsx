@@ -21,6 +21,6 @@ export default function ThroughputGraph() {
   height={300}
     
 />
-    );
+    )
 }
 

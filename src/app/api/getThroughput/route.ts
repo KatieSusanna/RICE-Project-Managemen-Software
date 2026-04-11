@@ -21,38 +21,47 @@ export async function POST(request: Request) {
 
         const projectId = projectInfo.project_id;
         const sprints = await getAllSprintsForProject(projectId);
-        console.log("Fetched sprints:", sprints);
 
-        const projectHistory = {} as Record<string, number>;
+        const throughputData = [];
 
         for (const sprint of sprints) {
             const sprintHistory = await sql`SELECT * FROM task_history WHERE sprint_id = ${sprint.sprint_id} AND status_to = 4`;
 
-            const alreadyCountedTaskIds = [] as number[];
-
+            const alreadyCountedTaskIds: number[] = [];
             for (const row of sprintHistory.rows) {
                 const taskId = row.task_id;
-                let alreadyCounted = false;
-                if (alreadyCountedTaskIds.includes(taskId)) {
-                    alreadyCounted = true;
-                } else {
+                if (!alreadyCountedTaskIds.includes(taskId)) {
                     alreadyCountedTaskIds.push(taskId);
-                    console.log(alreadyCountedTaskIds);
                 }
             }
 
-            projectHistory[sprint.sprint_id] = alreadyCountedTaskIds.length;
+            let totalEffortPoints = 0;
+            let totalImpactPoints = 0;
+            let totalReachPoints = 0;
 
             if (alreadyCountedTaskIds.length > 0) {
-                for (const taskId of alreadyCountedTaskIds) {
-                    const metrics = await sql`SELECT task_id, metric_id, score FROM task_value_metrics_score WHERE task_id = ${taskId} AND metric_id IN (1, 2, 3)`;
-                    console.log({ taskId, metrics: metrics.rows });
+                const metricsResult = await sql`
+                    SELECT task_id, metric_id, score 
+                    FROM task_value_metrics_score 
+                    WHERE task_id = ANY(${alreadyCountedTaskIds as any}) AND metric_id IN (1, 2, 3)
+                `;
+                for (const metric of metricsResult.rows) {
+                    if (metric.metric_id === 1) totalEffortPoints += metric.score;
+                    if (metric.metric_id === 2) totalImpactPoints += metric.score;
+                    if (metric.metric_id === 3) totalReachPoints += metric.score;
                 }
             }
+
+            throughputData.push({
+                sprint: sprint.sprint_id,
+                numberOfTasks: alreadyCountedTaskIds.length,
+                totalEffortPoints,
+                totalImpactPoints,
+                totalReachPoints
+            });
         }
 
-        console.log("Calculated throughput for each sprint:", projectHistory);
-        return new Response(JSON.stringify({ success: true, projectHistory }), { status: 200 });
+        return new Response(JSON.stringify({ throughputData }), { status: 200 });
     } catch (error) {
         console.error('API error:', error);
         return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500 });
