@@ -13,11 +13,22 @@ export type ThroughputGraphProps = {
     throughputData: ThroughputProps[]
 }
 
-export default function ThroughputGraph() { 
+export default function ThroughputGraph({throughputData}: ThroughputGraphProps) { 
+
+    const xLabels = throughputData.map((item) => `Sprint ${item.sprint}`);
+    const numberOfTasksData = throughputData.map((item) => item.numberOfTasks);
+    const effortPointsData = throughputData.map((item) => item.totalEffortPoints);
+    const impactPointsData = throughputData.map((item) => item.totalImpactPoints);
+    const reachPointsData = throughputData.map((item) => item.totalReachPonts);
     return (
     <BarChart
-  xAxis={[{ data: ['group A', 'group B', 'group C'] }]}
-  series={[{ data: [4, 3, 5] }, { data: [1, 6, 3] }, { data: [2, 5, 6] }]}
+  xAxis={[{ data: xLabels }]}
+  series={[
+    { data: numberOfTasksData, label: 'Number of Tasks' },
+    { data: effortPointsData, label: 'Total Effort Points' },
+    { data: impactPointsData, label: 'Total Impact Points' },
+    { data: reachPointsData, label: 'Total Reach Points' }
+  ]}
   height={300}
     
 />

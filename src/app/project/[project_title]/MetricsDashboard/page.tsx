@@ -18,12 +18,22 @@ export type TimeInStatusProps = {
   timeInStatus: number;
 };
 
+export type ThroughputProps = {
+    sprint: number,
+    numberOfTasks: number,
+    totalEffortPoints: number,
+    totalImpactPoints: number, 
+    totalReachPonts: number, 
+    }
+
+
 export default function MetricsDashboard() {
   const params = useParams();
   const projectTitle = decodeURIComponent(typeof params.project_title === "string" ? params.project_title : "");
   const [chartData, setChartData] = useState<ChartData[]>([]);
   const [completedChartData, setCompletedChartData] = useState<ChartData[]>([]);
   const [timeInStatusData, setTimeInStatusData] = useState<TimeInStatusProps[]>([]);
+  const [throughputData, setThroughputData] = useState<ThroughputProps[]>([]);
   console.log("Rendering MetricsDashboard with chartData:", chartData);
 
   useEffect(() => {
@@ -118,6 +128,7 @@ export default function MetricsDashboard() {
         });
         
         const data = await res.json();
+        setThroughputData(data.throughputData);
         console.log("Received throughput data:", data);
       } catch (error) {
         console.error("Error fetching throughput data:", error);
@@ -132,7 +143,7 @@ export default function MetricsDashboard() {
       <ImpactVsEffortScatterChart allSprintsData={chartData} completedSprintsData={completedChartData} />
       <TimeInStatus timeInStatus={timeInStatusData} />
 
-      <ThroughputGraph />
+      <ThroughputGraph throughputData={throughputData} />
     </div>
   );
 }
