@@ -26,7 +26,25 @@ export async function POST(request: Request) {
 
         console.log("Fetched sprints for project:", sprints);
 
+        //get task history for each sprint - then filter out everything except the ones with status_to = 4, then count them 
+        //then get the ID of each of those tasks that were completed and use those to get the effort, impact and reach points
+
+        const projectHistory = {} as Record<string, number>;
+
+        for (const sprint of sprints) {
+            const sprintHistory = await sql `SELECT * FROM task_history WHERE sprint_id = ${sprint.sprint_id} AND status_to = 4`;
+            projectHistory[sprint.sprint_id] = sprintHistory.rows.length;
+        }
+
+        console.log("Calculated throughput for each sprint:", projectHistory);
+
+  
+
+        
+
         return new Response(JSON.stringify({ "success": true }), { status: 200 });
+
+
 
 
     
