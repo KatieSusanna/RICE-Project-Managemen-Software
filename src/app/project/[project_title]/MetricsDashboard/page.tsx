@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import ImpactVsEffortScatterChart from "./components/ImpactVSEffortGraph";
 import TimeInStatus from "./components/TimeInStatusGraph";
+import ThroughputGraph from "./components/ThroughputGraph";
 
 
 type ChartData = {
@@ -110,6 +111,8 @@ export default function MetricsDashboard() {
       <h1>Metrics Dashboard</h1>
       <ImpactVsEffortScatterChart allSprintsData={chartData} completedSprintsData={completedChartData} />
       <TimeInStatus timeInStatus={timeInStatusData} />
+
+      <ThroughputGraph />
     </div>
   );
 }
