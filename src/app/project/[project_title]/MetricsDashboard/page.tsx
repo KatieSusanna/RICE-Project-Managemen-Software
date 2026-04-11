@@ -136,7 +136,7 @@ export default function MetricsDashboard() {
       }
 
       fetchThroughputData();
-  })
+  }, []);
   return (
     <div>
       <h1>Metrics Dashboard</h1>
