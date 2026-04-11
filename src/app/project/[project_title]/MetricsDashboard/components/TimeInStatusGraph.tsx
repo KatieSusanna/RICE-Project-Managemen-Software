@@ -17,11 +17,17 @@ export default function TimeInStatus({ timeInStatus }: TimeInStatusGraphProps) {
  
 
   return (
-    <BarChart
-      xAxis={[{ scaleType: "band", data: xLabels }]}
-      series={[{ data: timeData }]}
-      width={600}
-      height={300}
-    />
+    <div style={{ width: '100%', maxWidth: 600 }}>
+      <BarChart
+        xAxis={[{ scaleType: "band", data: xLabels, tickLabelStyle: { fill: 'var(--foreground)' } }]}
+        series={[{ data: timeData, color: '#6366f1', label: 'Time in Status' }]}
+        width={600}
+        height={300}
+        sx={{
+          '.MuiBarElement-root': { fill: '#6366f1' },
+          '.MuiChartsAxis-tickLabel': { fill: 'var(--foreground)' },
+        }}
+      />
+    </div>
   );
 }

@@ -53,26 +53,26 @@ export default function ImpactVsEffortScatterChart({ allSprintsData, completedSp
   }
 
   return (
-    <Box sx={{ width: '100%', maxWidth: 700, height: 450, background: '#f8fafc', borderRadius: 3, boxShadow: 2, p: 3, mt: 2 }}>
-      <h2 style={{ textAlign: 'center', marginBottom: 16, fontWeight: 600, color: '#222' }}>Effort vs Impact by Sprint</h2>
+    <Box sx={{ width: '100%', maxWidth: 600, height: 400, background: 'var(--background)', borderRadius: 3, boxShadow: 2, p: 2, mt: 2, overflow: 'hidden' }}>
+      <h2 style={{ textAlign: 'center', marginBottom: 16, fontWeight: 600, color: 'var(--foreground)' }}>Effort vs Impact by Sprint</h2>
       <ScatterChart
         series={series.map(s => ({
           ...s,
-          markerSize: 6,
+          markerSize: 7,
           markerShape: 'circle',
           showLine: true, 
           lineStyle: { strokeWidth: 2, stroke: s.color, strokeDasharray: '0' },
         }))}
-        xAxis={[{ min: 0, max: 10, height: 28, label: "Effort" }]}
-        yAxis={[{ id: 'leftAxis', min: 0, max: 10, label: "Impact" }]}
+        xAxis={[{ min: 0, max: 10, height: 28, label: "Effort", tickLabelStyle: { fill: 'var(--foreground)' } }]}
+        yAxis={[{ id: 'leftAxis', min: 0, max: 10, label: "Impact", tickLabelStyle: { fill: 'var(--foreground)' } }]}
         sx={{
           [`& .${axisClasses.left}`]: {
-            line: { stroke: '#8884d8' },
-            text: { fill: '#8884d8' },
+            line: { stroke: '#6366f1' },
+            text: { fill: 'var(--foreground)' },
           },
           [`& .${axisClasses.bottom}`]: {
-            line: { stroke: '#8884d8' },
-            text: { fill: '#8884d8' },
+            line: { stroke: '#6366f1' },
+            text: { fill: 'var(--foreground)' },
           },
         }}
         margin={{ top: 40, right: 40, bottom: 40, left: 60 }}
@@ -81,17 +81,14 @@ export default function ImpactVsEffortScatterChart({ allSprintsData, completedSp
         <ChartsLegend />
       </ScatterChart>
 
-      <div style={{ display: "flex", gap: "12px", marginBottom: "12px" }}>
-    <button onClick={() => setShowCommitted(prev => !prev)}>
-      {showCommitted ? "Hide Committed" : "Show Committed"}
-    </button>
-
-    <button onClick={() => setShowCompleted(prev => !prev)}>
-      {showCompleted ? "Hide Completed" : "Show Completed"}
-    </button>
-  </div>
-
-
+      <div style={{ display: "flex", gap: "12px", marginBottom: "12px", justifyContent: 'center' }}>
+        <button className="px-3 py-1 rounded bg-indigo-100 text-indigo-700 hover:bg-indigo-200 transition" onClick={() => setShowCommitted(prev => !prev)}>
+          {showCommitted ? "Hide Committed" : "Show Committed"}
+        </button>
+        <button className="px-3 py-1 rounded bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition" onClick={() => setShowCompleted(prev => !prev)}>
+          {showCompleted ? "Hide Completed" : "Show Completed"}
+        </button>
+      </div>
     </Box>
   );
 }

@@ -137,14 +137,32 @@ export default function MetricsDashboard() {
 
       fetchThroughputData();
   }, []);
-  return (
-    <div>
-      <h1>Metrics Dashboard</h1>
-      <ImpactVsEffortScatterChart allSprintsData={chartData} completedSprintsData={completedChartData} />
-      <TimeInStatus timeInStatus={timeInStatusData} />
-
-      <ThroughputGraph throughputData={throughputData} />
-    </div>
-  );
+    return (
+      <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] p-4 md:p-8">
+        <div className="max-w-6xl mx-auto">
+          <h1 className="text-4xl font-bold text-center mb-10 text-[var(--foreground)] drop-shadow-lg tracking-tight">Metrics Dashboard</h1>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <div className="bg-white/90 dark:bg-[var(--background)] rounded-2xl shadow-xl p-4 md:p-8 flex flex-col items-center w-full max-w-full overflow-x-auto">
+              <h2 className="text-2xl font-semibold mb-4 text-[var(--foreground)]">Effort vs Impact</h2>
+              <div className="w-full max-w-[600px]">
+                <ImpactVsEffortScatterChart allSprintsData={chartData} completedSprintsData={completedChartData} />
+              </div>
+            </div>
+            <div className="bg-white/90 dark:bg-[var(--background)] rounded-2xl shadow-xl p-4 md:p-8 flex flex-col items-center w-full max-w-full overflow-x-auto">
+              <h2 className="text-2xl font-semibold mb-4 text-[var(--foreground)]">Time In Status</h2>
+              <div className="w-full max-w-[600px]">
+                <TimeInStatus timeInStatus={timeInStatusData} />
+              </div>
+            </div>
+          </div>
+          <div className="bg-white/90 dark:bg-[var(--background)] rounded-2xl shadow-xl p-4 md:p-8 flex flex-col items-center w-full max-w-full overflow-x-auto">
+            <h2 className="text-2xl font-semibold mb-4 text-[var(--foreground)]">Throughput</h2>
+            <div className="w-full max-w-[900px]">
+              <ThroughputGraph throughputData={throughputData} />
+            </div>
+          </div>
+        </div>
+      </div>
+    );
 }
 
