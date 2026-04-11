@@ -106,6 +106,26 @@ export default function MetricsDashboard() {
     }
     timeInStatusInfo();
   }, []);
+
+
+  useEffect(() => { 
+    async function fetchThroughputData() {
+      try {
+        const res = await fetch(`/api/getThroughput?projectTitle=${encodeURIComponent(projectTitle)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ projectTitle: projectTitle }),
+        });
+        
+        const data = await res.json();
+        console.log("Received throughput data:", data);
+      } catch (error) {
+        console.error("Error fetching throughput data:", error);
+      } 
+      }
+
+      fetchThroughputData();
+  })
   return (
     <div>
       <h1>Metrics Dashboard</h1>

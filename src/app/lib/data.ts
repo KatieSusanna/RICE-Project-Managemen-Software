@@ -75,6 +75,16 @@ export async function getUserByEmail(email: string) {
       } 
     }
 
+    export async function getAllSprintsForProject(projectId: number) {
+      try {
+        const result = await sql`SELECT * FROM sprint WHERE project_id = ${projectId} ORDER BY sprint_id ASC`;
+        return result.rows;
+      } catch (error) {
+        console.error('Database error:', error);
+        return [];
+      }
+    }
+
     export async function getSprintInfo(sprintId: number) {
       const result = await sql`SELECT sprint.*, sprint_status.status_name FROM sprint LEFT JOIN sprint_status ON sprint.sprint_status_id = sprint_status.status_id WHERE sprint.sprint_id = ${sprintId}`;
       return result.rows[0];
