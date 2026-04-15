@@ -100,6 +100,7 @@ export default function KanbanBoard() {
         console.log("Drag and drop move details:", move);
          
         if (move) {
+            console.log("Updating task status for move:", move);
             const { taskId, fromColumnId, toColumnId } = move;
             try { 
                 const response = await fetch(`/api/updateTaskStatus?project_title=${encodeURIComponent(projectTitle)}`, {

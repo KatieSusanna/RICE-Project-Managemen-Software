@@ -49,18 +49,22 @@ export async function POST(request: Request) {
     }
 
     
+// Inserting team members
+    try {
+        await Promise.all(
+            teamMembers.map(async (member: string) => {
+                await client.sql`INSERT INTO project_members (project_id, user_id, role_id) VALUES (${projectId}, ${member}, 2)`;
+            })
+        );
+    } catch (error) {
+        await client.sql`ROLLBACK`;
+        client.release();
+        console.error('Database error:', error);
+        return new Response(JSON.stringify({ error: 'Failed to add team member' }), { status: 500 });
+    }
 
-    teamMembers.forEach(async (member: string) => {
-        try {
-            await client.sql `INSERT INTO project_members (project_id, user_id, role_id) VALUES (${projectId}, ${member}, 2)`;
-        } catch (error) {
-            await client.sql`ROLLBACK`;
-            client.release();
-            console.error('Database error:', error);
-            return new Response(JSON.stringify({ error: 'Failed to add team member' }), { status: 500 });
-        }
-    });
 
+//Inserting project owner 
         try {
             await client.sql `INSERT INTO project_members (project_id, user_id, role_id) VALUES (${projectId}, ${userId}, 1)`;
         } catch (error) {
