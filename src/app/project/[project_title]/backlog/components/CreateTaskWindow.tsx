@@ -16,7 +16,6 @@ type NewTask = {
   taskStatus: string;
 };
 
-type ModalProps = {
   show: boolean;
   onClose: () => void;
   children: React.ReactNode;
@@ -24,7 +23,6 @@ type ModalProps = {
   onTaskCreated?: (newTask: NewTask) => void;
 };
 
-export default function Modal({ show, onClose, children, projectTitle }: ModalProps) {
   const [scoreR, setScoreR] = useState<string | number>("");
   const [scoreI, setScoreI] = useState<string | number>("");
   const [scoreC, setScoreC] = useState<string | number>("");
@@ -38,6 +36,37 @@ export default function Modal({ show, onClose, children, projectTitle }: ModalPr
   async function handleSave() {
     try {
       const Response = await fetch(`/api/createTask`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          title: taskTitle,
+          description: taskDescription,
+          projectTitle: projectTitle,
+          scoreR: scoreR,
+          scoreI: scoreI,
+type ModalProps = {
+  show: boolean;
+  onClose: () => void;
+  projectTitle: string;
+  onTaskCreated?: (newTask: NewTask) => void;
+};
+
+export default function Modal({ show, onClose, projectTitle }: ModalProps) {
+  const [scoreR, setScoreR] = useState<string | number>("");
+  const [scoreI, setScoreI] = useState<string | number>("");
+  const [scoreC, setScoreC] = useState<string | number>("");
+  const [scoreE, setScoreE] = useState<string | number>("");
+  const [taskTitle, setTaskTitle] = useState("");
+  const [taskDescription, setTaskDescription] = useState("");
+  const [taskStatus, setTaskStatus] = useState("todo");
+
+  if (!show) return null;
+
+  async function handleSave() {
+    try {
+      await fetch(`/api/createTask`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

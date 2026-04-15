@@ -1,6 +1,5 @@
+
 import React, { useState, useEffect } from "react";
-import { getLatestSprintNumber } from "@/app/lib/data";
-import { set } from "zod";
 
 type SprintWindowProps = { 
     show: boolean;
@@ -25,7 +24,7 @@ function getFutureISO(days: number) {
 export default function SprintWindow({ show, onClose, projectTitle = "", nextSprintNumber = 0, sprintBacklogTaskIds = [], }: SprintWindowProps) {
     const [sprintNumber, setSprintNumber] = useState<number>(nextSprintNumber || 1);
     const [sprintName, setSprintName] = useState(`${projectTitle} Sprint ${nextSprintNumber}`.trim());
-    const [currentSprintNumber, setCurrentSprintNumber] = useState<number | null>(null);
+    // const [currentSprintNumber, setCurrentSprintNumber] = useState<number | null>(null);
     const [currentSprintName, setCurrentSprintName] = useState<string>("");
     const [startDate, setStartDate] = useState("");
     const [endDate, setEndDate] = useState("");
@@ -34,7 +33,6 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
 
     console.log("SprintWindow props:", { show, projectTitle, nextSprintNumber, sprintBacklogTaskIds });
 
-    useEffect(() => {
         if (show) {
             const today = getTodayISO();
             const twoWeeks = getFutureISO(14);
@@ -54,12 +52,11 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                 }
             }
             if (projectTitle) fetchNextSprintNumber();
-            setCurrentSprintNumber(null);
+            // setCurrentSprintNumber(null);
             setCurrentSprintName("");
         }
     }, [show, projectTitle]);
 
-    useEffect(() => {
         if (show) {
             fetch(`/api/getSprintStatus?project_title=${encodeURIComponent(projectTitle)}`)
                 .then(response => response.json())
@@ -67,15 +64,15 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                     if (data.sprintInfo && data.sprintInfo.status_name) {
                         setSprintStatus(data.sprintInfo.status_name);
                         if (data.sprintInfo.status_name === "Active") {
-                            setCurrentSprintNumber(data.sprintInfo.sprint_number);
+                            // setCurrentSprintNumber(data.sprintInfo.sprint_number);
                             setCurrentSprintName(data.sprintInfo.sprint_name);
                         } else {
-                            setCurrentSprintNumber(null);
+                            // setCurrentSprintNumber(null);
                             setCurrentSprintName("");
                         }
                     } else {
                         setSprintStatus("");
-                        setCurrentSprintNumber(null);
+                        // setCurrentSprintNumber(null);
                         setCurrentSprintName("");
                     }
                 })
@@ -106,7 +103,6 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
             taskIds: numericTaskIds
         });
 
-        const response = await fetch(`/api/createSprint`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -120,17 +116,20 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
             })
         });
 
-        console.log("createSprint response status:", response.status);
 
-        const data = await response.json();
 
-        if (!response.ok) {
-            console.error("createSprint error:", data);
-            setError(data.error || "Failed to create sprint");
-            return;
-        }
 
-        console.log("Sprint created + tasks assigned:", data);
+        // console.log("createSprint response status:", response.status);
+
+        // const data = await response.json();
+
+        // if (!response.ok) {
+        //     console.error("createSprint error:", data);
+        //     setError(data.error || "Failed to create sprint");
+        //     return;
+        // }
+
+        // console.log("Sprint created + tasks assigned:", data);
 
 
     } catch (error) {

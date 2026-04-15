@@ -15,8 +15,12 @@ interface ImpactVsEffortScatterChartProps {
 }
 
 
-export default function ImpactVsEffortScatterChart({ allSprintsData, completedSprintsData }: ImpactVsEffortScatterChartProps) {
   const valueFormatter = (point: any) => {
+    if (!point || typeof point !== 'object' || !('id' in point)) return '';
+    return `Sprint ${point.id}`;
+  };
+export default function ImpactVsEffortScatterChart({ allSprintsData, completedSprintsData }: ImpactVsEffortScatterChartProps) {
+  const valueFormatter = (point: { id?: string }) => {
     if (!point || typeof point !== 'object' || !('id' in point)) return '';
     return `Sprint ${point.id}`;
   };

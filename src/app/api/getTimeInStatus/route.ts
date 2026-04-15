@@ -1,7 +1,13 @@
 import { sql } from "@vercel/postgres";
 import { getProjectInfo } from "@/app/lib/data";
 
-function computeTimeInStatusForTask(rows: any[]): Record<string, number> {
+interface TaskHistoryRow {
+  status_to: string;
+  updated_at: string;
+  [key: string]: unknown;
+}
+
+function computeTimeInStatusForTask(rows: TaskHistoryRow[]): Record<string, number> {
   const timeInStatus: Record<string, number> = {};
   for (let i = 0; i < rows.length - 1; i++) {
     const current = rows[i];
@@ -68,7 +74,6 @@ export async function POST(request: Request) {
 
 
         
-        const groupedHistory: Record<string, any[]> = {};
         for (const row of projectHistory.rows) {
             if (!groupedHistory[row.task_id]) groupedHistory[row.task_id] = [];
             groupedHistory[row.task_id].push(row);
@@ -78,6 +83,15 @@ export async function POST(request: Request) {
         const result: Record<string, Record<string, number>> = {};
         for (const taskId in groupedHistory) {
             result[taskId] = computeTimeInStatusForTask(groupedHistory[taskId]);
+        const groupedHistory: Record<string, TaskHistoryRow[]> = {};
+        for (const row of projectHistory.rows as TaskHistoryRow[]) {
+          if (!groupedHistory[(row as any).task_id]) groupedHistory[(row as any).task_id] = [];
+          groupedHistory[(row as any).task_id].push(row);
+        }
+
+        const result: Record<string, Record<string, number>> = {};
+        for (const taskId in groupedHistory) {
+          result[taskId] = computeTimeInStatusForTask(groupedHistory[taskId]);
         }
 
         console.log("Calculated time in status for each task:", result);

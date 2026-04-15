@@ -1,7 +1,5 @@
 
-import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react';
 import { LucideChevronDown } from 'lucide-react';
-import { useState } from 'react';
 
 type ScoreInputProps = {
   id?: string;
@@ -9,7 +7,7 @@ type ScoreInputProps = {
   onChange: (value: string | number) => void;
 };
 
-export default function ScoreInput({ id, value, onChange }: ScoreInputProps) {
+export default function ScoreInput({ value, onChange }: Omit<ScoreInputProps, 'id'>) {
   const options = [1, 2, 3, 5, 8, 13];
 
   return (

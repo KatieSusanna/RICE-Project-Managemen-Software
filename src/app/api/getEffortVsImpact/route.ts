@@ -1,32 +1,30 @@
 import { sql } from '@vercel/postgres';
 import { getProjectInfo } from "@/app/lib/data"
 
-function groupBySprint(historyRows: any[]) {
-  const grouped: Record<number, any[]> = {};
 
+interface TaskHistoryRow {
+  sprint_id: number;
+  task_id: number;
+  [key: string]: unknown;
+}
+
+function groupBySprint(historyRows: TaskHistoryRow[]): Record<number, TaskHistoryRow[]> {
+  const grouped: Record<number, TaskHistoryRow[]> = {};
   for (const row of historyRows) {
-    const sprintId = row.sprint_id as number;
-
+    const sprintId = row.sprint_id;
     if (!grouped[sprintId]) {
       grouped[sprintId] = [];
     }
-
     grouped[sprintId].push(row);
   }
-
   return grouped;
 }
 
-function extractTaskIds(groupedHistory: Record<number, any[]>) {
+function extractTaskIds(groupedHistory: Record<number, TaskHistoryRow[]>) {
   const committedTaskIds: Record<number, number[]> = {};
-  const completedTaskIds: Record<number, number[]> = {};
-
   for (const sprintId in groupedHistory) {
     const rows = groupedHistory[sprintId];
-    // console.log(rows);
-
     for (const row of rows) {
-      // console.log(row);
       if (!committedTaskIds[row.sprint_id]) {
         committedTaskIds[row.sprint_id] = [];
       }
@@ -35,8 +33,7 @@ function extractTaskIds(groupedHistory: Record<number, any[]>) {
       }
     }
   }
-
-  return { committedTaskIds};
+  return { committedTaskIds };
 }
 
 
@@ -76,7 +73,6 @@ console.log("Received request to fetch effort vs impact data");
       if (taskIds.length === 0) continue;
 
     
-      const scores = await sql`
         SELECT
           t.task_id,
           t.task_status,
@@ -104,6 +100,45 @@ console.log("Received request to fetch effort vs impact data");
       const completedImpactScores = scores.rows
         .filter((row: any) => row.task_status === 4)
         .map((row: any) => row.impact_score);
+
+      const averageCompletedEffort = completedEffortScores.length
+        ? completedEffortScores.reduce((a: number, b: number) => a + b, 0) / completedEffortScores.length
+        : 0;
+      const scores = await sql`
+        SELECT
+          t.task_id,
+          t.task_status,
+          MAX(CASE WHEN tvms.metric_id = 2 THEN tvms.score END) AS effort_score,
+          MAX(CASE WHEN tvms.metric_id = 4 THEN tvms.score END) AS impact_score
+        FROM tasks t
+        JOIN task_value_metrics_score tvms ON t.task_id = tvms.task_id
+        WHERE t.task_id = ANY(${taskIds as number[]})
+        GROUP BY t.task_id, t.task_status
+      `;
+
+      type ScoreRow = {
+        task_id: number;
+        task_status: number;
+        effort_score: number;
+        impact_score: number;
+      };
+
+      const effortScores = scores.rows.map((row: ScoreRow) => row.effort_score);
+      const impactScores = scores.rows.map((row: ScoreRow) => row.impact_score);
+
+      const averageEffort = effortScores.length
+        ? effortScores.reduce((a: number, b: number) => a + b, 0) / effortScores.length
+        : 0;
+      const averageImpact = impactScores.length
+        ? impactScores.reduce((a: number, b: number) => a + b, 0) / impactScores.length
+        : 0;
+
+      const completedEffortScores = scores.rows
+        .filter((row: ScoreRow) => row.task_status === 4)
+        .map((row: ScoreRow) => row.effort_score);
+      const completedImpactScores = scores.rows
+        .filter((row: ScoreRow) => row.task_status === 4)
+        .map((row: ScoreRow) => row.impact_score);
 
       const averageCompletedEffort = completedEffortScores.length
         ? completedEffortScores.reduce((a: number, b: number) => a + b, 0) / completedEffortScores.length

@@ -71,6 +71,48 @@ export default function MetricsDashboard() {
         });
 
         setCompletedChartData(updatedCompletedChartData);
+        setChartData(updatedChartData);
+      } catch (error) {
+        console.error("Error fetching project history:", error);
+      }
+    }
+    fetchProjectHistory();
+  }, [projectTitle]);
+  useEffect(() => {
+    async function fetchProjectHistory() {
+      try {
+        const res = await fetch(`/api/getEffortVsImpact?projectTitle=${encodeURIComponent(projectTitle)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ projectTitle: projectTitle }),
+        });
+
+        if (!res.ok) {
+          const errorText = await res.text();
+          throw new Error(errorText || `Request failed with status ${res.status}`);
+        }
+
+        const data = await res.json();
+        console.log("Received effort vs impact data:", data);
+        const updatedChartData = Object.entries(data.allSprints).map(([sprintId, values]) => {
+          const v = values as { averageEffort: number; averageImpact: number };
+          return {
+            x: v.averageEffort,
+            y: v.averageImpact,
+            id: sprintId
+          };
+        });
+
+        const updatedCompletedChartData = Object.entries(data.completedSprints).map(([sprintId, values]) => {
+          const v = values as { averageEffort: number; averageImpact: number };
+          return {
+            x: v.averageEffort,
+            y: v.averageImpact,
+            id: sprintId
+          };
+        });
+
+        setCompletedChartData(updatedCompletedChartData);
        
         setChartData(updatedChartData);
         
@@ -81,8 +123,36 @@ export default function MetricsDashboard() {
     }
 
     fetchProjectHistory();
-  }, []);
+  }, [projectTitle]);
 
+  useEffect(() => {
+    async function timeInStatusInfo() { 
+      console.log("timeInStatusInfo called for projectTitle:", projectTitle);
+      try { 
+        const res = await fetch(`/api/getTimeInStatus?projectTitle=${encodeURIComponent(projectTitle)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ projectTitle: projectTitle }),
+        });
+        const text = await res.text();
+        let data = {};
+        try {
+          data = JSON.parse(text);
+        } catch (e) {
+          console.error("Failed to parse JSON:", e);
+        }
+
+        const formattedAverages = Object.entries(data).map(([status, average]) => ({
+          status,
+          timeInStatus: typeof average === "number" ? average : Number(average)
+        }));
+        setTimeInStatusData(formattedAverages);
+      } catch (error) {
+        console.error("Error fetching time in status info:", error);
+      } 
+    }
+    timeInStatusInfo();
+  }, [projectTitle]);
   useEffect(() => {
     async function timeInStatusInfo() { 
       console.log("timeInStatusInfo called for projectTitle:", projectTitle);
@@ -115,7 +185,7 @@ export default function MetricsDashboard() {
       } 
     }
     timeInStatusInfo();
-  }, []);
+  }, [projectTitle]);
 
 
   useEffect(() => { 
@@ -133,10 +203,9 @@ export default function MetricsDashboard() {
       } catch (error) {
         console.error("Error fetching throughput data:", error);
       } 
-      }
-
-      fetchThroughputData();
-  }, []);
+    }
+    fetchThroughputData();
+  }, [projectTitle]);
     return (
       <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] p-4 md:p-8">
         <div className="max-w-6xl mx-auto">
