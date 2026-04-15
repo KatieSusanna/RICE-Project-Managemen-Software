@@ -72,7 +72,7 @@ console.log("Received request to fetch effort vs impact data");
       const taskIds = committedTaskIds[sprintId];
       if (taskIds.length === 0) continue;
 
-    
+      const scores = await sql`
         SELECT
           t.task_id,
           t.task_status,
@@ -80,7 +80,7 @@ console.log("Received request to fetch effort vs impact data");
           MAX(CASE WHEN tvms.metric_id = 4 THEN tvms.score END) AS impact_score
         FROM tasks t
         JOIN task_value_metrics_score tvms ON t.task_id = tvms.task_id
-        WHERE t.task_id = ANY(${taskIds as any})
+        WHERE t.task_id = ANY(${taskIds as number[]})
         GROUP BY t.task_id, t.task_status
       `;
 

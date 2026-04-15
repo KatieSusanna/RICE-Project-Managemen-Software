@@ -7,6 +7,9 @@ import { useState } from "react";
 type NewTask = {
   id: string;
   title: string;
+type NewTask = {
+  id: string;
+  title: string;
   description: string;
   projectTitle: string;
   scoreR: string | number;
@@ -16,13 +19,14 @@ type NewTask = {
   taskStatus: string;
 };
 
+type ModalProps = {
   show: boolean;
   onClose: () => void;
-  children: React.ReactNode;
   projectTitle: string;
   onTaskCreated?: (newTask: NewTask) => void;
 };
 
+export default function Modal({ show, onClose, projectTitle }: ModalProps) {
   const [scoreR, setScoreR] = useState<string | number>("");
   const [scoreI, setScoreI] = useState<string | number>("");
   const [scoreC, setScoreC] = useState<string | number>("");

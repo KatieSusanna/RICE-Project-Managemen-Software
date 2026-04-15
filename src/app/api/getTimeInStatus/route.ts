@@ -99,8 +99,8 @@ export async function POST(request: Request) {
         const averages = calculateAverageTimeInStatus(result);
 
 
+
+
+
         return new Response(JSON.stringify(averages), { status: 200 });
-
-
-
-}
+      }

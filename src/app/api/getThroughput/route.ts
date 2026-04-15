@@ -40,16 +40,6 @@ export async function POST(request: Request) {
             let totalReachPoints = 0;
 
             if (alreadyCountedTaskIds.length > 0) {
-                    SELECT task_id, metric_id, score 
-                    FROM task_value_metrics_score 
-                    WHERE task_id = ANY(${alreadyCountedTaskIds as any}) AND metric_id IN (1, 2, 3)
-                `;
-                for (const metric of metricsResult.rows) {
-                    if (metric.metric_id === 1) totalEffortPoints += metric.score;
-                    if (metric.metric_id === 2) totalImpactPoints += metric.score;
-                    if (metric.metric_id === 3) totalReachPoints += metric.score;
-                }
-            }
                 const metricsResult = await sql`
                     SELECT task_id, metric_id, score 
                     FROM task_value_metrics_score 
@@ -60,6 +50,7 @@ export async function POST(request: Request) {
                     if (metric.metric_id === 2) totalImpactPoints += metric.score;
                     if (metric.metric_id === 3) totalReachPoints += metric.score;
                 }
+            }
             }
 
             throughputData.push({

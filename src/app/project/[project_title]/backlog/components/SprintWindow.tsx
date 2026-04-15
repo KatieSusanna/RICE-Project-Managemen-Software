@@ -46,32 +46,34 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                     const nextNum = (data.latestSprintNumber || 0) + 1;
                     setSprintNumber(nextNum);
                     setSprintName(`${projectTitle} Sprint ${nextNum}`.trim());
-                } else {
-                    setSprintNumber(1);
-                    setSprintName(`${projectTitle} Sprint 1`.trim());
-                }
-            }
-            if (projectTitle) fetchNextSprintNumber();
-            // setCurrentSprintNumber(null);
-            setCurrentSprintName("");
-        }
-    }, [show, projectTitle]);
-
-        if (show) {
-            fetch(`/api/getSprintStatus?project_title=${encodeURIComponent(projectTitle)}`)
-                .then(response => response.json())
-                .then(data => {
-                    if (data.sprintInfo && data.sprintInfo.status_name) {
-                        setSprintStatus(data.sprintInfo.status_name);
-                        if (data.sprintInfo.status_name === "Active") {
-                            // setCurrentSprintNumber(data.sprintInfo.sprint_number);
-                            setCurrentSprintName(data.sprintInfo.sprint_name);
-                        } else {
+            useEffect(() => {
+                if (show) {
+                    fetch(`/api/getSprintStatus?project_title=${encodeURIComponent(projectTitle)}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.sprintInfo && data.sprintInfo.status_name) {
+                                setSprintStatus(data.sprintInfo.status_name);
+                                if (data.sprintInfo.status_name === "Active") {
+                                    // setCurrentSprintNumber(data.sprintInfo.sprint_number);
+                                    setCurrentSprintName(data.sprintInfo.sprint_name);
+                                } else {
+                                    // setCurrentSprintNumber(null);
+                                    setCurrentSprintName("");
+                                }
+                            } else {
+                                setSprintStatus("");
+                                // setCurrentSprintNumber(null);
+                                setCurrentSprintName("");
+                            }
+                        })
+                        .catch(error => {
+                            console.error("Error fetching sprint status:", error);
+                            setSprintStatus("");
                             // setCurrentSprintNumber(null);
                             setCurrentSprintName("");
-                        }
-                    } else {
-                        setSprintStatus("");
+                        });
+                }
+            }, [show, projectTitle]);
                         // setCurrentSprintNumber(null);
                         setCurrentSprintName("");
                     }
