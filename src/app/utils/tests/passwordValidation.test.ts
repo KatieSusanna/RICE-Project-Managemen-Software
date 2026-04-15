@@ -34,4 +34,9 @@ describe('Password Validation', () => {
   it('should reject password with spaces, even if all other criteria are met', () => {
     expect(() => passwordSchema.parse('Valid Pass123!')).toThrow('Password cannot contain spaces');
   });
+
+  it('should reject empty password', () => {
+    expect(() => passwordSchema.parse('')).toThrow('Password must be at least 8 characters long');
+  });
+
 });
