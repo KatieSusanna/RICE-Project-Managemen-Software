@@ -1,7 +1,5 @@
 "use client";
 
-import { useContext } from 'react';
-import { TeamContext } from "../layout"
 import { useRouter } from "next/navigation";
 
 export default function AssignRoles() {
