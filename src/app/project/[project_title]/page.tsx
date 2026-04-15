@@ -124,10 +124,6 @@ export default function KanbanBoard() {
     };
 
    
-    
-
-
-
     const handleSaveProject = async (updatedProject: ProjectInfo) => {
         try {
             const response = await fetch(`/api/editProject`, {

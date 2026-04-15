@@ -18,7 +18,7 @@ export default function LayoutContent({ children }: { children: React.ReactNode 
   return (
     <div className="flex flex-col h-screen">
       <header className="bg-sky-200 dark:bg-[#23263A] text-black dark:text-white p-4 h-[64px] shadow-lg flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Project Dashboard</h1>
+        <h1 className="text-xl font-semibold"></h1>
 
         <div className="flex items-center gap-2">
         <button
