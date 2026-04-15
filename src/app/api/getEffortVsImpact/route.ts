@@ -87,23 +87,6 @@ console.log("Received request to fetch effort vs impact data");
       const effortScores = scores.rows.map((row: any) => row.effort_score);
       const impactScores = scores.rows.map((row: any) => row.impact_score);
 
-      const averageEffort = effortScores.length
-        ? effortScores.reduce((a: number, b: number) => a + b, 0) / effortScores.length
-        : 0;
-      const averageImpact = impactScores.length
-        ? impactScores.reduce((a: number, b: number) => a + b, 0) / impactScores.length
-        : 0;
-
-      const completedEffortScores = scores.rows
-        .filter((row: any) => row.task_status === 4)
-        .map((row: any) => row.effort_score);
-      const completedImpactScores = scores.rows
-        .filter((row: any) => row.task_status === 4)
-        .map((row: any) => row.impact_score);
-
-      const averageCompletedEffort = completedEffortScores.length
-        ? completedEffortScores.reduce((a: number, b: number) => a + b, 0) / completedEffortScores.length
-        : 0;
       const scores = await sql`
         SELECT
           t.task_id,

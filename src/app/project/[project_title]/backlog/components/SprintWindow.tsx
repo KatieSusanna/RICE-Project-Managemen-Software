@@ -74,18 +74,7 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                         });
                 }
             }, [show, projectTitle]);
-                        // setCurrentSprintNumber(null);
-                        setCurrentSprintName("");
-                    }
-                })
-                .catch(error => {
-                    console.error("Error fetching sprint status:", error);
-                    setSprintStatus("");
-                    setCurrentSprintNumber(null);
-                    setCurrentSprintName("");
-                });
-        }
-    }, [show, projectTitle]);
+// Removed duplicate and misplaced code block
 
     
 

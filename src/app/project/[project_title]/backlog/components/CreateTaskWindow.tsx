@@ -7,9 +7,6 @@ import { useState } from "react";
 type NewTask = {
   id: string;
   title: string;
-type NewTask = {
-  id: string;
-  title: string;
   description: string;
   projectTitle: string;
   scoreR: string | number;
