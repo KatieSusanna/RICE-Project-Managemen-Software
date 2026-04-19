@@ -21,16 +21,21 @@ export default function TimeInStatus({ timeInStatus }: TimeInStatusGraphProps) {
   return (
     <div style={{ width: '100%', overflowX: 'auto' }}>
       <div style={{ minWidth: 320, width: barChartWidth }}>
-        <BarChart
-          xAxis={[{ scaleType: "band", data: xLabels, tickLabelStyle: { fill: 'var(--foreground)' } }]}
-          series={[{ data: timeData, color: '#6366f1', label: 'Time in Status' }]}
-          width={barChartWidth}
-          height={300}
-          sx={{
-            '.MuiBarElement-root': { fill: '#6366f1' },
-            '.MuiChartsAxis-tickLabel': { fill: 'var(--foreground)' },
-          }}
-        />
+          <BarChart
+            xAxis={[{ scaleType: "band", data: xLabels, tickLabelStyle: { fill: '#fff' } }]}
+            series={[{ data: timeData, color: '#6366f1', label: 'Time in Status' }]}
+            width={barChartWidth}
+            height={300}
+            sx={{
+              '.MuiBarElement-root': { fill: '#6366f1' },
+              '.MuiChartsAxis-tickLabel': { fill: '#fff' },
+              '.MuiChartsAxis-line': { stroke: '#fff' },
+              '.MuiChartsLegend-root, .MuiChartsLegend-series, .MuiChartsLegend-label': {
+                color: '#f3f4f6',
+                fill: '#f3f4f6',
+              },
+            }}
+          />
       </div>
     </div>
   );

@@ -97,152 +97,84 @@ export default function CreateProject() {
   const router = useRouter();
 
   return (
-    <div className="flex justify-center py-2    ">
-      <div className="w-[480px] shadow-sm rounded-2xl p-8 flex flex-col gap-10">
+    <div className={`flex flex-col justify-center items-center h-full gap-8`}>
+      <div className="flex flex-col justify-center items-center w-full max-w-md gap-6 py-6">
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-[#E0E0E0] mb-2">Create Project</h1>
 
-        <h1 className="text-3xl font-bold text-center">Create Project</h1>
+        <div className="flex flex-col gap-3 w-full">
+          <InputBox
+            id="projectTitle"
+            type="text"
+            placeholder="Project Title"
+          />
+          <InputBox
+            id="projectDescription"
+            type="text"
+            placeholder="Project Description"
+          />
+          <div>
+            <label className="text-sm font-semibold text-slate-700 dark:text-[#E0E0E0]">Team Members</label>
+            <div className="flex flex-wrap gap-2 min-h-[32px] mt-1">
+              {teamMembers.map((id) => {
+                const user = TeamOptions.find(u => u.id === id);
+                return (
+                  <div
+                    key={id}
+                    className="flex items-center gap-2 bg-blue-100 dark:bg-blue-900 text-blue-900 dark:text-blue-100 rounded-full px-3 py-1 text-sm border border-blue-200 dark:border-blue-800"
+                  >
+                    {user?.user_fname} {user?.user_lname}
+                    <button
+                      type="button"
+                      className="hover:bg-blue-200 dark:hover:bg-blue-800 rounded-full p-1 transition"
+                      onClick={() => setTeamMembers(teamMembers.filter((m) => m !== id))}
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="relative mt-2">
+              <InputBox
+                id="projectTeamMembers"
+                placeholder="Add team members"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                autoComplete="off"
+              />
+              {input && filteredOptions.length > 0 && (
+                <ul className="absolute z-10 mt-1 w-full bg-white dark:bg-[#23232a] border border-slate-200 dark:border-[#353545] rounded-lg shadow-lg max-h-40 overflow-y-auto">
+                  {filteredOptions.map((option) => (
+                    <li
+                      key={option.id}
+                      className="px-4 py-2 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900 transition text-slate-800 dark:text-[#E0E0E0]"
+                      onClick={() => {
+                        setTeamMembers([...teamMembers, option.id]);
+                        setInput("");
+                      }}
+                    >
+                      {option.user_fname} {option.user_lname}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </div>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+          <p className="text-red-500 text-sm text-center" role="alert" aria-live="polite">
             {error}
-          </div>
+          </p>
         )}
-        
-        <section className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-gray-700">Project Title</label>
-            <InputBox
-              id="projectTitle"
-              type="text"
-              placeholder="Project Title"
-            />
-          </div>
 
-          <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-gray-700">Project Description</label>
-            <InputBox
-              id="projectDescription"
-              type="text"
-              placeholder="Project Description"
-            />
-          </div>
-        </section>
-
-        <section className="flex flex-col gap-3">
-          <label className="text-sm font-medium text-gray-700">Team Members</label>
-
-          <div className="flex flex-wrap gap-2">
-            {teamMembers.map((id) => {
-              const user = TeamOptions.find(u => u.id === id);
-              return (
-                <div
-                  key={id}
-                  className="flex items-center gap-2 bg-gray-200 text-gray-800 rounded-full px-3 py-1 text-sm"
-                >
-                  {user?.user_fname} {user?.user_lname}
-                  <button
-                    onClick={() =>
-                      setTeamMembers(teamMembers.filter((m) => m !== id))
-                    }
-                  >
-                    <X className="w-3 h-3" />
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-
-          <InputBox
-            id="projectTeamMembers"
-            placeholder="Add team members"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-          />
-
-          {input && (
-        <ul className="">
-            {filteredOptions.map((option) => (
-              
-                <li
-                    key={option.id}
-                    onClick={() => {
-                        setTeamMembers([...teamMembers, option.id])
-                        console.log(teamMembers)
-                        setInput("")
-                    }}
-                >
-                    {option.user_fname} {option.user_lname}
-                </li>
-            ))}
-        </ul>
-    )}
-        </section>
-
-        
-        <section className="flex flex-col gap-3">
-          <label className="text-sm font-medium text-gray-700">Visibility</label>
-
-          <div className="flex flex-col gap-3">
-
-            {[
-              {
-                key: "private",
-                title: "Private",
-                desc: "Only project members can see this project."
-              },
-              {
-                key: "public",
-                title: "Public",
-                desc: "Visible to all users on the platform."
-              }
-            ].map((item) => (
-              <label
-                key={item.key}
-                className={`rounded-xl p-4 cursor-pointer flex items-start gap-3 border transition 
-                  ${
-                    visibility === item.key
-                      ? "border-blue-400 bg-blue-50 ring-2 ring-blue-300"
-                      : "border-gray-300 bg-gray-50"
-                  }`}
-              >
-                <InputBox
-                  type="radio"
-                  name="visibility"
-                  value={item.key}
-                  checked={visibility === item.key}
-                  onChange={() => setVisibility(item.key)}
-                  className="hidden"
-                />
-
-                <span
-                  className={`w-4 h-4 rounded-full border flex items-center justify-center mt-1
-                    ${
-                      visibility === item.key
-                        ? "border-blue-500"
-                        : "border-gray-400"
-                    }`}
-                >
-                  {visibility === item.key && (
-                    <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
-                  )}
-                </span>
-
-                <div>
-                  <div className="font-medium text-gray-900">{item.title}</div>
-                  <div className="text-sm text-gray-600">{item.desc}</div>
-                </div>
-              </label>
-            ))}
-          </div>
-        </section>
-
-        
-        <div className="flex justify-end">
-          <button className="bg-blue-400 text-slate-950 font-bold py-2 px-6 rounded-xl"
-            onClick={() => handleNext()}>
-            Next
-          </button>
-        </div>
+        <button
+          className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md disabled:opacity-60"
+          disabled={false}
+          onClick={handleNext}
+        >
+          Next
+        </button>
       </div>
     </div>
   )

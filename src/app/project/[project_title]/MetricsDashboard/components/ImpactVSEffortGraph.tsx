@@ -53,8 +53,8 @@ export default function ImpactVsEffortScatterChart({ allSprintsData, completedSp
   }
 
   return (
-    <Box sx={{ width: '100%', maxWidth: 600, height: 400, background: 'var(--background)', borderRadius: 3, boxShadow: 2, p: 2, mt: 2, overflow: 'hidden' }}>
-      <h2 style={{ textAlign: 'center', marginBottom: 16, fontWeight: 600, color: 'var(--foreground)' }}>Effort vs Impact by Sprint</h2>
+    <Box sx={{ width: '100%', maxWidth: 600, height: 400, background: '#23232a', borderRadius: 12, boxShadow: 2, p: 2, mt: 2, overflow: 'hidden', border: '1px solid #23232a' }}>
+      <h2 style={{ textAlign: 'center', marginBottom: 16, fontWeight: 600, color: '#f3f4f6' }}>Effort vs Impact by Sprint</h2>
       <ScatterChart
         series={series.map(s => ({
           ...s,
@@ -63,16 +63,20 @@ export default function ImpactVsEffortScatterChart({ allSprintsData, completedSp
           showLine: true, 
           lineStyle: { strokeWidth: 2, stroke: s.color, strokeDasharray: '0' },
         }))}
-        xAxis={[{ min: 0, max: 10, height: 28, label: "Effort", tickLabelStyle: { fill: 'var(--foreground)' } }]}
-        yAxis={[{ id: 'leftAxis', min: 0, max: 10, label: "Impact", tickLabelStyle: { fill: 'var(--foreground)' } }]}
+        xAxis={[{ min: 0, max: 10, height: 28, label: "Effort", tickLabelStyle: { fill: '#fff' } }]}
+        yAxis={[{ id: 'leftAxis', min: 0, max: 10, label: "Impact", tickLabelStyle: { fill: '#fff' } }]}
         sx={{
           [`& .${axisClasses.left}`]: {
-            line: { stroke: '#6366f1' },
-            text: { fill: 'var(--foreground)' },
+            line: { stroke: '#fff' },
+            text: { fill: '#fff' },
           },
           [`& .${axisClasses.bottom}`]: {
-            line: { stroke: '#6366f1' },
-            text: { fill: 'var(--foreground)' },
+            line: { stroke: '#fff' },
+            text: { fill: '#fff' },
+          },
+          '.MuiChartsLegend-root, .MuiChartsLegend-series, .MuiChartsLegend-label': {
+            color: '#f3f4f6',
+            fill: '#f3f4f6',
           },
         }}
         margin={{ top: 40, right: 40, bottom: 40, left: 60 }}
