@@ -4,6 +4,7 @@ import TaskCard from "../components/taskCard";
 import {gowun_dodum} from "@/app/UI/fonts";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+// import { getUserById } from "@/app/lib/data";
 
 type Project = {
     project_id: number;
@@ -16,6 +17,7 @@ type Project = {
 export default function Dashboard() {
     const router = useRouter();
     const [projects, setProjects] = useState<Project[]>([]);
+    const [user, setUser] = useState<String | null>(null);
 
     useEffect(() => {
         async function fetchProjects() {
@@ -33,11 +35,30 @@ export default function Dashboard() {
         
     }, []);
 
+    useEffect(() => { 
+        async function fetchUser() {
+            try {
+                const res = await fetch('/api/getUserById');
+                const data = await res.json();
+                console.log('Fetched user data:', data);
+                if (data && 'user_fname' in data && 'user_lname' in data) {
+                    setUser(data.user_fname + ' ' + data.user_lname);
+                } else {
+                    setUser(null);
+                }
+            } catch (error) {
+                console.error('Error fetching user data:', error);
+            }
+        }
+
+        fetchUser();
+    }, []);
+
     return(
         //full page component - vertical container
         <div className={`flex flex-col pt-4 px-4 h-full`}>
             <div className={`flex flex-row justify-between items-center`}>
-            <h1 className={`${gowun_dodum.className} text-3xl`}>Welcome back user👋</h1>
+            <h1 className={`${gowun_dodum.className} text-3xl`}>Welcome back {user || 'user'}👋</h1>
             <button className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md w-32 mt-4 text-md`}
             onClick={() => router.push("/projectCreation/createProject")}>
                 Create New Project

@@ -1,4 +1,5 @@
 import { sql } from '@vercel/postgres';
+import { auth } from '../../../auth';
 
 
 export async function getUserByEmail(email: string) {
@@ -13,6 +14,23 @@ export async function getUserByEmail(email: string) {
     console.error('Database error:', error);
     throw new Error('Failed to fetch user');
   }
+}
+
+export async function getUserById() {
+  const session = await auth();
+      if (!session?.user) {
+          return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 });
+      }
+      const userId = session.user.id;
+  try {
+    const result = await sql`
+      SELECT user_fname, user_lname from users WHERE id = ${userId}
+    `;
+    return result.rows[0];
+  } catch (error) {
+    console.error('Database error:', error);
+    throw new Error('Failed to fetch user');
+  } 
 }
 
   export async function getAllUsers() { 

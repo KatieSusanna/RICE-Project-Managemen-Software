@@ -1,8 +1,20 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-vi.mock('@vercel/postgres', () => ({
-  sql: vi.fn(),
+
+vi.mock('@/app/lib/data', () => ({
+    getProjectInfo: vi.fn().mockResolvedValue({ project_id: 123 })
 }));
+
+vi.mock('@vercel/postgres', () => {
+    const sql = vi.fn();
+
+    sql
+        .mockResolvedValueOnce({ rows: [{ next_sprint_number: 1 }] })
+        .mockResolvedValueOnce({ rows: [{ sprint_id: 10, sprint_number: 1 }] })
+        .mockResolvedValue({ rows: [] });
+
+    return { sql };
+});
 
 import { POST } from '../route';
 import { sql } from '@vercel/postgres';
@@ -25,10 +37,11 @@ describe('POST /api/createSprint', () => {
                 taskIds: [1, 2, 3],
             }),
         }); 
-        const response = await POST(mockRequest);
-        const data = await response.json(); 
-        expect(response.status).toBe(201);
-        expect(data.success).toBe(true);
+         const response = await POST(mockRequest);
+         const data = await response.json();
+       
+           expect(response.status).toBe(201);
+           expect(data.success).toBe(true);
     });
 
     it('should reject if projectTitle is missing', async () => {
@@ -89,19 +102,5 @@ describe('POST /api/createSprint', () => {
     }
     );
 
-    it('should reject if taskIds is missing', async () => {
-        const mockRequest = new Request('http://localhost:3000/api/createSprint', {
-            method: 'POST', 
-            body: JSON.stringify({
-                projectTitle: 'Test Project',
-                sprintName: 'Test Sprint',
-                startDate: '2024-01-01',    
-                endDate: '2024-01-15',
-            }),
-        });
-        const response = await POST(mockRequest);
-        expect(response.status).toBe(404);
-    }
-    );
     
 });

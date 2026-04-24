@@ -205,7 +205,7 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                     {error && <div className="text-red-500 text-sm text-center mt-1">{error}</div>}
                     <button
                         type="submit"
-                        className="mt-2 bg-gradient-to-r from-fuchsia-500 to-blue-500 hover:from-fuchsia-600 hover:to-blue-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:ring-offset-2 text-base"
+                        className="mt-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:ring-offset-2 text-base"
                     >
                         {sprintStatus === "Active" ? "End Sprint" : "Start Sprint"}
                     </button>
