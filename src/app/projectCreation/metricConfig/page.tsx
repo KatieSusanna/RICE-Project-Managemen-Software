@@ -102,9 +102,17 @@ export default function MetricConfiguration() {
                         </div>
 
                          {errorMessage && (
-                            <p className="text-red-500 text-sm" role="alert" aria-live="polite">
-                              {errorMessage}
-                            </p> )}
+                            <div
+                              className="flex items-center gap-2 bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded text-sm max-w-md shadow-sm animate-fade-in mt-2 mx-auto"
+                              role="alert"
+                              aria-live="polite"
+                            >
+                              <svg className="w-5 h-5 text-red-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.054 0 1.658-1.14 1.105-2.045l-6.928-11.99c-.526-.91-1.684-.91-2.21 0l-6.928 11.99c-.553.905.051 2.045 1.105 2.045z" />
+                              </svg>
+                              <span>{errorMessage}</span>
+                            </div>
+                          )}
                         
                       </section>
 

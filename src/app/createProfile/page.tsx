@@ -33,10 +33,21 @@ export default function CreateProfile() {
             if (response.ok) {
                 router.push('/login');
             } else {
-                setErrorMessage(data?.error ?? 'Something went wrong. Please try again.');
+                // Custom user-friendly error messages
+                if (data?.error?.toLowerCase().includes('email')) {
+                    setErrorMessage('This email is already registered. Please use a different email or log in.');
+                } else if (data?.error?.toLowerCase().includes('password')) {
+                    setErrorMessage('Your password does not meet the requirements. Please try a stronger password.');
+                } else if (data?.error?.toLowerCase().includes('confirm')) {
+                    setErrorMessage('Passwords do not match. Please confirm your password.');
+                } else if (data?.error) {
+                    setErrorMessage(data.error);
+                } else {
+                    setErrorMessage('Something went wrong. Please check your details and try again.');
+                }
             }
         } catch {
-            setErrorMessage('Unable to connect. Please try again.');
+            setErrorMessage('Unable to connect to the server. Please check your internet connection and try again.');
         } finally {
             setIsSubmitting(false);
         }
@@ -44,9 +55,9 @@ export default function CreateProfile() {
 
     return (
         <div className={`flex flex-col justify-center items-center h-full gap-8`}>
-        <h1 className="text-4xl font-bold text-slate-900 dark:text-[#E0E0E0]">Create Profile</h1>
+        <h1 className="text-4xl font-bold text-slate-900 dark:text-[#E0E0E0] pt-3">Create Profile</h1>
        
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 mb-0">
         
         <InputBox
             id = "firstname"
@@ -79,11 +90,18 @@ export default function CreateProfile() {
         />
      </div>
 
-      {errorMessage && (
-          <p className="text-red-500 text-sm" role="alert" aria-live="polite">
-                {errorMessage}
-          </p>
-      )}
+            {errorMessage && (
+                <div
+                    className="flex items-center gap-2 bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded text-sm max-w-md shadow-sm animate-fade-in mt-2"
+                    role="alert"
+                    aria-live="polite"
+                >
+                    <svg className="w-5 h-5 text-red-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.054 0 1.658-1.14 1.105-2.045l-6.928-11.99c-.526-.91-1.684-.91-2.21 0l-6.928 11.99c-.553.905.051 2.045 1.105 2.045z" />
+                    </svg>
+                    <span>{errorMessage}</span>
+                </div>
+            )}
 
      <button
       className={`bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md disabled:opacity-60`}
@@ -92,7 +110,7 @@ export default function CreateProfile() {
           {isSubmitting ? 'Creating Profile...' : 'Create Profile'}
      </button>
 
-      <p className="pt-1 text-slate-900 dark:text-[#E0E0E0]">
+      <p className="pt-1 text-slate-900 dark:text-[#E0E0E0] py-2">
         Already have an account?{" "}
         <Link href="/login" className="text-blue-500 underline">
             Login here!
