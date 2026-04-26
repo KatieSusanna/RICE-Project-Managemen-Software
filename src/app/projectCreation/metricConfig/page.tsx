@@ -44,8 +44,8 @@ export default function MetricConfiguration() {
 
           const data = await response.json();
           if (response.ok) {
-              alert('Project created successfully!');
-              router.push('/kanban-board'); 
+              
+              router.push("/project/" + projectTitle);
           } else {
               setErrorMessage(data?.error ?? 'Something went wrong. Please try again.');
           }
@@ -62,7 +62,7 @@ export default function MetricConfiguration() {
             <div className="flex flex-col gap-2 mt-4">
                 {/* Reach, Impact, confidence, effort */}
                 
-                <h1>Metric Configuration Page</h1>
+                <h1 className = "text-3xl font-bold text-slate-900 dark:text-[#E0E0E0] mb-2">Metric Definition</h1>
 
               <section className="flex flex-col gap-4">
                         <div className="flex flex-col gap-2">
