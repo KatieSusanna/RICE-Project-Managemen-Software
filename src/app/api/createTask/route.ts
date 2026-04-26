@@ -4,14 +4,14 @@ import { getProjectInfo } from '@/app/lib/data';
 export async function POST(request: Request) {
     const data = await request.json();
     const { title, description, scoreR, scoreI, scoreC, scoreE, projectTitle, taskStatus } = data;
-    if (!title.trim() || !description.trim()) {
+    if (!title?.trim() || !description?.trim()) {
         return new Response(JSON.stringify({ error: 'Title and description are required' }), { status: 400 });
     }  
 
     const projectInfo = await getProjectInfo(projectTitle);
     if (!projectInfo) {
         return new Response(JSON.stringify({ error: 'Project not found' }), { status: 404 });
-    }
+    } 
 
     const projectId = projectInfo.project_id;
 
