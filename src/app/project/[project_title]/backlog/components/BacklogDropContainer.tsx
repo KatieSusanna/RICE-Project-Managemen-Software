@@ -7,10 +7,12 @@ type BacklogDropContainerProps = {
     id: string;
     title: string;
     tasks?: Task[];
-};
+}; 
 
 export default function BacklogDropContainer({ id, title, tasks = [] }: BacklogDropContainerProps) {
     const { setNodeRef } = useDroppable({ id });
+
+    console.log("Tasks:", tasks); 
 
     return (
         <div
@@ -23,9 +25,13 @@ export default function BacklogDropContainer({ id, title, tasks = [] }: BacklogD
             </div>
             <div className="flex flex-col gap-3">
                 {tasks.map((task) => (
-                    <BacklogTask key={task.id} id={task.id} taskTitle={task.title} />
+                    <BacklogTask key={task.id} id={task.id} taskTitle={task.title} taskStatus={task.status} taskPriority={task.priority} />
                 ))}
-            </div>
+            </div>  
         </div>
     );
 }
+    
+    //find where tasks comes from 
+    //get the status of the task and display it on the card
+    //get the RICE numbers calculate priority and display it on the card

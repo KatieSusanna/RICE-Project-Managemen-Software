@@ -4,6 +4,8 @@ import type { DragEndEvent } from "@dnd-kit/core";
 export type Task = {
   id: string;
   title: string;
+  status: string;
+  priority: string;
 };
 
 export type Column = {

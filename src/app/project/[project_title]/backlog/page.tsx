@@ -84,12 +84,14 @@ useEffect(() => {
     const data = await res.json();
     
   
-    const mappedTasks = (data.tasks || []).map((t: { task_id: string | number; task_title: string; backlog?: string; current_sprint: string | null; }) => ({
+    const mappedTasks = (data.tasks || []).map((t: { task_id: string | number; task_title: string; backlog?: string; current_sprint: string | null; priority?: string; taskStatus?: string; }) => ({
       id: String(t.task_id),
       title: t.task_title,
       backlog: t.current_sprint === null 
         ? (t.backlog || "product-backlog")
-        : "sprint-backlog"
+        : "sprint-backlog",
+      status: t.taskStatus || "todo",
+      priority: t.priority ?? "low"
     }));
     
     setTasks(mappedTasks);
@@ -144,7 +146,18 @@ useEffect(() => {
           show={showCreateTask}
           onClose={() => setShowCreateTask(false)}
           projectTitle={projectTitle}
-          onTaskCreated={(newTask) => setTasks((prev) => (prev ? [...prev, { ...newTask, backlog: "product-backlog" }] : [{ ...newTask, backlog: "product-backlog" }]))}
+          onTaskCreated={(newTask) =>
+            setTasks((prev) => {
+              const taskToAdd = {
+                id: newTask.id,
+                title: newTask.title,
+                backlog: "product-backlog",
+                status: newTask.taskStatus || "todo",
+                priority: "low", 
+              };
+              return prev ? [...prev, taskToAdd] : [taskToAdd];
+            })
+          }
         >
           <h3 className="text-lg font-semibold mb-4">New Task (placeholder)</h3>
         </CreateTaskWindow>
@@ -160,23 +173,3 @@ useEffect(() => {
 }
 
 
-
-
-// 1. Retrieve Tasks from the Database
-// Fetch all tasks for the project (e.g., via an API call in useEffect).
-// Each task should have a field indicating its current backlog (e.g., backlog: "sprint-backlog" or "product-backlog").
-
-// 2. Organise Tasks into Columns
-// After fetching, split tasks into two arrays based on their backlog field.
-// Set your columns state using these arrays.
-// const sprintBacklogTasks = tasks.filter(task => task.backlog === "sprint-backlog");const productBacklogTasks = tasks.filter(task => task.backlog === "product-backlog");const sprintProductColumns = [  { id: "sprint-backlog", title: "Sprint Backlog", tasks: sprintBacklogTasks },  { id: "product-backlog", title: "Product Backlog", tasks: productBacklogTasks },];
-
-// 3. Update Tasks When Moved
-// In your handleDragEnd, when a task is moved between columns, update its backlog field in the database (e.g., via an API call).
-// Also update the local state so the UI reflects the change immediately.
-
-// 4. Assign Tasks to Sprint on Sprint Creation
-// When a sprint is created, update all tasks with backlog: "sprint-backlog" to assign them to the new sprint (e.g., set a sprintId field).
-
-// 5. (Optional) Sync UI with Database
-// After any update, you may want to re-fetch tasks or optimistically update the UI.
