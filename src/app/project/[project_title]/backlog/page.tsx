@@ -26,18 +26,6 @@ export default function Backlog() {
     return columns.find(col => col.id === "sprint-backlog")?.tasks.map(task => task.id) || [];
   };
 
- 
-  
-
-
-// Get IDs of tasks in Sprint Backlog
-// const sprintBacklogTaskIds = columns.find(col => col.id === "sprint-backlog")?.tasks.map(task => task.id) || [];
-
-// // Get IDs of tasks in Product Backlog
-// const productBacklogTaskIds = columns.find(col => col.id === "product-backlog")?.tasks.map(task => task.id) || [];
-
-
- 
   
   type Column = {
     id: string;
@@ -79,11 +67,10 @@ export default function Backlog() {
   );
 
 useEffect(() => {
+  let isMounted = true;
   const fetchProjectTasks = async () => {
     const res = await fetch(`/api/getTasks?projectTitle=${encodeURIComponent(projectTitle)}`);
     const data = await res.json();
-    
-  
     const mappedTasks = (data.tasks || []).map((t: { task_id: string | number; task_title: string; backlog?: string; current_sprint: string | null; priority?: string; taskStatus?: string; }) => ({
       id: String(t.task_id),
       title: t.task_title,
@@ -93,11 +80,14 @@ useEffect(() => {
       status: t.taskStatus || "todo",
       priority: t.priority ?? "low"
     }));
-    
-    setTasks(mappedTasks);
-  
+    if (isMounted) setTasks(mappedTasks);
   };
   fetchProjectTasks();
+  const interval = setInterval(fetchProjectTasks, 5000); 
+  return () => {
+    isMounted = false;
+    clearInterval(interval);
+  };
 }, [projectTitle]);
 
     
