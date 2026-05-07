@@ -6,7 +6,6 @@ import ImpactVsEffortScatterChart from "./components/ImpactVSEffortGraph";
 import TimeInStatus from "./components/TimeInStatusGraph";
 import ThroughputGraph from "./components/ThroughputGraph";
 
-
 type ChartData = {
   x: number;
   y: number;
@@ -26,9 +25,35 @@ export type ThroughputProps = {
     totalReachPonts: number, 
     }
 
-
 export default function MetricsDashboard() {
   const [openTooltip, setOpenTooltip] = useState<string | null>(null);
+  const params = useParams();
+  const projectTitle = decodeURIComponent(typeof params.project_title === "string" ? params.project_title : "");
+  // Metric descriptions state
+  const [metricDescriptions, setMetricDescriptions] = useState<{ [key: string]: string }>({});
+  // Fetch metric descriptions on mount
+  useEffect(() => {
+    async function fetchMetricDescriptions() {
+      try {
+        const res = await fetch(`/api/getMetricDescriptions?projectTitle=${encodeURIComponent(projectTitle)}`);
+        const data = await res.json();
+        if (Array.isArray(data.metrics)) {
+          // Map metric_id to description, assuming 1=Reach, 2=Impact, 3=Confidence, 4=Effort
+          const descMap: { [key: string]: string } = {};
+          data.metrics.forEach((metric: { metric_id: number, metric_description: string }) => {
+            if (metric.metric_id === 1) descMap['Reach'] = metric.metric_description;
+            if (metric.metric_id === 2) descMap['Impact'] = metric.metric_description;
+            if (metric.metric_id === 3) descMap['Confidence'] = metric.metric_description;
+            if (metric.metric_id === 4) descMap['Effort'] = metric.metric_description;
+          });
+          setMetricDescriptions(descMap);
+        }
+      } catch (err) {
+        console.error('Error fetching metric descriptions:', err);
+      }
+    }
+    fetchMetricDescriptions();
+  }, [projectTitle]);
 
   // Handles closing tooltip when clicking outside
   useEffect(() => {
@@ -46,8 +71,7 @@ export default function MetricsDashboard() {
     }
     return () => document.removeEventListener('mousedown', handleClick);
   }, [openTooltip]);
-  const params = useParams();
-  const projectTitle = decodeURIComponent(typeof params.project_title === "string" ? params.project_title : "");
+  // removed duplicate params and projectTitle declarations
   const [chartData, setChartData] = useState<ChartData[]>([]);
   const [completedChartData, setCompletedChartData] = useState<ChartData[]>([]);
   const [timeInStatusData, setTimeInStatusData] = useState<TimeInStatusProps[]>([]);
@@ -161,7 +185,7 @@ export default function MetricsDashboard() {
          
           <div className="absolute left-4 top-4 z-30">
             <button
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 border-0"
+              className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md w-fit hover:bg-blue-500 transition-colors"
               onClick={() => window.history.back()}
               aria-label="Go back"
               style={{ minWidth: 80 }}
@@ -175,7 +199,7 @@ export default function MetricsDashboard() {
             {['Reach', 'Impact', 'Confidence', 'Effort'].map((key) => (
               <div key={key} className="relative flex items-center">
                 <button
-                  className="rice-tooltip-btn bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+                  className="rice-tooltip-btn bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md w-fit hover:bg-blue-500 transition-colors"
                   aria-label={`Show info for ${key}`}
                   onClick={() => setOpenTooltip(openTooltip === key ? null : key)}
                   type="button"
@@ -187,7 +211,8 @@ export default function MetricsDashboard() {
                     className="rice-tooltip-box absolute left-full top-1/2 -translate-y-1/2 ml-2 z-20 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg shadow-lg px-4 py-3 text-sm text-gray-900 dark:text-gray-100 min-w-[180px] max-w-xs"
                     role="tooltip"
                   >
-                    <span className="font-bold">{key}</span> placeholder info text goes here.
+                    <span className="font-bold">{key}</span>{" "}
+                    {metricDescriptions[key] ? metricDescriptions[key] : " No description available."}
                   </div>
                 )}
               </div>

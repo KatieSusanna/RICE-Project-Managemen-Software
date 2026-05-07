@@ -119,41 +119,42 @@ export default function EditProjectModal({
     };
 
     return (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-            <div className="bg-slate-100 rounded-xl shadow-lg p-8 w-96 max-w-full mx-4 border border-blue-300">
-                <h2 className="text-2xl font-bold mb-6 text-slate-950">Edit Project</h2>
-
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 dark:bg-black/80 font-sans backdrop-blur-sm">
+            <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 px-0 pt-0 pb-8 min-w-[340px] max-w-[98vw] w-full sm:w-[440px] relative transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-blue-500 dark:focus:ring-blue-900">
+                {/* Header */}
+                <div className="flex items-center justify-between px-8 pt-6 pb-3 border-b border-gray-200 dark:border-gray-700 rounded-t-3xl bg-gradient-to-r from-blue-50 to-fuchsia-50 dark:from-gray-800 dark:to-gray-900">
+                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">Edit Project</h2>
+                    <button
+                        className="text-gray-400 hover:text-fuchsia-500 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-fuchsia-400 dark:focus:ring-fuchsia-700 transition-colors"
+                        onClick={onClose}
+                        aria-label="Close"
+                    >
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                {/* Form */}
                 {!showDeleteConfirm ? (
-                    <>
-                        <div className="mb-4">
-                            <label className="block text-sm font-medium text-slate-950 mb-2">
-                                Project Title
-                            </label>
+                    <form onSubmit={e => { e.preventDefault(); handleSave(); }} className="flex flex-col gap-5 px-8 pt-6">
+                        <div>
+                            <label className="block text-sm font-semibold mb-1 text-gray-900 dark:text-gray-100">Project Title</label>
                             <input
                                 type="text"
                                 value={title}
                                 onChange={(e) => setTitle(e.target.value)}
-                                className="w-full px-3 py-2 border border-blue-300 rounded-md bg-white text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                                className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition focus:outline-none"
                             />
                         </div>
-
-                        <div className="mb-6">
-                            <label className="block text-sm font-medium text-slate-950 mb-2">
-                                Description
-                            </label>
+                        <div>
+                            <label className="block text-sm font-semibold mb-1 text-gray-900 dark:text-gray-100">Description</label>
                             <textarea
                                 value={description}
                                 onChange={(e) => setDescription(e.target.value)}
                                 rows={4}
-                                className="w-full px-3 py-2 border border-blue-300 rounded-md bg-white text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                                className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition focus:outline-none"
                             />
                         </div>
-
-                        <div className="mb-6">
-                            <label className="block text-sm font-medium text-slate-950 mb-2">
-                                Team Members
-                            </label>
-
+                        <div>
+                            <label className="block text-sm font-semibold mb-1 text-gray-900 dark:text-gray-100">Team Members</label>
                             <div className="flex flex-wrap gap-2 mb-3">
                                 {teamMembers.map((id) => {
                                     const user = teamOptions.find((u) => u.id === id);
@@ -164,6 +165,7 @@ export default function EditProjectModal({
                                         >
                                             {user?.user_fname} {user?.user_lname}
                                             <button
+                                                type="button"
                                                 onClick={() => setTeamMembers(teamMembers.filter((m) => m !== id))}
                                                 className="hover:text-red-500"
                                             >
@@ -173,17 +175,15 @@ export default function EditProjectModal({
                                     );
                                 })}
                             </div>
-
                             <input
                                 type="text"
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 placeholder="Add team members"
-                                className="w-full px-3 py-2 border border-blue-300 rounded-md bg-white text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                                className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition focus:outline-none"
                             />
-
                             {input && (
-                                <ul className="mt-2 border border-blue-200 rounded-md bg-white max-h-36 overflow-auto">
+                                <ul className="mt-2 border border-gray-200 dark:border-gray-700 rounded-md bg-white dark:bg-gray-800 max-h-36 overflow-auto">
                                     {filteredOptions.map((option) => (
                                         <li
                                             key={option.id}
@@ -191,7 +191,7 @@ export default function EditProjectModal({
                                                 setTeamMembers([...teamMembers, option.id]);
                                                 setInput("");
                                             }}
-                                            className="px-3 py-2 cursor-pointer hover:bg-blue-50 text-slate-900"
+                                            className="px-3 py-2 cursor-pointer hover:bg-blue-50 dark:hover:bg-gray-700 text-gray-900 dark:text-gray-100"
                                         >
                                             {option.user_fname} {option.user_lname}
                                         </li>
@@ -199,56 +199,59 @@ export default function EditProjectModal({
                                 </ul>
                             )}
                         </div>
-
-                        <div className="flex gap-3 justify-end">
+                        <div className="flex justify-center gap-3 mt-10">
                             <button
+                                type="button"
                                 onClick={onClose}
                                 disabled={isLoading}
-                                className="px-4 py-2 bg-slate-300 text-slate-950 font-bold rounded-md hover:bg-slate-400 disabled:opacity-50"
+                                className="px-5 py-2 bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-gray-100 rounded-lg shadow hover:bg-gray-300 dark:hover:bg-gray-700 transition focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-900 font-semibold text-base"
                             >
                                 Quit
                             </button>
                             <button
+                                type="button"
                                 onClick={() => setShowDeleteConfirm(true)}
                                 disabled={isLoading}
-                                className="px-4 py-2 bg-red-500 text-white font-bold rounded-md hover:bg-red-600 disabled:opacity-50"
+                                className="px-5 py-2 bg-red-500 text-white font-semibold rounded-lg shadow hover:bg-red-600 transition focus:outline-none focus:ring-2 focus:ring-red-500 dark:focus:ring-red-900 text-base"
                             >
                                 Delete
                             </button>
                             <button
-                                onClick={handleSave}
+                                type="submit"
                                 disabled={isLoading}
-                                className="px-4 py-2 bg-blue-400 text-slate-950 font-bold rounded-md hover:bg-blue-500 disabled:opacity-50"
+                                className="px-5 py-2 bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800 text-white font-semibold rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-900 text-base"
                             >
                                 {isLoading ? "Saving..." : "Save Changes"}
                             </button>
                         </div>
-                    </>
+                    </form>
                 ) : (
-                    <>
-                        <p className="text-slate-950 mb-6">
+                    <div className="flex flex-col gap-5 px-8 pt-6">
+                        <p className="text-gray-900 dark:text-gray-100 mb-6">
                             Are you sure you want to delete this project? This action cannot be undone.
                         </p>
                         {error && (
                             <p className="text-red-500 text-sm mb-4">{error}</p>
                         )}
-                        <div className="flex gap-3 justify-end">
+                        <div className="flex justify-center gap-3 mt-10">
                             <button
+                                type="button"
                                 onClick={() => setShowDeleteConfirm(false)}
                                 disabled={isLoading}
-                                className="px-4 py-2 bg-slate-300 text-slate-950 font-bold rounded-md hover:bg-slate-400 disabled:opacity-50"
+                                className="px-5 py-2 bg-gray-200 dark:bg-gray-800 text-gray-900 dark:text-gray-100 rounded-lg shadow hover:bg-gray-300 dark:hover:bg-gray-700 transition focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-900 font-semibold text-base"
                             >
                                 Cancel
                             </button>
                             <button
+                                type="button"
                                 onClick={handleDelete}
                                 disabled={isLoading}
-                                className="px-4 py-2 bg-red-500 text-white font-bold rounded-md hover:bg-red-600 disabled:opacity-50"
+                                className="px-5 py-2 bg-red-500 text-white font-semibold rounded-lg shadow hover:bg-red-600 transition focus:outline-none focus:ring-2 focus:ring-red-500 dark:focus:ring-red-900 text-base"
                             >
                                 {isLoading ? "Deleting..." : "Confirm Delete"}
                             </button>
                         </div>
-                    </>
+                    </div>
                 )}
             </div>
         </div>

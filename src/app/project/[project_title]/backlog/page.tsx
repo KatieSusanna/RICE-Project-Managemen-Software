@@ -113,7 +113,7 @@ useEffect(() => {
         <div className="max-w-4xl mx-auto relative">
           <div className="pt-10 mb-4">
             <button
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 border-0"
+              className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md w-fit hover:bg-blue-500 transition-colors"
               onClick={() => window.history.back()}
               aria-label="Go back"
               style={{ minWidth: 80 }}
@@ -124,17 +124,17 @@ useEffect(() => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div>
               <h1 className="text-4xl font-bold mb-1 text-center sm:text-left">Backlog</h1>
-              <div className="text-lg text-gray-500 dark:text-gray-400 font-medium text-center sm:text-left">Manage your project tasks and sprints</div>
+              <div className="text-lg text-gray-500 dark:text-gray-400 font-medium text-center sm:text-left"></div>
             </div>
             <div className="flex gap-3 justify-center sm:justify-end">
               <button
-                className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+                className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md w-fit hover:bg-blue-500 transition-colors"
                 onClick={() => setShowCreateTask(true)}
               >
                 + New Task
               </button>
               <button
-                className="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-5 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-offset-2"
+                className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md w-fit hover:bg-blue-500 transition-colors"
                 onClick={() => setShowSprintWindow(true)}
               >
                 Configure Sprint

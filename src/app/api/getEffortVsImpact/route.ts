@@ -20,7 +20,7 @@ function extractTaskIds(groupedHistory: Record<number, any[]>) {
   const completedTaskIds: Record<number, number[]> = {};
 
   for (const sprintId in groupedHistory) {
-    const rows = groupedHistory[sprintId];
+    const rows =  groupedHistory[sprintId];
     // console.log(rows);
 
     for (const row of rows) {
