@@ -37,18 +37,13 @@ function calculateAverageTimeInStatus(result: Record<string, Record<string, numb
     averages[status] = (statusTotals[status] / statusCounts[status]) / (1000 * 60 * 60 * 24); 
   }
 
-  console.log("Calculated average time in status across all tasks:", averages);
-
   return averages;
 } 
-
 
 export async function POST(request: Request) {
     console.log("Received request to fetch time in status data");
     const body = await request.json();
     const projectTitle = body.projectTitle;
-
-    
 
     if (!projectTitle) {
         return new Response(JSON.stringify({ error: 'Missing projectTitle' }), { status: 400 });
@@ -61,19 +56,13 @@ export async function POST(request: Request) {
     }   
 
     const projectId = projectInfo.project_id;
-
-
-
     const projectHistory = await sql `SELECT * FROM task_history JOIN tasks on task_history.task_id = tasks.task_id WHERE tasks.project_id = ${projectId} ORDER BY task_history.task_id, task_history.updated_at ASC`;
 
-
-        
         const groupedHistory: Record<string, any[]> = {};
         for (const row of projectHistory.rows) {
             if (!groupedHistory[row.task_id]) groupedHistory[row.task_id] = [];
             groupedHistory[row.task_id].push(row);
         }
-
        
         const result: Record<string, Record<string, number>> = {};
         for (const taskId in groupedHistory) {
@@ -84,9 +73,11 @@ export async function POST(request: Request) {
 
         const averages = calculateAverageTimeInStatus(result);
 
-
         return new Response(JSON.stringify(averages), { status: 200 });
 
 
 
 }
+
+
+

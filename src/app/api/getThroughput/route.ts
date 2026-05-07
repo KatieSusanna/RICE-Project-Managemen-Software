@@ -25,7 +25,8 @@ export async function POST(request: Request) {
         const throughputData = [];
 
         for (const sprint of sprints) {
-            const sprintHistory = await sql`SELECT * FROM task_history WHERE sprint_id = ${sprint.sprint_id} AND status_to = 4`;
+            const sprintHistory = await sql`SELECT * FROM task_history WHERE sprint_id = ${sprint.sprint_id} 
+            AND status_to = 4`;
 
             const alreadyCountedTaskIds: number[] = [];
             for (const row of sprintHistory.rows) {
@@ -67,3 +68,9 @@ export async function POST(request: Request) {
         return new Response(JSON.stringify({ error: 'Internal server error' }), { status: 500 });
     }
 }
+
+
+
+
+
+

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useState } from "react";
 import InputBox from "../components/InputBox";
+import { Label } from "@headlessui/react";
 
 export default function Login() {
     const router = useRouter();
@@ -35,13 +36,22 @@ export default function Login() {
 
     return(
      <div className={`flex flex-col justify-center items-center h-full gap-4`}> 
-    {/* the font itself is an object from a custom class defined in fonts.ts 
-    this object needs to be parsed to classname for it to be used */}
+   
      <h1 className={`${gowun_dodum.className} text-4xl text-slate-900 dark:text-[#E0E0E0] pb-3`}>Welcome back!</h1>
   
      <div className="flex flex-col gap-4">
+        <div>
+        <p className="block text-lg font-medium text-gray-800 dark:text-gray-300 mb-1">
+            Email
+        </p>
         <InputBox id="email" type="text" placeholder="Email" />
+        </div>
+        <div>
+        <p className="block text-lg font-medium text-gray-800 dark:text-gray-300 mb-1">
+            Password
+        </p>
         <InputBox id="password" type="password" placeholder="Password" />
+        </div>
      </div>
 
      {errorMessage && (

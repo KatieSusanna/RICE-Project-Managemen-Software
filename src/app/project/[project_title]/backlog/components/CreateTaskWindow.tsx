@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import InputBox from "@/app/components/InputBox";
 import ScoreInput from "./ScoreInput";
 import { LucideInfo } from "lucide-react";
@@ -25,7 +25,7 @@ type ModalProps = {
 };
 
 export default function Modal({ show, onClose, children, projectTitle }: ModalProps) {
-    const [openTooltip, setOpenTooltip] = useState<null | 'R' | 'I' | 'C' | 'E'>(null);
+  const [openTooltip, setOpenTooltip] = useState<null | 'R' | 'I' | 'C' | 'E'>(null);
   const [scoreR, setScoreR] = useState<string | number>("");
   const [scoreI, setScoreI] = useState<string | number>("");
   const [scoreC, setScoreC] = useState<string | number>("");
@@ -33,6 +33,47 @@ export default function Modal({ show, onClose, children, projectTitle }: ModalPr
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDescription, setTaskDescription] = useState("");
   const [taskStatus, setTaskStatus] = useState("todo");
+  // Metric descriptions
+  const [RDescription, setRDescription] = useState("");
+  const [IDescription, setIDescription] = useState("");
+  const [CDescription, setCDescription] = useState("");
+  const [EDescription, setEDescription] = useState("");
+  
+
+
+  // Fetch metric descriptions when modal is shown
+  useEffect(() => {
+    if (!show) return;
+    async function fetchMetrics() {
+      try {
+        const res = await fetch(`/api/getMetricDescriptions?projectTitle=${encodeURIComponent(projectTitle)}`);
+        const data = await res.json();
+        if (Array.isArray(data.metrics)) {
+          data.metrics.forEach((metric: { metric_id: number, metric_description: string }) => {
+            switch (metric.metric_id) {
+              case 1:
+                setRDescription(metric.metric_description);
+                break;
+              case 2:
+                setIDescription(metric.metric_description);
+                break;
+              case 3:
+                setCDescription(metric.metric_description);
+                break;
+              case 4:
+                setEDescription(metric.metric_description);
+                break;
+              default:
+                break;
+            }
+          });
+        }
+      } catch (err) {
+        console.error('Error fetching metrics:', err);
+      }
+    }
+    fetchMetrics();
+  }, [show, projectTitle]);
 
   if (!show) return null;
 
@@ -97,28 +138,35 @@ export default function Modal({ show, onClose, children, projectTitle }: ModalPr
             />
           </div>
           <div className="grid grid-cols-2 gap-6">
-            {['R', 'I', 'C', 'E'].map((score, idx) => (
-              <div className="flex items-center gap-2" key={score}>
-                <div className="relative flex items-center">
-                  <LucideInfo
-                    className="size-4 text-gray-400 cursor-pointer pointer-events-auto"
-                    onClick={() => setOpenTooltip(openTooltip === score ? null : score as any)}
-                  />
-                  {openTooltip === score && (
-                    <div className="absolute left-6 top-1/2 -translate-y-1/2 z-10 flex bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 text-xs rounded px-2 py-1 shadow-lg whitespace-nowrap min-w-[100px] justify-center items-center border border-gray-300 dark:border-gray-700"
-                      style={{ minHeight: '32px' }}>
-                      Info about {score}
-                    </div>
-                  )}
+            {['R', 'I', 'C', 'E'].map((score, idx) => {
+              let description = '';
+              if (score === 'R') description = RDescription;
+              if (score === 'I') description = IDescription;
+              if (score === 'C') description = CDescription;
+              if (score === 'E') description = EDescription;
+              return (
+                <div className="flex items-center gap-2" key={score}>
+                  <div className="relative flex items-center">
+                    <LucideInfo
+                      className="size-4 text-gray-400 cursor-pointer pointer-events-auto"
+                      onClick={() => setOpenTooltip(openTooltip === score ? null : score as any)}
+                    />
+                    {openTooltip === score && (
+                      <div className="absolute left-6 top-1/2 -translate-y-1/2 z-10 flex bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 text-xs rounded px-2 py-1 shadow-lg whitespace-nowrap min-w-[120px] justify-center items-center border border-gray-300 dark:border-gray-700"
+                        style={{ minHeight: '32px', maxWidth: '220px', wordBreak: 'break-word' }}>
+                        {description || `Info about ${score}`}
+                      </div>
+                    )}
+                  </div>
+                  <label htmlFor={`score-${score}`} className="text-gray-900 dark:text-gray-100 font-medium text-base">{score}</label>
+                  <ScoreInput id={`score-${score}`} value={
+                    score === 'R' ? scoreR : score === 'I' ? scoreI : score === 'C' ? scoreC : scoreE
+                  } onChange={
+                    score === 'R' ? setScoreR : score === 'I' ? setScoreI : score === 'C' ? setScoreC : setScoreE
+                  } />
                 </div>
-                <label htmlFor={`score-${score}`} className="text-gray-900 dark:text-gray-100 font-medium text-base">{score}</label>
-                <ScoreInput id={`score-${score}`} value={
-                  score === 'R' ? scoreR : score === 'I' ? scoreI : score === 'C' ? scoreC : scoreE
-                } onChange={
-                  score === 'R' ? setScoreR : score === 'I' ? setScoreI : score === 'C' ? setScoreC : setScoreE
-                } />
-              </div>
-            ))}
+              );
+            })}
           </div>
           <div className="flex justify-center gap-3 mt-10">
             <button

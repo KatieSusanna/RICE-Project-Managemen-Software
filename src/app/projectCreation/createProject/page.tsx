@@ -98,6 +98,13 @@ export default function CreateProject() {
 
   return (
     <div className={`flex flex-col justify-center items-center h-full gap-8`}>
+       <button
+          className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md w-fit hover:bg-blue-500 transition-colors fixed top-20 left-4 z-50"
+          type="button"
+          onClick={() => router.back()}
+        >
+          ← Back
+        </button>
       <div className="flex flex-col justify-center items-center w-full max-w-md gap-6 py-6">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-[#E0E0E0] mb-2">Create Project</h1>
 

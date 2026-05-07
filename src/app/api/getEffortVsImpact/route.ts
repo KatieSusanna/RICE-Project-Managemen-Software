@@ -13,10 +13,8 @@ function groupBySprint(historyRows: any[]) {
 
     grouped[sprintId].push(row);
   }
-
   return grouped;
 }
-
 function extractTaskIds(groupedHistory: Record<number, any[]>) {
   const committedTaskIds: Record<number, number[]> = {};
   const completedTaskIds: Record<number, number[]> = {};
@@ -124,7 +122,6 @@ console.log("Received request to fetch effort vs impact data");
         };
       }
     }
-        
       // console.log("Calculated average effort and impact for each sprint:", sprintEffortImpact); 
       // console.log("Calculated average effort and impact for completed sprints:", completedSprintEffortImpact);
       return new Response(

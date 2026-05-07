@@ -114,5 +114,14 @@ export async function getUserById() {
       return result.rows;
     }
 
+    export async function getMetricDescriptions(projectId: number) {
+      try {
+        const result = await sql`SELECT metric_id, metric_description FROM project_value_metrics WHERE project_id = ${projectId}`;
+        return result.rows;
+      } catch (error) {
+        console.error('Database error:', error);
+        throw new Error('Failed to fetch metric descriptions. Please try again.');
+      }
+    }
 
   

@@ -181,8 +181,15 @@ export default function KanbanBoard() {
 
     return (
         <DndContext onDragEnd={handleDragEnd}>
-            <div className="flex flex-row py-4">
-                <h1 className="text-3xl pt-1 ml-5">{projectInfo?.title || "Project title"}</h1>
+                        <div className="flex flex-row py-4 items-center gap-4">
+                                <button
+                                        className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md w-fit hover:bg-blue-500 transition-colors"
+                                        type="button"
+                                        onClick={() => router.back()}
+                                >
+                                        ← Back
+                                </button>
+                                <h1 className="text-3xl pt-1">{projectInfo?.title || "Project title"}</h1>
                 <button
                     className="bg-blue-400 text-slate-950 font-bold py-2 px-5 rounded-md ml-auto mr-4 hover:bg-blue-500"
                     onClick={() => router.push(`/project/${encodeURIComponent(projectTitle)}/backlog`)}>
