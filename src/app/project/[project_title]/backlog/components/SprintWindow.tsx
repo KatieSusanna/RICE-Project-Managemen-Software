@@ -157,13 +157,13 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
         }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 font-sans backdrop-blur-sm">
-            <div className="bg-white rounded-3xl shadow-2xl border border-gray-100 px-0 pt-0 pb-8 min-w-[340px] max-w-[98vw] w-full sm:w-[440px] relative transition-all duration-300">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 dark:bg-black/80 font-sans backdrop-blur-sm">
+            <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 px-0 pt-0 pb-8 min-w-[340px] max-w-[98vw] w-full sm:w-[440px] relative transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-blue-500 dark:focus:ring-blue-900">
                 {/* Header */}
-                <div className="flex items-center justify-between px-8 pt-6 pb-3 border-b border-gray-200 rounded-t-3xl bg-gradient-to-r from-blue-50 to-fuchsia-50">
-                    <h2 className="text-xl sm:text-2xl font-bold text-gray-800">Configure Sprint</h2>
+                <div className="flex items-center justify-between px-8 pt-6 pb-3 border-b border-gray-200 dark:border-gray-700 rounded-t-3xl bg-gradient-to-r from-blue-50 to-fuchsia-50 dark:from-gray-800 dark:to-gray-900">
+                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">Configure Sprint</h2>
                     <button
-                        className="text-gray-400 hover:text-fuchsia-500 text-2xl font-bold focus:outline-none transition-colors"
+                        className="text-gray-400 hover:text-fuchsia-500 text-2xl font-bold focus:outline-none focus:ring-2 focus:ring-fuchsia-400 dark:focus:ring-fuchsia-700 transition-colors"
                         onClick={onClose}
                         aria-label="Close"
                     >
@@ -173,10 +173,10 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                 {/* Form */}
                 <form onSubmit={sprintStatus === "Active" ? handleEndSprint : handleSave} className="flex flex-col gap-5 px-8 pt-6">
                     <div>
-                        <label className="block text-sm font-semibold mb-1 text-gray-700">Sprint Name</label>
+                        <label className="block text-sm font-semibold mb-1 text-gray-900 dark:text-gray-100">Sprint Name</label>
                         <input
                             type="text"
-                            className="w-full border border-gray-200 rounded-lg px-3 py-2 bg-gray-100 text-gray-900 transition cursor-not-allowed focus:outline-none"
+                            className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition cursor-not-allowed focus:outline-none"
                             value={sprintStatus === "Active" && currentSprintName ? currentSprintName : sprintName}
                             readOnly
                             tabIndex={-1}
@@ -184,19 +184,19 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                     </div>
                     <div className="flex gap-3">
                         <div className="flex-1">
-                            <label className="block text-sm font-semibold mb-1 text-gray-700">Start Date</label>
+                            <label className="block text-sm font-semibold mb-1 text-gray-900 dark:text-gray-100">Start Date</label>
                             <input
                                 type="date"
-                                className="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:border-fuchsia-400 bg-gray-50 text-gray-900 transition"
+                                className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-400 dark:focus:ring-fuchsia-700 focus:border-fuchsia-400 dark:focus:border-fuchsia-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition"
                                 value={startDate}
                                 onChange={e => setStartDate(e.target.value)}
                             />
                         </div>
                         <div className="flex-1">
-                            <label className="block text-sm font-semibold mb-1 text-gray-700">End Date</label>
+                            <label className="block text-sm font-semibold mb-1 text-gray-900 dark:text-gray-100">End Date</label>
                             <input
                                 type="date"
-                                className="w-full border border-gray-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:border-fuchsia-400 bg-gray-50 text-gray-900 transition"
+                                className="w-full border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-fuchsia-400 dark:focus:ring-fuchsia-700 focus:border-fuchsia-400 dark:focus:border-fuchsia-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-gray-100 transition"
                                 value={endDate}
                                 onChange={e => setEndDate(e.target.value)}
                             />
@@ -205,11 +205,10 @@ export default function SprintWindow({ show, onClose, projectTitle = "", nextSpr
                     {error && <div className="text-red-500 text-sm text-center mt-1">{error}</div>}
                     <button
                         type="submit"
-                        className="mt-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-fuchsia-400 focus:ring-offset-2 text-base"
+                        className="mt-2 bg-blue-600 dark:bg-blue-700 hover:bg-blue-700 dark:hover:bg-blue-800 text-white font-semibold py-2 px-4 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-900 focus:ring-offset-2 text-base"
                     >
                         {sprintStatus === "Active" ? "End Sprint" : "Start Sprint"}
                     </button>
-                    
                 </form>
             </div>
         </div>

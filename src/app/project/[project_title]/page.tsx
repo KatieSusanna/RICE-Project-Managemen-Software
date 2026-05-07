@@ -44,15 +44,15 @@ export default function KanbanBoard() {
                 if (sprintStatus === "Active") {
                 const res = await fetch(`/api/getTasks?projectTitle=${encodeURIComponent(projectTitle)}`);
                 const data = await res.json();
-                let tasks: { task_id: string | number; task_title: string; task_status: number; current_sprint: string | number | null; }[] = data.tasks || [];
+                let tasks: { task_id: string | number; task_title: string; task_status: number; current_sprint: string | number | null; priority?: number; }[] = data.tasks || [];
 
                 tasks = tasks.filter((t) => t.current_sprint === sprintStatusData.sprintInfo.sprint_id);
 
                 setColumns([
-                    { id: 'todo', title: 'To Do', tasks: tasks.filter((t) => t.task_status === 1).map((t) => ({ id: String(t.task_id), title: t.task_title })) },
-                    { id: 'in-progress', title: 'In Progress', tasks: tasks.filter((t) => t.task_status === 2).map((t) => ({ id: String(t.task_id), title: t.task_title })) },
-                    { id: 'blocked', title: 'Blocked', tasks: tasks.filter((t) => t.task_status === 3).map((t) => ({ id: String(t.task_id), title: t.task_title })) },
-                    { id: 'done', title: 'Done', tasks: tasks.filter((t) => t.task_status === 4).map((t) => ({ id: String(t.task_id), title: t.task_title })) },
+                    { id: 'todo', title: 'To Do', tasks: tasks.filter((t) => t.task_status === 1).map((t) => ({ id: String(t.task_id), title: t.task_title, status: String(t.task_status), priority: String(t.priority ?? "0") })) },
+                    { id: 'in-progress', title: 'In Progress', tasks: tasks.filter((t) => t.task_status === 2).map((t) => ({ id: String(t.task_id), title: t.task_title, status: String(t.task_status), priority: String(t.priority ?? "0") })) },
+                    { id: 'blocked', title: 'Blocked', tasks: tasks.filter((t) => t.task_status === 3).map((t) => ({ id: String(t.task_id), title: t.task_title, status: String(t.task_status), priority: String(t.priority ?? "0") })) },
+                    { id: 'done', title: 'Done', tasks: tasks.filter((t) => t.task_status === 4).map((t) => ({ id: String(t.task_id), title: t.task_title, status: String(t.task_status), priority: String(t.priority ?? "0") })) },
                 ]);
             }
         }
