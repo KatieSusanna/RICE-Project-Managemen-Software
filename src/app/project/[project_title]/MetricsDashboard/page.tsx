@@ -28,6 +28,24 @@ export type ThroughputProps = {
 
 
 export default function MetricsDashboard() {
+  const [openTooltip, setOpenTooltip] = useState<string | null>(null);
+
+  // Handles closing tooltip when clicking outside
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      // Only close if clicking outside any tooltip or button
+      if (!(e.target instanceof HTMLElement)) return;
+      if (!e.target.closest('.rice-tooltip-btn') && !e.target.closest('.rice-tooltip-box')) {
+        setOpenTooltip(null);
+      }
+    }
+    if (openTooltip) {
+      document.addEventListener('mousedown', handleClick);
+    } else {
+      document.removeEventListener('mousedown', handleClick);
+    }
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, [openTooltip]);
   const params = useParams();
   const projectTitle = decodeURIComponent(typeof params.project_title === "string" ? params.project_title : "");
   const [chartData, setChartData] = useState<ChartData[]>([]);
@@ -139,8 +157,42 @@ export default function MetricsDashboard() {
   }, []);
     return (
       <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] p-4 md:p-8">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-6xl mx-auto relative">
+         
+          <div className="absolute left-4 top-4 z-30">
+            <button
+              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 border-0"
+              onClick={() => window.history.back()}
+              aria-label="Go back"
+              style={{ minWidth: 80 }}
+            >
+              ← Back
+            </button>
+          </div>
           <h1 className="text-4xl font-bold text-center mb-10 text-[var(--foreground)] drop-shadow-lg tracking-tight">Metrics Dashboard</h1>
+          {/* RICE Info Buttons */}
+          <div className="flex flex-wrap justify-center gap-4 mb-8">
+            {['Reach', 'Impact', 'Confidence', 'Effort'].map((key) => (
+              <div key={key} className="relative flex items-center">
+                <button
+                  className="rice-tooltip-btn bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+                  aria-label={`Show info for ${key}`}
+                  onClick={() => setOpenTooltip(openTooltip === key ? null : key)}
+                  type="button"
+                >
+                  {key}
+                </button>
+                {openTooltip === key && (
+                  <div
+                    className="rice-tooltip-box absolute left-full top-1/2 -translate-y-1/2 ml-2 z-20 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg shadow-lg px-4 py-3 text-sm text-gray-900 dark:text-gray-100 min-w-[180px] max-w-xs"
+                    role="tooltip"
+                  >
+                    <span className="font-bold">{key}</span> placeholder info text goes here.
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
             <div className="bg-[#23232a] rounded-2xl shadow-xl p-4 md:p-8 flex flex-col items-center w-full max-w-full overflow-x-auto border border-[#23232a]">
               <h2 className="text-2xl font-semibold mb-4 text-gray-100">Effort vs Impact</h2>

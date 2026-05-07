@@ -103,22 +103,24 @@ useEffect(() => {
       </main>
     );
   }
-  if (tasks.length === 0) {
-    return (
-      <main className="min-h-screen flex items-center justify-center bg-[var(--background)] text-[var(--foreground)]">
-        <div className="bg-white/80 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg px-8 py-12 max-w-lg w-full text-center">
-          <div className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">No tasks found</div>
-          <div className="text-gray-500 dark:text-gray-400">Start by creating a new task for this project.</div>
-        </div>
-      </main>
-    );
-  }
+
+
 
 
   return (
     <DndContext onDragEnd={handleDragEnd}>
       <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] px-0 sm:px-8 py-10">
         <div className="max-w-4xl mx-auto relative">
+          <div className="pt-10 mb-4">
+            <button
+              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 border-0"
+              onClick={() => window.history.back()}
+              aria-label="Go back"
+              style={{ minWidth: 80 }}
+            >
+              ← Back
+            </button>
+          </div>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
             <div>
               <h1 className="text-4xl font-bold mb-1 text-center sm:text-left">Backlog</h1>
@@ -140,15 +142,22 @@ useEffect(() => {
             </div>
           </div>
           <div className="flex flex-col gap-8 bg-white/80 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg p-6">
-            {columns.map((col) => (
-              <div key={col.id} className="flex-1">
-                <BacklogDropContainer
-                  id={col.id}
-                  title={col.title}
-                  tasks={col.tasks}
-                />
+            {tasks.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-12">
+                <div className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">No tasks found</div>
+                <div className="text-gray-500 dark:text-gray-400 mb-4">Start by creating a new task for this project.</div>
               </div>
-            ))}
+            ) : (
+              columns.map((col) => (
+                <div key={col.id} className="flex-1">
+                  <BacklogDropContainer
+                    id={col.id}
+                    title={col.title}
+                    tasks={col.tasks}
+                  />
+                </div>
+              ))
+            )}
           </div>
         </div>
         <CreateTaskWindow
