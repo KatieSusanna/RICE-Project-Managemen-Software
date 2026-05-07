@@ -95,40 +95,59 @@ useEffect(() => {
  
 
   if (tasks === null) {
-    return <div>Loading...</div>;
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-[var(--background)] text-[var(--foreground)]">
+        <div className="bg-white/80 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg px-8 py-12 max-w-lg w-full text-center">
+          <div className="animate-pulse text-lg font-semibold text-gray-500 dark:text-gray-400">Loading tasks...</div>
+        </div>
+      </main>
+    );
   }
   if (tasks.length === 0) {
-    return <div>No tasks found for this project.</div>;
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-[var(--background)] text-[var(--foreground)]">
+        <div className="bg-white/80 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg px-8 py-12 max-w-lg w-full text-center">
+          <div className="text-xl font-semibold text-gray-600 dark:text-gray-300 mb-2">No tasks found</div>
+          <div className="text-gray-500 dark:text-gray-400">Start by creating a new task for this project.</div>
+        </div>
+      </main>
+    );
   }
 
 
   return (
     <DndContext onDragEnd={handleDragEnd}>
-      <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] px-0 sm:px-8 py-8">
-        <div className="max-w-2xl mx-auto relative">
-          <div className="flex gap-4 justify-end mb-6">
-            <button
-              className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-md shadow transition focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
-              onClick={() => setShowCreateTask(true)}
-            >
-              + New Task
-            </button>
-            <button
-              className="bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md shadow transition focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-offset-2"
-              onClick={() => setShowSprintWindow(true)}
-            >
-              Configure Sprint
-            </button>
+      <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)] px-0 sm:px-8 py-10">
+        <div className="max-w-4xl mx-auto relative">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+            <div>
+              <h1 className="text-4xl font-bold mb-1 text-center sm:text-left">Backlog</h1>
+              <div className="text-lg text-gray-500 dark:text-gray-400 font-medium text-center sm:text-left">Manage your project tasks and sprints</div>
+            </div>
+            <div className="flex gap-3 justify-center sm:justify-end">
+              <button
+                className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-5 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2"
+                onClick={() => setShowCreateTask(true)}
+              >
+                + New Task
+              </button>
+              <button
+                className="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-5 rounded-lg shadow transition focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-offset-2"
+                onClick={() => setShowSprintWindow(true)}
+              >
+                Configure Sprint
+              </button>
+            </div>
           </div>
-          <h1 className="text-4xl font-bold mb-8 text-center">Backlog</h1>
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-8 bg-white/80 dark:bg-gray-900/80 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg p-6">
             {columns.map((col) => (
-              <BacklogDropContainer
-                key={col.id}
-                id={col.id}
-                title={col.title}
-                tasks={col.tasks}
-              />
+              <div key={col.id} className="flex-1">
+                <BacklogDropContainer
+                  id={col.id}
+                  title={col.title}
+                  tasks={col.tasks}
+                />
+              </div>
             ))}
           </div>
         </div>
